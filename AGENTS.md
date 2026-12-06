@@ -4,7 +4,7 @@ The guide for any agent (or person) working in this repository. It is vendor-neu
 
 ## What it is for
 
-Accessible, themable interface pieces for web applications: buttons, cards, dialogs, one-time code boxes, switches, text fields with prefixes, tips, copy buttons, skeletons and notifications.
+Accessible, themable interface pieces for web applications: buttons, cards, dialogs, one-time code boxes, switches, text fields with prefixes, text areas, tips, copy buttons, skeletons and notifications.
 
 ## Layout
 

@@ -1,7 +1,7 @@
 # @sharadox/interface-web-library
 
 Accessible, themable interface pieces for web applications: buttons, cards, dialogs, one-time code boxes, switches,
-text fields with prefixes, tips, copy buttons, skeletons and notifications. React 19, no global stylesheet: each piece
+text fields with prefixes, text areas, tips, copy buttons, skeletons and notifications. React 19, no global stylesheet: each piece
 ships its own CSS module, and an application dresses them all in its look with `InterfaceTheme`.
 
 Every piece follows the same rules: anything pending shows a loader where it happens, a change shows at once and goes
@@ -72,6 +72,8 @@ anything left out keeps its plain default. `interfaceThemeStyle(theme)` gives th
   picture), so the labels and buttons around it show at once.
 - **`switch`** `Switch({ label, checked, onChange, disabled? })`: flips the moment it's pressed with a loader on its
   knob, and flips back when `onChange` answers false.
+- **`text-area`** `TextArea({ label, tip?, hint?, error?, ...textarea })`: the text field's twin for longer writing (same label,
+  tip, hint, error, border and focus), resized only in height, with the interface's thin scrollbar.
 - **`text-field`** `TextField({ label, tip?, prefix?, suffix?, hint?, error?, ...input })`: the prefix ("@") and suffix
   are their own sections, at least square, never part of the value; an error marks it invalid and is read with it.
 - **`tip`** `Tip({ text, label })`: a question mark beside a label that explains it.
