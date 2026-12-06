@@ -1,0 +1,62 @@
+@use "style/interface" as *;
+
+:where(.field) {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  text-align: start;
+}
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: $soft;
+  font-size: $label-size;
+  font-weight: 600;
+  letter-spacing: $label-spacing;
+  text-transform: $label-case;
+}
+/* The text field's box, taller: it grows only downward, and its own scrollbar is the interface's. */
+.area {
+  width: 100%;
+  min-width: 0;
+  min-height: calc(#{$field-height} * 2);
+  padding: 10px 12px;
+  border: 1px solid $field-border;
+  border-radius: $small-radius;
+  outline: 0;
+  background: $field-background;
+  color: $text;
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+  transition:
+    border-color 0.3s $ease,
+    box-shadow 0.4s $ease;
+  @include scrollbar;
+  &::placeholder {
+    color: $soft;
+  }
+  &:hover:not(:disabled) {
+    border-color: color-mix(in srgb, #{$accent} 45%, transparent);
+  }
+  &:focus {
+    border-color: $accent;
+    box-shadow: $field-focus;
+  }
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+}
+.invalid {
+  border-color: $danger;
+}
+.hint {
+  color: $soft;
+  font-size: 12px;
+}
+.error {
+  color: $danger;
+  font-size: 12px;
+}

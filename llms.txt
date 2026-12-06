@@ -14,6 +14,7 @@
 - /select: Select({ label, options: { value, label }[], value?, defaultValue?, onChange?(value), name?, placeholder?, disabled?, id?, className? }) — custom listbox, native keyboard behavior, hidden input with name
 - /skeleton-value: SkeletonValue({ label?, width? ("8ch"), circle? }) — inline skeleton for one value
 - /switch: Switch({ label, checked, onChange(checked) → Promise<boolean | unknown> }) — optimistic: flips at once, aria-busy loader, flips back when onChange answers false
+- /text-area: TextArea({ label, tip?: { text, label }, hint?, error?, ...textarea }) — styled like TextField, vertical resize only, thin scrollbar
 - /text-field: TextField({ label, tip?: { text, label }, prefix?, suffix?, hint?, error?, ...input }) — prefix/suffix are separate sections
 - /tip: Tip({ text, label })
 - /toast: ToastProvider({ label, dismissLabel, duration? }), useToast().notify(message, tone?: "success" | "info" | "error")
