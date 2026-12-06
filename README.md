@@ -83,4 +83,4 @@ Styles for your own CSS modules: `@use "style/interface" as *;` (from this packa
 
 ## License
 
-Sharadox Open Source License 0.1.0 (see `LICENSE.md`).
+Licença Sharadox de Código Aberto (Sharadox Open Source License), versão 0.2.0. See [LICENSE.md](LICENSE.md): the [Portuguese text](source/license/portuguese.md) is the binding one, the [English translation](source/license/english.md) is for convenience.
