@@ -65,7 +65,7 @@
   },
   "dependencies": {
     "@sharadox/icon-web-library": "0.7.0-development.36",
-    "@sharadox/pointer-web-library": "0.4.0-development.33",
+    "@sharadox/pointer-web-library": "0.4.0-page-spotlight.32",
     "@sharadox/web-library": "0.12.0-development.49"
   },
   "devDependencies": {
