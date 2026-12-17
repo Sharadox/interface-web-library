@@ -12,8 +12,8 @@ importers:
         specifier: 0.7.0-development.36
         version: 0.7.0-development.36(react@19.3.1)
       '@sharadox/pointer-web-library':
-        specifier: 0.4.0-development.33
-        version: 0.4.0-development.33(react@19.3.1)
+        specifier: 0.4.0-page-spotlight.32
+        version: 0.4.0-page-spotlight.32(react@19.3.1)
       '@sharadox/web-library':
         specifier: 0.12.0-development.49
         version: 0.12.0-development.49
@@ -706,8 +706,8 @@ packages:
     peerDependencies:
       typescript: '>=6'
 
-  '@sharadox/pointer-web-library@0.4.0-development.33':
-    resolution: {integrity: sha512-pFAJ6ZOVAMknFmWceMiHyaAGxj2RUfx6A4h7jyPXO/EA4i1X3872HBIWblcxfKNeUWG+7C7OAo7HUuICJLZX5w==}
+  '@sharadox/pointer-web-library@0.4.0-page-spotlight.32':
+    resolution: {integrity: sha512-QnWfq2+CLzPCcHk7nCSklypY2a23XStn5LRphRuaQ9SguB7MkVuvDtYPkEQpWOfZ1zjqAbIuZiYjSP2QOvyB7A==}
     engines: {node: '>=26'}
     peerDependencies:
       react: '>=19'
@@ -2333,7 +2333,7 @@ snapshots:
       sass: 1.108.2
       typescript: 6.0.3
 
-  '@sharadox/pointer-web-library@0.4.0-development.33(react@19.3.1)':
+  '@sharadox/pointer-web-library@0.4.0-page-spotlight.32(react@19.3.1)':
     dependencies:
       '@sharadox/web-library': 0.11.1
       react: 19.3.1
