@@ -11,6 +11,8 @@ import {
   weekdayOf,
   zonedParts,
 } from "@sharadox/interface-web-library/calendar-date";
+import { addDays as timeAddDays } from "@sharadox/time-web-library/day-add";
+import { zonedParts as timeZonedParts } from "@sharadox/time-web-library/zoned-time";
 
 test("ISO dates are read only when real, and written back with their zeros", () => {
   expect(parseIsoDate("2026-02-28")).toEqual({ year: 2026, month: 2, day: 28 });
@@ -51,4 +53,15 @@ test("an instant's date and time in a time zone, and today there", () => {
   expect(zonedParts(new Date("2026-06-01T00:05:00Z"), "UTC").hour).toBe(0);
   expect(todayIsoDate("UTC")).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   expect(todayIsoDate()).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+});
+
+test("reads time zones and moves days with time-web-library, never a copy of its own", () => {
+  expect(addDays).toBe(timeAddDays);
+  const instant = new Date("2027-03-28T00:59:00Z");
+  const { date, minutes } = timeZonedParts(instant, "Europe/Lisbon");
+  const parts = zonedParts(instant, "Europe/Lisbon");
+  expect(formatIsoDate(parts)).toBe(date);
+  expect(parts.hour * 60 + parts.minute).toBe(minutes);
+  const browser = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  expect(zonedParts(instant)).toEqual(zonedParts(instant, browser));
 });
