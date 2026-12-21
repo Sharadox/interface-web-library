@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/interface-web-library`, newest first.
 
+## 0.5.0
+
+New pieces for applications: DataTable, ActionMenu, Tabs, Stepper, FilterBar, StatusBadge, ProgressBar, Timeline, EmptyState, NumberField, DateField, DateTimeField, DateRange, Calendar (with MonthGrid, DatePopup, DateTextInput, date-text and calendar-date), and a warning tone (theme value warning, $warning). The screen helpers move here from account-web-library: useScreenAction (its words now a property), useOptimisticList, readPage and the page types (kysely as an optional peer), usePagedList, PageSentinel, EditablePanel (its words and Edit button as properties) and identifierWord. Every piece has a fixture and Playwright visual tests (pnpm test:end-to-end), in two looks, on a desktop, a phone and at 320 px.
+
 ## 0.4.0
 
 New: `TextArea`, the text field's twin for longer writing: the same label, tip, hint, error, border and focus, resized only in height, with the interface's thin scrollbar.
