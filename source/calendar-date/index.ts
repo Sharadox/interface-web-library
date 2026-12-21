@@ -1,7 +1,8 @@
+import { addDays } from "@sharadox/time-web-library/day-add";
+import { zonedParts as readZonedParts } from "@sharadox/time-web-library/zoned-time";
 import type { DateParts, ZonedParts } from "@sharadox/interface-web-library/calendar-date/type";
 
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
-const DAY = 86_400_000;
 
 /** Midnight UTC of an ISO date (it is known to be one), the base of all the arithmetic here. */
 const utc = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
@@ -34,14 +35,12 @@ export function formatIsoDate({ year, month, day }: DateParts): string {
 }
 
 /**
- * The day `days` after (or before) an ISO date.
+ * The day `days` after (or before) an ISO date: time-web-library's `addDays`, the same function.
  *
  * @example
  * addDays("2026-12-31", 1); // "2027-01-01"
  */
-export function addDays(iso: string, days: number): string {
-  return fromUtc(utc(iso) + days * DAY);
-}
+export { addDays };
 
 /**
  * The same day `months` later (or earlier), kept within the new month (31 January + 1 month: 28 February).
@@ -101,29 +100,15 @@ export function clampIsoDate(iso: string, min?: string, max?: string): string {
 }
 
 /**
- * An instant's date, hour and minute as read in a time zone (the browser's when left out).
+ * An instant's date, hour and minute as read in a time zone (the browser's when left out), from time-web-library's
+ * `zonedParts`.
  *
  * @example
  * zonedParts(new Date("2026-12-31T23:30:00Z"), "Asia/Singapore"); // { year: 2027, month: 1, day: 1, hour: 7, minute: 30 }
  */
 export function zonedParts(instant: Date, timeZone?: string): ZonedParts {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone,
-    hourCycle: "h23",
-    year: "numeric",
-    month: "numeric",
-    day: "numeric",
-    hour: "numeric",
-    minute: "numeric",
-  }).formatToParts(instant);
-  const read = (type: string) => Number(parts.find((part) => part.type === type)!.value);
-  return {
-    year: read("year"),
-    month: read("month"),
-    day: read("day"),
-    hour: read("hour") % 24,
-    minute: read("minute"),
-  };
+  const { date, minutes } = readZonedParts(instant, timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone);
+  return { ...parseIsoDate(date)!, hour: Math.floor(minutes / 60), minute: minutes % 60 };
 }
 
 /**

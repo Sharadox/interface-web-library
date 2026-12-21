@@ -171,7 +171,8 @@ arrows, Home, End, PageUp, PageDown, with Shift a year, Enter, Space; limits), *
 non-modal popup under a field, closed by Escape or a press outside, focus returned), **`date-text-input`**
 `DateTextInput` (a typed date in the reader's order), **`date-text`** (`dateTextPattern`, `formatDateText`,
 `parseDateText`) and **`calendar-date`** (ISO date arithmetic: `parseIsoDate`, `formatIsoDate`, `addDays`, `addMonths`,
-`weekdayOf`, `startOfWeek`, `monthWeeks`, `clampIsoDate`, `zonedParts`, `todayIsoDate`).
+`weekdayOf`, `startOfWeek`, `monthWeeks`, `clampIsoDate`, `zonedParts`, `todayIsoDate`; time zones and `addDays` come
+from `@sharadox/time-web-library`).
 
 ## Styles
 
