@@ -17,6 +17,8 @@ export interface InterfaceThemeValues {
   accentText: string;
   danger: string;
   success: string;
+  /** Waiting, late, needs attention. */
+  warning: string;
   radius: string;
   smallRadius: string;
   font: string;

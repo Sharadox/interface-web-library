@@ -1,0 +1,115 @@
+@use "style/interface" as *;
+
+:where(.field) {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  text-align: start;
+}
+.label {
+  color: $soft;
+  font-size: $label-size;
+  font-weight: 600;
+  letter-spacing: $label-spacing;
+  text-transform: $label-case;
+}
+.group {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  border: 1px solid $field-border;
+  border-radius: $small-radius;
+  background: $field-background;
+  overflow: hidden;
+  transition:
+    border-color 0.3s $ease,
+    box-shadow 0.4s $ease;
+  &:hover:not(.disabled) {
+    border-color: color-mix(in srgb, #{$accent} 45%, transparent);
+  }
+  &:focus-within {
+    border-color: $accent;
+    box-shadow: $field-focus;
+  }
+}
+.invalid {
+  border-color: $danger;
+}
+.disabled {
+  opacity: 0.6;
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: $field-height;
+  padding: 0 12px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: $text;
+  font: inherit;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  &::placeholder {
+    color: $soft;
+  }
+}
+/* A unit or a button: a section of its own, at least square. */
+.section,
+.button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: $field-height;
+  border: 0;
+  border-left: 1px solid $line;
+  background: $surface;
+  color: $soft;
+  font-size: 16px;
+  user-select: none;
+}
+.section {
+  padding: 0 12px;
+  &:first-child {
+    border-right: 1px solid $line;
+    border-left: 0;
+  }
+}
+.button {
+  padding: 0;
+  cursor: pointer;
+  transition:
+    background-color 0.2s $ease,
+    color 0.2s $ease;
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, #{$accent} 12%, #{$raised});
+    color: $text;
+  }
+  &:active:not(:disabled) svg {
+    transform: scale(0.9);
+  }
+  &:disabled {
+    cursor: default;
+    opacity: 0.45;
+  }
+  svg {
+    transition: transform 0.2s $ease;
+  }
+}
+.hint {
+  color: $soft;
+  font-size: 12px;
+}
+.error {
+  color: $danger;
+  font-size: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .group,
+  .button,
+  .button svg {
+    transition: none;
+  }
+}

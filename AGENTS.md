@@ -4,7 +4,7 @@ The guide for any agent (or person) working in this repository. It is vendor-neu
 
 ## What it is for
 
-Accessible, themable interface pieces for web applications: buttons, cards, dialogs, one-time code boxes, switches, text fields with prefixes, text areas, tips, copy buttons, skeletons and notifications.
+Accessible, themable interface pieces for web applications (buttons, cards, dialogs, one-time code boxes, switches, text, number and date fields, selects, tips, copy buttons, skeletons, notifications, status badges, progress bars, timelines, tabs, steppers, filter bars, data tables, calendars and empty states) and the screen helpers applications are made with (actions answered by a notification, optimistic lists, lists a page at a time, editable panels).
 
 ## Layout
 
@@ -21,12 +21,13 @@ Accessible, themable interface pieces for web applications: buttons, cards, dial
 - `llms.txt`: this repository summarized for language models
 - `package.json`: scripts, dependencies (`@sharadox/*` by caret range once released) and, for packages, the published `files`
 - `vitest.config.ts`: unit tests, from `@sharadox/vitest-configuration-web-library` (100% coverage in libraries)
+- `playwright.config.ts`: the visual tests: each piece's fixture (`source/<piece>/test-fixture/index.tsx`) served by Vite from `source/test-fixture/visual-harness/` and screenshotted by its `end-to-end-test.ts` in two looks, on a desktop, a phone and at 320 px
 - `distribution/` (not committed): the build that is published
 
 ## Commands
 
 - **Install:** `pnpm install` (pnpm is pinned in `package.json`; Node is the current LTS).
-- **Test:** `pnpm test:unit` (Vitest, 100% coverage), `pnpm test:benchmark`.
+- **Test:** `pnpm test:unit` (Vitest, 100% coverage), `pnpm test:benchmark`, `pnpm test:end-to-end` (Playwright visual tests; `PORT=<yours>` when running beside others; `--update-snapshots` keeps new screenshots, look at them before committing). `pnpm visual:start` serves the fixtures (`/?piece=<folder>&theme=plain|decorated`).
 - **Build:** `pnpm build`.
 - **Lint:** `pnpm lint`, `pnpm type-check`, `pnpm format:check` (`pnpm format` fixes it).
 - **Documentation:** `pnpm documentation:build` (TypeDoc).
@@ -47,6 +48,7 @@ Read the [workspace guide](https://github.com/Sharadox/sharadox-tool/blob/index/
 - 100% coverage (statements, branches, functions, lines) is enforced; Vitest uses `test()`, not `it()`.
 - Every export has JSDoc with an example, and is in the README and `llms.txt`; every version has its `CHANGELOG.md` entry.
 - Component defaults sit in `:where()` so a passed `className` wins; never import global CSS.
+- Every new piece gets a fixture and a visual test beside its unit test, and works at 320 px.
 - Each `<feature>.development` push publishes a prerelease (`<version>-<feature>.<run>`, npm tag `<feature>`); sites see it on their own preview through `sharadox chain`. Releases happen only when the owner asks.
 - **License:** Sharadox Open Source License (Licença de Código Aberto Sharadox), version 0.3.0. `LICENSE.md` is the only license file at the root; the texts are in `source/license/`. `package.json` says `"license": "SEE LICENSE IN LICENSE.md"`.
 

@@ -1,0 +1,110 @@
+@use "style/interface" as *;
+
+:where(.month) {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.title {
+  flex: 1;
+  color: $text;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+.step {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid $line;
+  border-radius: $small-radius;
+  background: transparent;
+  color: $text;
+  cursor: pointer;
+  transition:
+    border-color 0.3s $ease,
+    background-color 0.3s $ease;
+  @include focus;
+  &:hover {
+    border-color: $accent;
+  }
+}
+.grid {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2px;
+  table-layout: fixed;
+  td {
+    padding: 0;
+  }
+}
+.weekday {
+  height: 28px;
+  color: $soft;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+.day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  min-height: 32px;
+  max-height: 44px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: $small-radius;
+  background: transparent;
+  color: $text;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color 0.2s $ease,
+    border-color 0.2s $ease,
+    color 0.2s $ease;
+  @include focus;
+  &:hover:not([aria-disabled]) {
+    border-color: color-mix(in srgb, #{$accent} 45%, transparent);
+  }
+  &[data-outside] {
+    color: $soft;
+  }
+  &[aria-current="date"] {
+    border-color: $line;
+    font-weight: 700;
+  }
+  &[data-mark="inside"] {
+    background: color-mix(in srgb, #{$accent} 14%, transparent);
+  }
+  &[data-mark="selected"],
+  &[data-mark="start"],
+  &[data-mark="end"] {
+    background: $accent;
+    color: $accent-text;
+    font-weight: 700;
+  }
+  &[aria-disabled] {
+    cursor: default;
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step,
+  .day {
+    transition: none;
+  }
+}

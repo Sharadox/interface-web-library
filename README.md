@@ -1,7 +1,9 @@
 # @sharadox/interface-web-library
 
 Accessible, themable interface pieces for web applications: buttons, cards, dialogs, one-time code boxes, switches,
-text fields with prefixes, text areas, tips, copy buttons, skeletons and notifications. React 19, no global stylesheet: each piece
+text fields with prefixes, text areas, number fields, tips, copy buttons, skeletons, notifications, status badges,
+progress bars, timelines and empty states, and the screen helpers applications are made with (actions answered by a
+notification, optimistic lists, lists a page at a time, editable panels). React 19, no global stylesheet: each piece
 ships its own CSS module, and an application dresses them all in its look with `InterfaceTheme`.
 
 Every piece follows the same rules: anything pending shows a loader where it happens, a change shows at once and goes
@@ -26,7 +28,7 @@ anything left out keeps its plain default. `interfaceThemeStyle(theme)` gives th
 | ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | `background`, `surface`, `surfaceRaised`                                                                                                       | the page, panels, cards, menus and dialogs                                          |
 | `text`, `textSoft`, `line`                                                                                                                     | text, secondary text, lines                                                         |
-| `accent`, `accentText`, `danger`, `success`                                                                                                    | buttons, focus rings and links; errors; successes                                   |
+| `accent`, `accentText`, `danger`, `success`, `warning`                                                                                         | buttons, focus rings and links; errors; successes; waiting and late                 |
 | `radius`, `smallRadius`, `shadow`                                                                                                              | corners and the shadow of what floats                                               |
 | `font`, `fontDisplay`                                                                                                                          | text and headings                                                                   |
 | `barHeight`                                                                                                                                    | the site's fixed bar: notifications sit below it                                    |
@@ -46,11 +48,20 @@ anything left out keeps its plain default. `interfaceThemeStyle(theme)` gives th
 
 ## Pieces
 
+- **`action-menu`** `ActionMenu({ label, items: { key, label, icon?, tone?, disabled?, onSelect }[], className? })`: a
+  "more" button opening a menu of actions (the ARIA menu button: arrows skip disabled items and wrap, Home, End,
+  Enter, Escape, Tab or a click outside close it and focus returns to the button).
 - **`button`** `Button({ look?, pending?, pendingLabel?, icon?, arrow?, ...button })`: `primary` (filled),
   `secondary` (outlined), `plain` (text) or `danger`; an arrow after the words that slides on hover (`arrow`); while
   `pending` a spinner, marked busy, clicks ignored. With `href` a link that looks the same, with the arrow unless
   `arrow={false}`: next/link's `Link`, or the site's own `link` component (one that glides to sections), with
   `target`/`rel` for a new tab.
+- **`calendar`** `Calendar({ events: { id, title, start, end, tone?, href? }[], words: { views, day, week, month, today,
+previous, next, more(count) }, locale, timeZone?, view?, defaultView?, onViewChange?, date?, defaultDate?,
+onDateChange?, today?, weekStart?, scrollHour?, onSelect?, className? })`: day, week and month views with Today,
+  Previous and Next; day and week place events by time (overlapping ones side by side) in a styled scroll area opened
+  at `scrollHour`, events over midnight on both days; below 720 px the week is a list of days; the month shows three
+  events a day, then "N More". Events with `href` are links, the others buttons (`onSelect`).
 - **`card`** `Card({ title?, description?, tone?, action?, children })`: a panel whose edge and surface catch the
   pointer's light (pointer-web-library's spotlight; the theme decides the light); `tone="danger"` for what can't be
   undone; an `action` (an Edit button) sits beside the content, centered on the card's height.
@@ -60,28 +71,120 @@ anything left out keeps its plain default. `interfaceThemeStyle(theme)` gives th
   per digit, square and spread over the width, pasting fills them all, Backspace or Delete clears the box it is on,
   `onComplete` once full; each box reads "Code, digit 3 of 6".
 - **`copy-button`** `CopyButton({ value, label, copiedLabel, onCopied? })`.
+- **`empty-state`** `EmptyState({ title, icon?, description?, action?, headingLevel?, compact?, className? })`: what a
+  list or an area shows while it has nothing: an icon, a heading (level 3 unless told), what will bring something
+  here, and the action that adds the first one, centered.
+- **`data-table`** `DataTable({ caption, columns: { key, label, cell, sortable?, compare?, align?, width? }[], rows,
+identify, words: { actions, loading, sortBy, ascending, descending }, primary?, sort?, onSortChange?, actions?,
+onRowSelect?, rowHref?, loading?, loadingRows?, sentinel?, empty?, className? })`: a sortable table (headers as
+  buttons with `aria-sort`; sorted on the client with a column's `compare`, or by the server through `sort` and
+  `onSortChange`), paged with `usePagedList` (skeleton rows while `rows` is undefined or `loading`, the `sentinel` at
+  its end), row actions in their own column, a row opened by `onRowSelect` or `rowHref`, and `empty` when there is
+  nothing. Above 720 px of its container a table scrolling sideways in a styled scroll area; below, a list of cards
+  (the primary column as each card's heading, the others as label and value lines, actions centered on the card's
+  height) with a Sort By select; screen readers get only the one shown.
+- **`date-field`** `DateField({ label, words: { chooseDate, previousMonth, nextMonth }, locale, value?, defaultValue?,
+onChange?, name?, min?, max?, weekStart?, today?, placeholder?, hint?, error?, disabled?, required? })`: a date
+  typed in the reader's order ("02/01/2026" in Portuguese) or picked from the interface's own month grid (never the
+  browser's picker), opened by a calendar button that is its own section of the field; the value is ISO
+  (`yyyy-mm-dd`, in a hidden field with `name`), "" while what is typed isn't a date within the limits.
+- **`date-range`** `DateRange({ label, words: { chooseDates, start, end, previousMonth, nextMonth }, locale, value?,
+defaultValue?, onChange?, name?, startName?, endName?, min?, max?, … })`: a start and an end, typed or picked in one
+  grid (the first pick the start, the second the end, either order, previewed under the pointer or the keyboard);
+  `name` sends `<name>-start` and `<name>-end`.
+- **`date-time-field`** `DateTimeField({ label, timeLabel, words, locale, value?, defaultValue?, onChange?, name?,
+minuteStep?, min?, max?, … })`: a date field beside the interface's own select of times every `minuteStep` (15),
+  giving `yyyy-mm-ddThh:mm` once both are there.
 - **`dialog`** `Dialog({ open, onClose, title, closeLabel, children })`: the browser's modal dialog, always centered,
   closed by Escape, its button or the backdrop, leaving with its opening animation backwards.
+- **`filter-bar`** `FilterBar({ words: { search, searchPlaceholder?, searchClear, filters, filtersClear }, search?,
+onSearchChange?, chips?: { value, label, count? }[], selected?, onSelectedChange?, single?, className? })`: a search
+  field (its icon and clear button sections of their own; Escape clears it) and filter chips drawn like the checkboxes
+  (outlined, filled once on, `aria-pressed`), scrolling sideways on phones, with Clear Filters once any is on.
+- **`number-field`** `NumberField({ label, words: { decrease, increase }, value?, defaultValue?, onChange?, name?,
+min?, max?, step?, decimals?, locale?, prefix?, suffix?, stepper?, hint?, error?, disabled? })`: a spin button typed
+  the reader's way ("1234,5" in Portuguese), sent as a plain number in a hidden field, rounded to its decimals (the
+  step's unless told) and kept within its limits on leaving it; arrows, PageUp, PageDown, Home and End move it, as do
+  its − and + buttons; a unit before or after is its own section.
 - **`pending-mark`** `PendingMark({ label })`: a small spinner with "Saving…" beside a value already shown as it will
   be.
 - **`skeleton`** `Skeleton({ label, shape?, lines?, rows?, height? })`: `lines`, `card`, `list`, `profile` or `cards`,
   shimmering, read once by screen readers.
+- **`progress-bar`** `ProgressBar({ label, value?, max?, valueText?, tone?, hideLabel?, className? })`: how far
+  something has come ("Tasks Done · 3 of 8"), filling smoothly, read aloud as a progress bar; busy (sliding) without
+  a value.
 - **`select`** `Select({ label, options, value?, defaultValue?, onChange?, name?, placeholder?, disabled? })`: a select
   drawn by the interface, keyboard and screen readers as a native one (arrows, Home, End, letters, Enter, Escape).
 - **`skeleton-value`** `SkeletonValue({ label?, width?, circle? })`: a skeleton for one value (a name, a count, a
   picture), so the labels and buttons around it show at once.
+- **`status-badge`** `StatusBadge({ tone?, icon?, children, ...span })`: a state in a small pill, its words first
+  and a dot (or an icon) in its tone's color: `neutral`, `accent`, `success`, `warning` or `danger`; a long state ends
+  in an ellipsis rather than overflowing.
+- **`stepper`** `Stepper({ label, steps: { key, label, description? }[], current, orientation?, onStepSelect?,
+className? })`: the steps of a process as an ordered list: finished ones checked, the current one marked
+  (`aria-current="step"`), upcoming ones soft, joined by a line that fills; vertical below 560 px of its container or
+  when asked; finished steps are buttons with `onStepSelect`.
 - **`switch`** `Switch({ label, checked, onChange, disabled? })`: flips the moment it's pressed with a loader on its
   knob, and flips back when `onChange` answers false.
+- **`tabs`** `Tabs({ label, tabs: { value, label, count?, badge?, panel?, href? }[], value?, defaultValue?, onChange?,
+keepMounted?, className? })`: ARIA tabs (roving focus; arrows, Home and End choose at once) with a line gliding
+  under the chosen one, scrolling sideways when too wide; with `href` on the tabs, a menu of links (`aria-current`) for
+  an application's areas.
 - **`text-area`** `TextArea({ label, tip?, hint?, error?, ...textarea })`: the text field's twin for longer writing (same label,
   tip, hint, error, border and focus), resized only in height, with the interface's thin scrollbar.
 - **`text-field`** `TextField({ label, tip?, prefix?, suffix?, hint?, error?, ...input })`: the prefix ("@") and suffix
   are their own sections, at least square, never part of the value; an error marks it invalid and is read with it.
+- **`timeline`** `Timeline({ label, items: { key, title, time?, timeText?, description?, icon?, tone? }[], reversed?,
+className? })`: what happened, in order, as an ordered list down a line, each event with its mark, title,
+  machine-readable time and details.
 - **`tip`** `Tip({ text, label })`: a question mark beside a label that explains it.
 - **`toast`** `ToastProvider({ label, dismissLabel, duration?, children })` and `useToast().notify(message, tone?)`:
   notifications at the top right below the bar, hiding themselves after a few seconds or closed by hand.
 
+## Screen helpers
+
+The ways an application's screens work, shared by every application (moved from `@sharadox/account-web-library`, which
+re-exports them):
+
+- **`screen-action`** `useScreenAction(words)` → `run(action, done?)`: runs a server action answering `ScreenAnswer`
+  (null once done, or a `ScreenRefusal` `{ reason, retryAfterSeconds? }`) and shows a notification: `done` (or
+  `words.done`), `words.explain(refusal)`, or `words.failed` when it threw; true when done, so the screen keeps its
+  instant change or takes it back. Keep `words` stable.
+- **`optimistic-list`** `useOptimisticList(base, identify)` → `{ items: { item, pending }[], add(item, run), remove(id,
+run) }`: additions and removals show at once with a loader, and go back when `run` answers false.
+- **`page`** (server, needs `kysely`) `readPage(query, keys, { cursor?, limit? })` → `Page<Row>` `{ items, nextCursor }`
+  (keyset paging, 100 a page at most), `readEveryPage(read)`, `pageLimit`, `encodeCursor`, `decodeCursor`, `isCursor`,
+  `PAGE_SIZE`, `PageInputError`; types `PageInput`, `Page<Item>`, `PageKey`.
+- **`paged-list`** `usePagedList(page, readPage, identify)` → `{ items, loading, complete, sentinel }`: a list a page at
+  a time on screen, the next page read as the list's end scrolls near.
+- **`page-sentinel`** `PageSentinel({ onVisible })`: the invisible mark at a list's end that asks for the next page.
+- **`editable-field`** `EditablePanel({ words: { edit, save, cancel, saving, saved }, label, view, fields, onSave,
+preview?, ready?, note?, editLabel?, editButton?, extra? })`: data shown read-only with Edit, then its fields with
+  Save and Cancel (or Escape); with `preview` the new value shows at once, marked as saving, and a refusal brings the
+  form back as typed with its reason; `editButton` draws the Edit button another way (one disabled with why).
+- **`identifier-words`** `identifierWord(words, identifier, applicationIdentifier?)`: an identifier's words (the
+  database keeps identifiers, never display text), the Application's own first, without regard to case, else the
+  identifier itself; type `IdentifierWords`.
+
+The date pieces are made of smaller ones, usable alone: **`month-grid`** `MonthGrid` (the ARIA date picker's grid:
+arrows, Home, End, PageUp, PageDown, with Shift a year, Enter, Space; limits), **`date-popup`** `DatePopup` (the
+non-modal popup under a field, closed by Escape or a press outside, focus returned), **`date-text-input`**
+`DateTextInput` (a typed date in the reader's order), **`date-text`** (`dateTextPattern`, `formatDateText`,
+`parseDateText`) and **`calendar-date`** (ISO date arithmetic: `parseIsoDate`, `formatIsoDate`, `addDays`, `addMonths`,
+`weekdayOf`, `startOfWeek`, `monthWeeks`, `clampIsoDate`, `zonedParts`, `todayIsoDate`).
+
+## Styles
+
 Styles for your own CSS modules: `@use "style/interface" as *;` (from this package's `source`) gives the tokens
-(`$accent`, `$surface`, …) and the `scrollbar`, `focus` and `card` mixins.
+(`$accent`, `$surface`, `$warning`, …) and the `scrollbar`, `focus`, `card`, `visually-hidden` and `control-field`
+mixins.
+
+## Visual tests
+
+Every piece has a fixture (`source/<piece>/test-fixture/index.tsx`) showing its states, and an `end-to-end-test.ts`
+that screenshots it in two looks (the plain defaults and a dark, gold one) on a desktop, a phone and at 320 px, where
+nothing may overflow the page. `pnpm visual:start` serves the fixtures (`/?piece=<folder>&theme=plain|decorated`) with
+Vite; `pnpm test:end-to-end` runs Playwright against them (`--update-snapshots` keeps new screenshots).
 
 ## License
 

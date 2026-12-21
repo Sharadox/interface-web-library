@@ -1,0 +1,192 @@
+@use "style/interface" as *;
+
+:where(.bar) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+.hidden {
+  @include visually-hidden;
+}
+/* The search: the icon, the typing and the clear button, each its own section of one field. */
+.search {
+  display: flex;
+  flex: 1 1 260px;
+  align-items: stretch;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid $field-border;
+  border-radius: $small-radius;
+  background: $field-background;
+  overflow: hidden;
+  transition:
+    border-color 0.3s $ease,
+    box-shadow 0.4s $ease;
+  &:hover {
+    border-color: color-mix(in srgb, #{$accent} 45%, transparent);
+  }
+  &:focus-within {
+    border-color: $accent;
+    box-shadow: $field-focus;
+  }
+}
+.prefix,
+.clear {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: $field-height;
+  background: $surface;
+  color: $soft;
+  font-size: 16px;
+}
+.prefix {
+  border-right: 1px solid $line;
+}
+.clear {
+  border: 0;
+  border-left: 1px solid $line;
+  cursor: pointer;
+  animation: appear 0.25s $ease;
+  transition: color 0.2s $ease;
+  &:hover {
+    color: $text;
+  }
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: -2px;
+  }
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: $field-height;
+  padding: 0 12px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: $text;
+  font: inherit;
+  font-size: 16px;
+  appearance: none;
+  &::placeholder {
+    color: $soft;
+  }
+  &::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}
+/* The chips: one line that scrolls sideways when it is wider than the screen. */
+.chips {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 2px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  @include scrollbar;
+}
+/* Off: outlined like a secondary button. On: filled like a primary one. */
+.chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px $line;
+  color: $text;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.25s $ease,
+    box-shadow 0.25s $ease,
+    color 0.25s $ease,
+    padding 0.25s $ease;
+  @include focus;
+  &:hover {
+    box-shadow: inset 0 0 0 1px $soft;
+  }
+  &[aria-pressed="true"] {
+    background: $accent;
+    box-shadow: inset 0 0 0 1px $accent;
+    color: $accent-text;
+  }
+}
+/* No room while off (its gap taken back too), growing in as the chip turns on. */
+.check {
+  width: 0;
+  margin-inline-end: -6px;
+  font-size: 14px;
+  opacity: 0;
+  transition:
+    width 0.25s $ease,
+    margin 0.25s $ease,
+    opacity 0.2s $ease;
+  [aria-pressed="true"] > & {
+    width: 14px;
+    margin-inline-end: 0;
+    opacity: 1;
+  }
+}
+.count {
+  min-width: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  font-size: 11px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.reset {
+  flex: none;
+  min-height: 34px;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: $soft;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  animation: appear 0.25s $ease;
+  @include focus;
+  &:hover {
+    color: $text;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .search,
+  .chip,
+  .check,
+  .clear {
+    transition: none;
+  }
+  .clear,
+  .reset {
+    animation: none;
+  }
+}

@@ -1,0 +1,40 @@
+@use "style/interface" as *;
+@use "date-text-input/frame";
+
+:where(.field) {
+  @include frame.field;
+}
+.label {
+  @include frame.label;
+}
+.group {
+  @include frame.group;
+  @include frame.reduced-motion;
+}
+.invalid {
+  @include frame.invalid;
+}
+.input {
+  @include frame.input;
+  padding: 0 8px 0 12px;
+  @media (max-width: 400px) {
+    padding: 0 2px 0 10px;
+  }
+}
+.separator {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: $soft;
+}
+.button {
+  @include frame.button;
+  @include frame.reduced-motion;
+}
+.hint {
+  @include frame.hint;
+}
+.error {
+  @include frame.error;
+}
