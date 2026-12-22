@@ -31,5 +31,7 @@ export interface FilterBarProperties {
   onSelectedChange?: (selected: string[]) => void;
   /** One chip at a time (turning one on turns the others off). */
   single?: boolean;
+  /** Accepts nothing: the search and every chip are disabled (while the list's data is still on its way). */
+  disabled?: boolean;
   className?: string;
 }

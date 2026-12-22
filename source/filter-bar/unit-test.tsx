@@ -95,3 +95,26 @@ test("one chip at a time when single; without chips or search, only what is give
   expect(screen.queryByRole("group")).toBeNull();
   expect(screen.getByRole("searchbox")).toBeTruthy();
 });
+
+test("disabled: the search, the chips and Clear Filters accept nothing until the data is there", () => {
+  const change = vi.fn();
+  const search = vi.fn();
+  render(
+    <FilterBar
+      words={WORDS}
+      search="Silva"
+      onSearchChange={search}
+      chips={CHIPS}
+      selected={["draft"]}
+      onSelectedChange={change}
+      disabled
+    />,
+  );
+  expect((screen.getByRole("searchbox") as HTMLInputElement).disabled).toBe(true);
+  expect((screen.getByRole("button", { name: "Clear the Search" }) as HTMLButtonElement).disabled).toBe(true);
+  for (const name of ["Drafts 4", "Quoted", "Accepted 0", "Clear Filters"])
+    expect((screen.getByRole("button", { name }) as HTMLButtonElement).disabled).toBe(true);
+  expect(screen.getByRole("group").getAttribute("aria-disabled")).toBe("true");
+  fireEvent.click(screen.getByRole("button", { name: "Quoted" }));
+  expect(change).not.toHaveBeenCalled();
+});
