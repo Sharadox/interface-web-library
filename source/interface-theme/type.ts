@@ -16,6 +16,8 @@ export interface InterfaceThemeValues {
   /** Text on the accent. */
   accentText: string;
   danger: string;
+  /** Words on the danger color (a danger button): white unless set; pick one at 4.5:1 or more against `danger`. */
+  dangerText: string;
   success: string;
   /** Waiting, late, needs attention. */
   warning: string;
