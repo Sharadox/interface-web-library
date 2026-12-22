@@ -8,6 +8,19 @@
   gap: 12px;
   min-width: 0;
 }
+/* Disabled: dimmed, the pointer's hover answered by nothing. */
+.disabled {
+  .search {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .chip,
+  .reset {
+    opacity: 0.6;
+    cursor: default;
+    pointer-events: none;
+  }
+}
 .hidden {
   @include visually-hidden;
 }
@@ -80,19 +93,17 @@
     appearance: none;
   }
 }
-/* The chips: one line that scrolls sideways when it is wider than the screen. */
+/* The chips: on as many lines as they take, every one in view. */
 .chips {
   display: flex;
   flex: 1 1 auto;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-start;
   gap: 8px;
   min-width: 0;
   max-width: 100%;
   padding: 2px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  @include scrollbar;
 }
 /* Off: outlined like a secondary button. On: filled like a primary one. */
 .chip {

@@ -64,7 +64,8 @@ onDateChange?, today?, weekStart?, scrollHour?, onSelect?, className? })`: day, 
   events a day, then "N More". Events with `href` are links, the others buttons (`onSelect`).
 - **`card`** `Card({ title?, description?, tone?, action?, children })`: a panel whose edge and surface catch the
   pointer's light (pointer-web-library's spotlight; the theme decides the light); `tone="danger"` for what can't be
-  undone; an `action` (an Edit button) sits beside the content, centered on the card's height.
+  undone; an `action` (an Edit button) sits beside the content, centered on the card's height, and goes under it, at
+  its end, on a card too narrow for both (the content keeps at least 180 px).
 - **`checkbox`** `Checkbox({ label, ...input })`: a real checkbox drawn like the buttons: outlined like a secondary
   button unchecked, filled like a primary one checked.
 - **`code-boxes`** `CodeBoxes({ label, digitLabel, ofLabel, length?, onComplete?, invalid?, disabled?, ... })`: one box
@@ -98,9 +99,10 @@ minuteStep?, min?, max?, … })`: a date field beside the interface's own select
 - **`dialog`** `Dialog({ open, onClose, title, closeLabel, children })`: the browser's modal dialog, always centered,
   closed by Escape, its button or the backdrop, leaving with its opening animation backwards.
 - **`filter-bar`** `FilterBar({ words: { search, searchPlaceholder?, searchClear, filters, filtersClear }, search?,
-onSearchChange?, chips?: { value, label, count? }[], selected?, onSelectedChange?, single?, className? })`: a search
+onSearchChange?, chips?: { value, label, count? }[], selected?, onSelectedChange?, single?, disabled?, className? })`: a search
   field (its icon and clear button sections of their own; Escape clears it) and filter chips drawn like the checkboxes
-  (outlined, filled once on, `aria-pressed`), scrolling sideways on phones, with Clear Filters once any is on.
+  (outlined, filled once on, `aria-pressed`), on as many lines as they take, with Clear Filters once any is on;
+  `disabled` accepts nothing while the list's data is on its way.
 - **`number-field`** `NumberField({ label, words: { decrease, increase }, value?, defaultValue?, onChange?, name?,
 min?, max?, step?, decimals?, locale?, prefix?, suffix?, stepper?, hint?, error?, disabled? })`: a spin button typed
   the reader's way ("1234,5" in Portuguese), sent as a plain number in a hidden field, rounded to its decimals (the
@@ -161,7 +163,8 @@ run) }`: additions and removals show at once with a loader, and go back when `ru
 - **`editable-field`** `EditablePanel({ words: { edit, save, cancel, saving, saved }, label, view, fields, onSave,
 preview?, ready?, note?, editLabel?, editButton?, extra? })`: data shown read-only with Edit, then its fields with
   Save and Cancel (or Escape); with `preview` the new value shows at once, marked as saving, and a refusal brings the
-  form back as typed with its reason; `editButton` draws the Edit button another way (one disabled with why).
+  form back as typed with its reason; `editButton` draws the Edit button another way (one disabled with why). Its
+  buttons sit beside the value, and under it when both don't fit.
 - **`identifier-words`** `identifierWord(words, identifier, applicationIdentifier?)`: an identifier's words (the
   database keeps identifiers, never display text), the Application's own first, without regard to case, else the
   identifier itself; type `IdentifierWords`.

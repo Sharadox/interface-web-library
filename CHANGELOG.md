@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/interface-web-library`, newest first.
 
+## 0.5.2
+
+Card's action and EditablePanel's buttons go under the content on a card too narrow for both, instead of squeezing it; FilterBar's chips wrap onto lines (no more sideways scrolling) and FilterBar gains disabled. The visual tests fail on anything reaching past the screen's set width, and Card and EditablePanel have fixtures and visual tests.
+
 ## 0.5.1
 
 `calendar-date` reads time zones with time-web-library's `zonedParts` and moves days with its `addDays` (re-exported as before), instead of copies of its own; its API is unchanged.
