@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/interface-web-library`, newest first.
 
+## 0.5.3
+
+New theme value dangerText (--interface-danger-text, white by default): the words on a danger button, so a light danger color (Luis Pires Decor's coral) can keep WCAG AA contrast. A contrast test checks the danger button in both looks.
+
 ## 0.5.2
 
 Card's action and EditablePanel's buttons go under the content on a card too narrow for both, instead of squeezing it; FilterBar's chips wrap onto lines (no more sideways scrolling) and FilterBar gains disabled. The visual tests fail on anything reaching past the screen's set width, and Card and EditablePanel have fixtures and visual tests.

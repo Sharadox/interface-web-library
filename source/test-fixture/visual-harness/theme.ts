@@ -18,6 +18,7 @@ export const HARNESS_THEMES: Record<
       accent: "#e3c77d",
       accentText: "#120d04",
       danger: "#e5766c",
+      dangerText: "#120d04",
       success: "#8fd19e",
       radius: "18px",
       smallRadius: "12px",
