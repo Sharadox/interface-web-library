@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/interface-web-library`, newest first.
 
+## 0.5.7
+
+A Select is as wide as its box: a chosen option with a long name is cut short with an ellipsis instead of pushing its form, card or dialog wider (Record Arrival's dialog reached 742 px in 438 px).
+
 ## 0.5.6
 
 NumberField sends a typed, pasted or filled-in number to onChange and the form at once, not only once the field is left (Add stayed disabled after a paste or autofill); a dialog test checks a dialog's content never reaches past its width.

@@ -117,7 +117,8 @@ min?, max?, step?, decimals?, locale?, prefix?, suffix?, stepper?, hint?, error?
   something has come ("Tasks Done · 3 of 8"), filling smoothly, read aloud as a progress bar; busy (sliding) without
   a value.
 - **`select`** `Select({ label, options, value?, defaultValue?, onChange?, name?, placeholder?, disabled? })`: a select
-  drawn by the interface, keyboard and screen readers as a native one (arrows, Home, End, letters, Enter, Escape).
+  drawn by the interface, keyboard and screen readers as a native one (arrows, Home, End, letters, Enter, Escape); as
+  wide as its box, a long chosen name cut short with an ellipsis, never pushing a dialog or a form wider.
 - **`skeleton-value`** `SkeletonValue({ label?, width?, circle? })`: a skeleton for one value (a name, a count, a
   picture), so the labels and buttons around it show at once.
 - **`status-badge`** `StatusBadge({ tone?, icon?, children, ...span })`: a state in a small pill, its words first
