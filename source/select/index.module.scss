@@ -3,6 +3,8 @@
 :where(.field) {
   position: relative;
   display: grid;
+  // As wide as its box, never its chosen option's whole name (cut short with an ellipsis instead).
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
   min-width: 0;
   text-align: start;
