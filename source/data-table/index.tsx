@@ -65,12 +65,17 @@ export function DataTable<Row>({
   /** The primary cell: a link, a button that opens the row, or the cell as it is. */
   const primaryCell = (row: Row): ReactNode => {
     const content = primaryColumn.cell(row);
-    if (rowHref)
+    if (rowHref) {
+      const href = rowHref(row);
       return (
-        <Link href={rowHref(row)} className={styles.open}>
+        // A stored file (`/file/…`, file-web-library's convention) answers with a redirect to storage that a prefetch
+        // can't follow (CORS): its row never prefetches it. (This library sits below file-web-library, so it can't
+        // import `isFileAddress`.)
+        <Link href={href} className={styles.open} {...(href.startsWith("/file/") ? { prefetch: false } : {})}>
           {content}
         </Link>
       );
+    }
     if (onRowSelect)
       return (
         <button type="button" className={styles.open} onClick={() => onRowSelect(row)}>

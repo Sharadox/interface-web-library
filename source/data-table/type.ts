@@ -51,7 +51,7 @@ export interface DataTableProperties<Row> {
   actions?: (row: Row) => ReactNode;
   /** Opens a row: its primary cell becomes a button, and a click anywhere on the row opens it. */
   onRowSelect?: (row: Row) => void;
-  /** Where a row leads: its primary cell becomes a link. */
+  /** Where a row leads: its primary cell becomes a link (never prefetched when it is a stored file's, `/file/…`). */
   rowHref?: (row: Row) => string;
   /** The next page is on its way (`usePagedList`'s `loading`): skeleton rows follow the rows. */
   loading?: boolean;

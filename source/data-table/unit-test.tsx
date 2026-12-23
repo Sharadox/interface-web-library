@@ -2,8 +2,17 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 import { DataTable } from "@sharadox/interface-web-library/data-table";
+import type { ComponentProps } from "react";
 import type { DataTableColumn, DataTableWords } from "@sharadox/interface-web-library/data-table/type";
 
+// next/link prefetches what it links to: each link's prefetch setting is kept to be checked.
+const linkPrefetch = new Map<string, boolean | null | undefined>();
+vi.mock("next/link", () => ({
+  default: ({ prefetch, ...properties }: ComponentProps<"a"> & { prefetch?: boolean | null }) => {
+    linkPrefetch.set(String(properties.href), prefetch);
+    return <a {...properties} />;
+  },
+}));
 afterEach(cleanup);
 
 interface Job {
@@ -224,4 +233,20 @@ test("without sortable columns there is no sort select; another primary column h
   const first = within(screen.getByRole("list", { name: "Jobs" })).getAllByRole("listitem")[0]!;
   expect(within(first).getByRole("heading").textContent).toBe("Bea");
   expect(within(first).getByText("Number").nextElementSibling!.textContent).toBe("#12");
+});
+
+test("a row that opens a stored file (/file/…) never prefetches it; other rows keep next/link's prefetch", () => {
+  render(
+    <DataTable
+      caption="Jobs"
+      columns={COLUMNS}
+      rows={JOBS}
+      identify={(job) => job.id}
+      words={WORDS}
+      rowHref={(job) => (job.id === "a" ? `/file/${job.id}.pdf` : `/en/job/${job.number}`)}
+    />,
+  );
+  expect(within(table()).getByRole("link", { name: "#12" }).getAttribute("href")).toBe("/file/a.pdf");
+  expect(linkPrefetch.get("/file/a.pdf")).toBe(false);
+  expect(linkPrefetch.get("/en/job/7")).toBeUndefined();
 });
