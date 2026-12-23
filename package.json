@@ -1,6 +1,6 @@
 {
   "name": "@sharadox/interface-web-library",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "description": "Accessible, themable interface pieces for web applications (buttons, cards, dialogs, fields, selects, tables, tabs, calendars, badges, progress, timelines, notifications…) and the screen helpers applications are made with.",
   "private": false,
   "license": "SEE LICENSE IN LICENSE.md",
@@ -71,9 +71,9 @@
   },
   "dependencies": {
     "@sharadox/icon-web-library": "0.9.1-development.94",
-    "@sharadox/pointer-web-library": "0.4.0-development.33",
-    "@sharadox/time-web-library": "0.5.0-development.65",
-    "@sharadox/web-library": "0.12.0-development.49"
+    "@sharadox/pointer-web-library": "0.5.1-development.65",
+    "@sharadox/time-web-library": "0.5.1-development.68",
+    "@sharadox/web-library": "0.12.1-development.75"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.5.16",

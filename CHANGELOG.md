@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/interface-web-library`, newest first.
 
+## 0.5.5
+
+Uses the newest development builds (web-library 0.12.1-development.75 and the libraries below it), so the Luis Pires Decor sites install one copy of each.
+
 ## 0.5.4
 
 DataTable: a row that opens a stored file (/file/…) never prefetches it.
