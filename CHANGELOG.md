@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/interface-web-library`, newest first.
 
+## 0.5.4
+
+DataTable: a row that opens a stored file (/file/…) never prefetches it.
+
 ## 0.5.3
 
 New theme value dangerText (--interface-danger-text, white by default): the words on a danger button, so a light danger color (Luis Pires Decor's coral) can keep WCAG AA contrast. A contrast test checks the danger button in both looks.

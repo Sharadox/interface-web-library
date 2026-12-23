@@ -80,7 +80,7 @@ identify, words: { actions, loading, sortBy, ascending, descending }, primary?, 
 onRowSelect?, rowHref?, loading?, loadingRows?, sentinel?, empty?, className? })`: a sortable table (headers as
   buttons with `aria-sort`; sorted on the client with a column's `compare`, or by the server through `sort` and
   `onSortChange`), paged with `usePagedList` (skeleton rows while `rows` is undefined or `loading`, the `sentinel` at
-  its end), row actions in their own column, a row opened by `onRowSelect` or `rowHref`, and `empty` when there is
+  its end), row actions in their own column, a row opened by `onRowSelect` or `rowHref` (a stored file's, `/file/…`, never prefetched), and `empty` when there is
   nothing. Above 720 px of its container a table scrolling sideways in a styled scroll area; below, a list of cards
   (the primary column as each card's heading, the others as label and value lines, actions centered on the card's
   height) with a Sort By select; screen readers get only the one shown.
