@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/interface-web-library`, newest first.
 
+## 0.5.6
+
+NumberField sends a typed, pasted or filled-in number to onChange and the form at once, not only once the field is left (Add stayed disabled after a paste or autofill); a dialog test checks a dialog's content never reaches past its width.
+
 ## 0.5.5
 
 Uses the newest development builds (web-library 0.12.1-development.75 and the libraries below it), so the Luis Pires Decor sites install one copy of each.

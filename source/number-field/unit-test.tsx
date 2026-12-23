@@ -154,3 +154,32 @@ test("decimals as asked, in English by default", () => {
   // In English a comma groups thousands: 7,5 is 75.
   expect(hidden().value).toBe("75");
 });
+
+test("a value filled or pasted in reaches the parent and the form at once, before the field is left", () => {
+  const change = vi.fn();
+  render(
+    <NumberField
+      label="Quantity"
+      name="quantity"
+      locale="pt"
+      words={WORDS}
+      min={0.001}
+      decimals={3}
+      onChange={change}
+    />,
+  );
+  // Filled in one go (a paste, autofill, a test's fill): no keystroke, no blur.
+  fireEvent.input(box(), { target: { value: "8" } });
+  expect(change).toHaveBeenLastCalledWith(8);
+  expect(hidden().value).toBe("8");
+  fireEvent.input(box(), { target: { value: "2,5" } });
+  expect(change).toHaveBeenLastCalledWith(2.5);
+  // What can't be read yet keeps the last number, and the text stays as typed.
+  change.mockClear();
+  fireEvent.input(box(), { target: { value: "2,5x" } });
+  expect(change).not.toHaveBeenCalled();
+  expect((box() as HTMLInputElement).value).toBe("2,5x");
+  expect(hidden().value).toBe("2.5");
+  fireEvent.input(box(), { target: { value: "" } });
+  expect(change).toHaveBeenLastCalledWith(null);
+});
