@@ -105,8 +105,9 @@ onSearchChange?, chips?: { value, label, count? }[], selected?, onSelectedChange
   `disabled` accepts nothing while the list's data is on its way.
 - **`number-field`** `NumberField({ label, words: { decrease, increase }, value?, defaultValue?, onChange?, name?,
 min?, max?, step?, decimals?, locale?, prefix?, suffix?, stepper?, hint?, error?, disabled? })`: a spin button typed
-  the reader's way ("1234,5" in Portuguese), sent as a plain number in a hidden field, rounded to its decimals (the
-  step's unless told) and kept within its limits on leaving it; arrows, PageUp, PageDown, Home and End move it, as do
+  the reader's way ("1234,5" in Portuguese), sent as a plain number in a hidden field and to `onChange` as soon as it
+  reads as one (typed, pasted or filled in, before the field is left), rounded to its decimals (the step's unless
+  told) and kept within its limits, and shown that way on leaving it; arrows, PageUp, PageDown, Home and End move it, as do
   its − and + buttons; a unit before or after is its own section.
 - **`pending-mark`** `PendingMark({ label })`: a small spinner with "Saving…" beside a value already shown as it will
   be.

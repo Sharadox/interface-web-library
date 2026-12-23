@@ -10,7 +10,8 @@ const decimalsOf = (number: number) => (String(number).split(".")[1] ?? "").leng
 
 /**
  * A labelled number field (a spin button): typed the reader's way ("1234,5" in Portuguese), kept and sent as a plain
- * number, rounded to its decimals and brought within its limits on leaving it; the arrows, PageUp, PageDown, Home and
+ * number as soon as it reads as one (typed, pasted or filled in: the parent's `onChange` and the form's value follow
+ * at once), rounded to its decimals and brought within its limits, and shown that way on leaving it; the arrows, PageUp, PageDown, Home and
  * End move it, as do its − and + buttons. A unit before or after is a section of its own.
  *
  * @example
@@ -74,6 +75,14 @@ export function NumberField({
     const number = Number(plain);
     return Number.isFinite(number) ? settle(number) : current;
   };
+  /** Text typed, pasted or filled in: kept as written, and its number (when it reads as one) sent at once. */
+  const type = (text: string) => {
+    setDraft(text);
+    const number = read(text);
+    if (number === current) return;
+    setOwn(number);
+    onChange?.(number);
+  };
   const move = (amount: number) => {
     if (disabled) return;
     const base = draft === null ? current : read(draft);
@@ -124,7 +133,7 @@ export function NumberField({
           aria-valuemax={max}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          onChange={(event) => setDraft(event.target.value)}
+          onChange={(event) => type(event.target.value)}
           onBlur={() => draft !== null && set(read(draft))}
           onKeyDown={keyDown}
         />
