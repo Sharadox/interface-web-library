@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/interface-web-library`, newest first.
 
+## 0.5.9
+
+Notifications shown while a dialog is open now sit inside it, above the dialog and its backdrop, their close button working.
+
 ## 0.5.8
 
 A list's Add with a value already listed asks the server instead of doing nothing; an editable panel's refusal shows once, on its field (refusalField) or under the form, and always as a notification; a card's action comes before its list on phones.

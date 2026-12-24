@@ -1,5 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Icon } from "@sharadox/icon-web-library/icon";
 import { classNames } from "@sharadox/web-library/class-name";
 import styles from "./index.module.scss";
@@ -53,8 +54,35 @@ function ToastItem({
 }
 
 /**
+ * The open dialog notifications show in (the last one in the page), or null: watched as dialogs open, close (one
+ * leaving, `data-closing`, no longer counts) and go. A modal dialog sits in the browser's top layer, above everything
+ * else, and makes the rest of the page inert: inside it, a notification shows above the dialog and its backdrop, and
+ * its close button works.
+ */
+function useDialogHost(): HTMLDialogElement | null {
+  const [host, setHost] = useState<HTMLDialogElement | null>(null);
+  useEffect(() => {
+    const find = () => {
+      const open = document.querySelectorAll<HTMLDialogElement>("dialog[open]:not([data-closing])");
+      setHost(open.length === 0 ? null : open[open.length - 1]!);
+    };
+    find();
+    const observer = new MutationObserver(find);
+    observer.observe(document.body, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ["open", "data-closing"],
+    });
+    return () => observer.disconnect();
+  }, []);
+  return host;
+}
+
+/**
  * Shows a notification after every action, at the top right just below the site's bar (inside the page, under the
- * profile picture): it goes after a few seconds, or when closed. At most four at once, newest last.
+ * profile picture): it goes after a few seconds, or when closed. At most four at once, newest last. While a dialog is
+ * open, they show inside it, so they are always above the dialog and its backdrop.
  *
  * @example
  * <ToastProvider label="Notifications" dismissLabel="Dismiss">{children}</ToastProvider>
@@ -70,14 +98,18 @@ export function ToastProvider({ label, dismissLabel, duration = 5000, children }
     }),
     [],
   );
+  const host = useDialogHost();
+  const region = (
+    <section className={styles.region} aria-label={label}>
+      {toasts.map((toast) => (
+        <ToastItem key={toast.id} toast={toast} duration={duration} dismissLabel={dismissLabel} onDismiss={dismiss} />
+      ))}
+    </section>
+  );
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <section className={styles.region} aria-label={label}>
-        {toasts.map((toast) => (
-          <ToastItem key={toast.id} toast={toast} duration={duration} dismissLabel={dismissLabel} onDismiss={dismiss} />
-        ))}
-      </section>
+      {host ? createPortal(region, host) : region}
     </ToastContext.Provider>
   );
 }

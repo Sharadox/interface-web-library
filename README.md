@@ -143,7 +143,9 @@ className? })`: what happened, in order, as an ordered list down a line, each ev
   machine-readable time and details.
 - **`tip`** `Tip({ text, label })`: a question mark beside a label that explains it.
 - **`toast`** `ToastProvider({ label, dismissLabel, duration?, children })` and `useToast().notify(message, tone?)`:
-  notifications at the top right below the bar, hiding themselves after a few seconds or closed by hand.
+  notifications at the top right below the bar, hiding themselves after a few seconds or closed by hand. While a
+  dialog is open they show inside it (the last one opened), so they are always above the dialog and its backdrop, and
+  their close button works.
 
 ## Screen helpers
 
