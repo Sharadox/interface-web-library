@@ -39,9 +39,27 @@ test("an added item shows at once with a loader, stays once done, and goes back 
   act(() => void list.add({ key: "c" }, () => second.promise));
   await act(async () => second.resolve(false));
   expect(screen.getByText("a,b")).toBeTruthy();
-  // Already there: nothing is added twice.
-  await act(async () => void (await list.add({ key: "a" }, async () => true)));
-  expect(screen.getByText("a,b")).toBeTruthy();
+});
+
+test("an item already listed is never refused without asking: the server decides, and no second row shows", async () => {
+  render(<Shown base={[{ key: "a" }]} />);
+  const asked = deferred();
+  let calls = 0;
+  let answer: Promise<boolean> = Promise.resolve(true);
+  act(() => {
+    answer = list.add({ key: "a" }, () => {
+      calls += 1;
+      return asked.promise;
+    });
+  });
+  expect(calls).toBe(1);
+  expect(screen.getByText("a")).toBeTruthy();
+  await act(async () => asked.resolve(false));
+  expect(await answer).toBe(false);
+  expect(screen.getByText("a")).toBeTruthy();
+  // Accepted (the server's own list then has it once): still one row.
+  expect(await act(async () => await list.add({ key: "a" }, async () => true))).toBe(true);
+  expect(screen.getByText("a")).toBeTruthy();
 });
 
 test("removing marks the item with a loader, then it goes; refused, it comes back", async () => {

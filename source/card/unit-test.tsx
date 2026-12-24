@@ -27,10 +27,40 @@ test("an action (an Edit button) sits beside the content, in the middle of the c
   const card = container.firstElementChild!;
   expect(card.className).toContain("withAction");
   expect(card.className).toContain("danger");
-  const [body, action] = Array.from(card.children);
-  expect(body!.textContent).toBe("NameAna");
+  expect(card.className).toContain("twoRows");
+  const [head, action, body] = Array.from(card.children);
+  expect(head!.textContent).toBe("Name");
+  expect(body!.textContent).toBe("Ana");
   expect(action!.className).toContain("action");
   expect(screen.getByRole("button", { name: "Edit" }).parentElement).toBe(action);
+});
+
+test("an action with only a heading, or only content, takes one row", () => {
+  const { container, rerender } = render(<Card title="Name" action={<button type="button">Edit</button>} />);
+  const card = () => container.firstElementChild!;
+  expect(card().className).not.toContain("twoRows");
+  expect(card().children).toHaveLength(2);
+  rerender(<Card action={<button type="button">Edit</button>}>Ana</Card>);
+  expect(card().className).not.toContain("twoRows");
+  expect(Array.from(card().children).map((child) => child.textContent)).toEqual(["Edit", "Ana"]);
+});
+
+test("its action (Add …) comes before what the card lists, as on a phone it shows: under the heading, over the list", () => {
+  render(
+    <Card title="Items" description="The catalogue." action={<button type="button">Add Item</button>}>
+      <ul aria-label="List">
+        <li>Velvet</li>
+      </ul>
+    </Card>,
+  );
+  const heading = screen.getByRole("heading", { name: "Items" });
+  const add = screen.getByRole("button", { name: "Add Item" });
+  const list = screen.getByRole("list", { name: "List" });
+  const before = (first: Node, second: Node) =>
+    Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(before(heading, add)).toBe(true);
+  expect(before(screen.getByText("The catalogue."), add)).toBe(true);
+  expect(before(add, list)).toBe(true);
 });
 
 test("its edge catches the pointer's light: the card follows the pointer anywhere on the page", () => {

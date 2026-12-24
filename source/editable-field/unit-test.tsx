@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 import { EditablePanel } from "@sharadox/interface-web-library/editable-field";
 import type { EditablePanelProperties } from "@sharadox/interface-web-library/editable-field/type";
@@ -61,10 +61,45 @@ test("a refusal brings the form back with what was typed and the reason", async 
   fireEvent.change(screen.getByLabelText("New name"), { target: { value: "Bea" } });
   fireEvent.click(screen.getByRole("button", { name: "Save" }));
   await act(async () => finish("That name is taken."));
-  expect(screen.getByRole("alert").textContent).toBe("That name is taken.");
+  const form = screen.getByLabelText("New name").closest("form")!;
+  expect(within(form).getByRole("alert").textContent).toBe("That name is taken.");
   expect((screen.getByLabelText("New name") as HTMLInputElement).value).toBe("Bea");
   fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
   expect(screen.getByText("Ana")).toBeTruthy();
+});
+
+test("a refusal that belongs to no field shows once under the form, and as a notification", async () => {
+  render(panel({ onSave: async () => "That didn't work." }));
+  fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "Save" })));
+  const form = screen.getByRole("button", { name: "Save" }).closest("form")!;
+  expect(within(form).getAllByText("That didn't work.")).toHaveLength(1);
+  const notifications = screen.getByRole("region", { name: "Communications" });
+  expect(within(notifications).getByRole("alert").textContent).toBe("That didn't work.");
+});
+
+test("a refusal placed on its field shows there only, never also under the form, and as a notification", async () => {
+  render(
+    panel({
+      onSave: async () => "That name is taken.",
+      refusalField: (refusal) => (refusal === "That name is taken." ? "name" : null),
+      fields: (_saved, errorOn) => (
+        <label>
+          New name
+          <input name="name" defaultValue="Ana" />
+          {errorOn("name") && <span data-testid="name-error">{errorOn("name")}</span>}
+          {errorOn("other")}
+        </label>
+      ),
+    }),
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "Save" })));
+  const form = screen.getByRole("button", { name: "Save" }).closest("form")!;
+  expect(within(form).getAllByText("That name is taken.")).toHaveLength(1);
+  expect(screen.getByTestId("name-error").textContent).toBe("That name is taken.");
+  const notifications = screen.getByRole("region", { name: "Communications" });
+  expect(within(notifications).getByRole("alert").textContent).toBe("That name is taken.");
 });
 
 test("without a preview, Save keeps the form with a loader; Cancel and Escape leave the value as it was", async () => {
@@ -74,9 +109,10 @@ test("without a preview, Save keeps the form with a loader; Cancel and Escape le
   fireEvent.click(screen.getByRole("button", { name: "Save" }));
   expect(screen.getByRole("button", { name: "Saving…" }).getAttribute("aria-busy")).toBe("true");
   await act(async () => finish("A name has 1 to 50 characters."));
-  expect(screen.getByRole("alert").textContent).toBe("A name has 1 to 50 characters.");
+  const form = screen.getByLabelText("New name").closest("form")!;
+  expect(within(form).getByRole("alert").textContent).toBe("A name has 1 to 50 characters.");
   fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
-  expect(screen.queryByRole("alert")).toBeNull();
+  expect(screen.queryByLabelText("New name")).toBeNull();
   expect(screen.getByText("Ana")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Edit" }));
   fireEvent.keyDown(screen.getByLabelText("New name"), { key: "Enter" });

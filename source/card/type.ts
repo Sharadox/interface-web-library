@@ -5,7 +5,10 @@ export interface CardProperties {
   description?: ReactNode;
   /** `danger`: for what can't be undone. */
   tone?: "danger";
-  /** A button beside the content (Edit, Add, Remove), centered on the card's height. */
+  /**
+   * A button before the content (Edit, Add, Remove): beside it, centered on the card's height; on a phone under the
+   * heading, before what the card lists.
+   */
   action?: ReactNode;
   children?: ReactNode;
 }

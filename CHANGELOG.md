@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/interface-web-library`, newest first.
 
+## 0.5.8
+
+A list's Add with a value already listed asks the server instead of doing nothing; an editable panel's refusal shows once, on its field (refusalField) or under the form, and always as a notification; a card's action comes before its list on phones.
+
 ## 0.5.7
 
 A Select is as wide as its box: a chosen option with a long name is cut short with an ellipsis instead of pushing its form, card or dialog wider (Record Arrival's dialog reached 742 px in 438 px).
