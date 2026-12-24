@@ -38,16 +38,23 @@ export interface EditablePanelProperties {
   preview?: (form: FormData) => ReactNode;
   /**
    * The form's fields while editing (named inputs). As a function, it gets what was last saved (until the page has
-   * the new value), so editing again starts from it: `defaultValue={saved?.get("name") ?? name}`.
+   * the new value), so editing again starts from it: `defaultValue={saved?.get("name") ?? name}`, and `errorOn`, the
+   * refusal placed on a field (`refusalField`), to show on it: `error={errorOn("name")}`.
    */
-  fields: ReactNode | ((saved: FormData | null) => ReactNode);
+  fields: ReactNode | ((saved: FormData | null, errorOn: (field: string) => string | null) => ReactNode);
+  /**
+   * The field a refusal is about (its `name`), or null for one about no field. A refusal on a field shows there only
+   * (the fields show it, through `errorOn` or their own state); any other shows under the form. Either way a
+   * notification says it too. Without it, every refusal shows under the form.
+   */
+  refusalField?: (refusal: string) => string | null;
   /** False while the value is still on its way: Edit waits (true by default). */
   ready?: boolean;
   /** A line under the value in read mode (what it's for). */
   note?: ReactNode;
   /**
-   * Saves the form: an error to show, or null when saved (then a notification says so and the panel shows the new
-   * value).
+   * Saves the form: an error to show (on its field, `refusalField`, or under the form, and as a notification), or
+   * null when saved (then a notification says so and the panel shows the new value).
    */
   onSave: (form: FormData) => Promise<string | null>;
   /** The Edit button's words, when not the words' `edit` ("Add", "Change"). */

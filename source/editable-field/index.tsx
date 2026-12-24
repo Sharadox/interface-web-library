@@ -12,7 +12,8 @@ import type {
 /**
  * Data shown read-only with an Edit button; editing shows its fields with Save and Cancel. With `preview`, Save shows
  * the new value at once, marked as saving, and keeps it until the page's own value arrives; a refusal brings the form
- * back as it was typed, with its reason. Without one, the form stays with a loader on Save. Cancel (or Escape) leaves
+ * back as it was typed, with its reason: on the field it is about (`refusalField`), or else under the form, never both,
+ * and as a notification. Without one, the form stays with a loader on Save. Cancel (or Escape) leaves
  * the value as it was. The Edit button is the interface's secondary `Button`, unless `editButton` draws another.
  *
  * @example
@@ -30,6 +31,7 @@ export function EditablePanel({
   extra,
   note,
   ready = true,
+  refusalField = () => null,
 }: EditablePanelProperties) {
   const [editing, setEditing] = useState(false);
   const [pending, setPending] = useState(false);
@@ -41,6 +43,9 @@ export function EditablePanel({
   const latest = saved && Object.is(saved.over, view) ? saved.form : null;
   const { notify } = useToast();
   const previewing = shown !== null && (pending || Object.is(shown.over, view));
+  // The field the refusal shows on, or null when it shows under the form.
+  const errorField = error === null ? null : refusalField(error);
+  const errorOn = (field: string) => (errorField === field ? error : null);
 
   const cancel = () => {
     setEditing(false);
@@ -61,6 +66,7 @@ export function EditablePanel({
     if (refusal) {
       setShown(null);
       setEditing(true);
+      notify(refusal, "error");
       return setError(refusal);
     }
     setEditing(false);
@@ -105,8 +111,8 @@ export function EditablePanel({
           }}
         >
           {editing && <h3 className={styles.label}>{label}</h3>}
-          {typeof fields === "function" ? fields(latest) : fields}
-          {error && (
+          {typeof fields === "function" ? fields(latest, errorOn) : fields}
+          {error && errorField === null && (
             <p className={styles.error} role="alert">
               {error}
             </p>

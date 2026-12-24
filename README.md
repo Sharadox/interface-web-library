@@ -64,8 +64,8 @@ onDateChange?, today?, weekStart?, scrollHour?, onSelect?, className? })`: day, 
   events a day, then "N More". Events with `href` are links, the others buttons (`onSelect`).
 - **`card`** `Card({ title?, description?, tone?, action?, children })`: a panel whose edge and surface catch the
   pointer's light (pointer-web-library's spotlight; the theme decides the light); `tone="danger"` for what can't be
-  undone; an `action` (an Edit button) sits beside the content, centered on the card's height, and goes under it, at
-  its end, on a card too narrow for both (the content keeps at least 180 px).
+  undone; an `action` (an Edit button, Add …) comes before the content: beside it, centered on the card's height, and
+  on a phone beside the heading (or under it, at its end, when both don't fit), always before what the card lists.
 - **`checkbox`** `Checkbox({ label, ...input })`: a real checkbox drawn like the buttons: outlined like a secondary
   button unchecked, filled like a primary one checked.
 - **`code-boxes`** `CodeBoxes({ label, digitLabel, ofLabel, length?, onComplete?, invalid?, disabled?, ... })`: one box
@@ -155,7 +155,9 @@ re-exports them):
   `words.done`), `words.explain(refusal)`, or `words.failed` when it threw; true when done, so the screen keeps its
   instant change or takes it back. Keep `words` stable.
 - **`optimistic-list`** `useOptimisticList(base, identify)` → `{ items: { item, pending }[], add(item, run), remove(id,
-run) }`: additions and removals show at once with a loader, and go back when `run` answers false.
+run) }`: additions and removals show at once with a loader, and go back when `run` answers false. An addition whose
+  key is already listed shows no second row, yet `run` still asks the server (never a silent refusal): its answer is
+  `add`'s, and the screen shows the refusal on its field and as a notification.
 - **`page`** (server, needs `kysely`) `readPage(query, keys, { cursor?, limit? })` → `Page<Row>` `{ items, nextCursor }`
   (keyset paging, 100 a page at most), `readEveryPage(read)`, `pageLimit`, `encodeCursor`, `decodeCursor`, `isCursor`,
   `PAGE_SIZE`, `PageInputError`; types `PageInput`, `Page<Item>`, `PageKey`.
@@ -163,9 +165,11 @@ run) }`: additions and removals show at once with a loader, and go back when `ru
   a time on screen, the next page read as the list's end scrolls near.
 - **`page-sentinel`** `PageSentinel({ onVisible })`: the invisible mark at a list's end that asks for the next page.
 - **`editable-field`** `EditablePanel({ words: { edit, save, cancel, saving, saved }, label, view, fields, onSave,
-preview?, ready?, note?, editLabel?, editButton?, extra? })`: data shown read-only with Edit, then its fields with
-  Save and Cancel (or Escape); with `preview` the new value shows at once, marked as saving, and a refusal brings the
-  form back as typed with its reason; `editButton` draws the Edit button another way (one disabled with why). Its
+preview?, ready?, note?, editLabel?, editButton?, extra?, refusalField? })`: data shown read-only with Edit, then its
+  fields with Save and Cancel (or Escape); with `preview` the new value shows at once, marked as saving, and a refusal
+  brings the form back as typed with its reason, once: on the field `refusalField(refusal)` names (the fields show it,
+  `fields(saved, errorOn)` gives `errorOn(name)`), or under the form when it names none, and always as a
+  notification; `editButton` draws the Edit button another way (one disabled with why). Its
   buttons sit beside the value, and under it when both don't fit.
 - **`identifier-words`** `identifierWord(words, identifier, applicationIdentifier?)`: an identifier's words (the
   database keeps identifiers, never display text), the Application's own first, without regard to case, else the

@@ -5,7 +5,9 @@ import type { OptimisticItem } from "@sharadox/interface-web-library/optimistic-
 /**
  * A list whose changes show at once: an addition appears with a loader, a removal keeps a loader on its item until it
  * goes; refused (`run` answers false), either is taken back. The page's own list (`base`, refreshed after each
- * change) takes over as it arrives; items are known by `identify` (a key), never by an id the server gives.
+ * change) takes over as it arrives; items are known by `identify` (a key), never by an id the server gives. An
+ * addition whose key is already listed is never refused without asking: no second row shows, and `run` still asks
+ * the server, whose answer (a refusal, shown by the screen on its field and as a notification) is `add`'s.
  *
  * @example
  * const actions = useOptimisticList(application.actions, (action) => action.key);
@@ -26,7 +28,8 @@ export function useOptimisticList<Item>(base: readonly Item[], identify: (item: 
 
   const add = async (item: Item, run: () => Promise<boolean>): Promise<boolean> => {
     const id = identify(item);
-    if (present.has(id) && removing.get(id) !== false) return false;
+    // Already listed: shown once, and the server decides.
+    if (present.has(id) && removing.get(id) !== false) return run();
     const others = (list: { item: Item; pending: boolean }[]) => list.filter((entry) => identify(entry.item) !== id);
     setAdded((list) => [...others(list), { item, pending: true }]);
     setRemoving((map) => withOut(map, id));
