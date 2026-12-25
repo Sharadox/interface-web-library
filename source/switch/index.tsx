@@ -9,8 +9,9 @@ import type { SwitchProperties } from "@sharadox/interface-web-library/switch/ty
  *
  * @example
  * <Switch label="Required at every sign-in" checked={required} onChange={(on) => save(on)} />
+ * <Switch label="Quotation Sent: Email" shownLabel="Email" checked={on} onChange={save} />
  */
-export function Switch({ label, checked, onChange, disabled }: SwitchProperties) {
+export function Switch({ label, shownLabel, checked, onChange, disabled }: SwitchProperties) {
   const [pending, setPending] = useState(false);
   // The value it was flipped to, kept until the page's own value changes (then that one is shown).
   const [flipped, setFlipped] = useState<{ value: boolean; from: boolean } | null>(null);
@@ -20,6 +21,7 @@ export function Switch({ label, checked, onChange, disabled }: SwitchProperties)
       type="button"
       role="switch"
       aria-checked={shown}
+      aria-label={shownLabel === undefined ? undefined : label}
       aria-busy={pending || undefined}
       className={styles.switch}
       disabled={disabled || pending}
@@ -36,7 +38,7 @@ export function Switch({ label, checked, onChange, disabled }: SwitchProperties)
       <span className={styles.track} aria-hidden="true">
         <span className={styles.thumb} />
       </span>
-      <span>{label}</span>
+      {shownLabel !== "" && <span>{shownLabel ?? label}</span>}
     </button>
   );
 }

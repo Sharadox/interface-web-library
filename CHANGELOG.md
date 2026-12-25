@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/interface-web-library`, newest first.
 
+## 0.5.12
+
+A card's actions always share one row (beside the content, or full width under it), a card holding an open list rises above what follows it, and a switch can show a shorter label than its accessible name (shownLabel).
+
 ## 0.5.11
 
 Every Card is marked data-card for browser checks; one group of actions per card (Delete goes beside an EditablePanel's Edit, as its extra).
