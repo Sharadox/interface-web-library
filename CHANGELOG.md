@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/interface-web-library`, newest first.
 
+## 0.5.10
+
+A titled Card must say what it is: its description is required beside its title (null when the title is the thing's own name). New checkHeadingDescriptions (heading-description-check) finds titled sections and cards without a description, for applications' unit tests.
+
 ## 0.5.9
 
 Notifications shown while a dialog is open now sit inside it, above the dialog and its backdrop, their close button working.
