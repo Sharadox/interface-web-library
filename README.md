@@ -67,6 +67,9 @@ onDateChange?, today?, weekStart?, scrollHour?, onSelect?, className? })`: day, 
   a `title`, `description` is required (the type checker refuses a title without one; `description={null}` when the
   title is the thing's own name, a person or a warehouse); `tone="danger"` for what can't be undone; an `action` (an Edit button, Add …) comes before the content: beside it, centered on the card's height, and
   on a phone beside the heading (or under it, at its end, when both don't fit), always before what the card lists.
+  One group of actions per card: a card holding an `EditablePanel` gives its other buttons (Delete) to the panel's
+  `extra`, beside Edit, never to `action`. Every card is marked `data-card` for browser checks (test-web-library's
+  `findButtonAlignmentProblems`).
 - **`checkbox`** `Checkbox({ label, ...input })`: a real checkbox drawn like the buttons: outlined like a secondary
   button unchecked, filled like a primary one checked.
 - **`code-boxes`** `CodeBoxes({ label, digitLabel, ofLabel, length?, onComplete?, invalid?, disabled?, ... })`: one box
