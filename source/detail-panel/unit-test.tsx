@@ -31,6 +31,10 @@ test("the thing's heading, its state and line, the primary actions, More with th
   );
   const heading = screen.getByRole("heading", { level: 1, name: "Job 2026/1" });
   expect(heading.closest(".mine")).toBeTruthy();
+  // The actions are a button group: their words never wrap; too narrow, the buttons show only their icons.
+  const actions = screen.getByRole("button", { name: "Send Quotation" }).parentElement!;
+  expect(actions.hasAttribute("data-button-group")).toBe(true);
+  expect(actions.hasAttribute("data-wrap")).toBe(true);
   expect(screen.getByText("One piece of work for a client, from the quotation to the delivery.")).toBeTruthy();
   expect(screen.getByText("In Progress")).toBeTruthy();
   expect(screen.getByText("Ana Silva")).toBeTruthy();

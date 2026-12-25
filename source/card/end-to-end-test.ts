@@ -15,7 +15,9 @@ test("on a wide card the actions sit beside the content; on a phone they come be
   expect(action.x).toBeGreaterThanOrEqual(body.x + body.width);
   await page.setViewportSize({ width: 320, height: 640 });
   const [narrowHead, narrowAction, narrowBody] = [(await part(0))!, (await part(1))!, (await part(2))!];
-  expect(narrowAction.y).toBeGreaterThanOrEqual(narrowHead.y + narrowHead.height);
+  // Beside the heading (its buttons showing only their icons, with room for them) or under it.
+  const beside = narrowAction.x >= narrowHead.x + narrowHead.width;
+  expect(beside || narrowAction.y >= narrowHead.y + narrowHead.height).toBe(true);
   expect(narrowBody.y).toBeGreaterThanOrEqual(narrowAction.y + narrowAction.height);
   expect(narrowBody.width).toBeGreaterThan(180);
 });

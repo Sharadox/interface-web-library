@@ -55,7 +55,19 @@ anything left out keeps its plain default. `interfaceThemeStyle(theme)` gives th
   `secondary` (outlined), `plain` (text) or `danger`; an arrow after the words that slides on hover (`arrow`); while
   `pending` a spinner, marked busy, clicks ignored. With `href` a link that looks the same, with the arrow unless
   `arrow={false}`: next/link's `Link`, or the site's own `link` component (one that glides to sections), with
-  `target`/`rel` for a new tab.
+  `target`/`rel` for a new tab. Its words never wrap (`white-space: nowrap`); a button with an icon is marked
+  `data-button-icon` and its words `data-button-label`, so a `ButtonGroup` too narrow for them shows the icon alone.
+- **`button-group`** `ButtonGroup({ wrap?, className?, ...div, children })`: a group of buttons whose words never wrap:
+  one row (or rows, with `wrap`) while they fit; when they don't (a narrow card, a phone, long Portuguese words), the
+  buttons with an icon show only it (`data-fit="icon"`), their words staying their accessible names and showing as a
+  tip on hover and keyboard focus (Escape hides it). It measures itself, its container and the window as they change.
+  `Card`'s `action`, `EditablePanel`'s buttons and `DetailPanel`'s actions are one.
+- **`button-fit`** `fitButtons(group)`: the measurement `ButtonGroup` runs (in the browser): words first, then
+  `data-fit="icon"` when the group or a button in it holds more than its width and a button has an icon; answers
+  whether the words didn't fit.
+- **`scroll-fade`** `useScrollFade(reference)`: a box that scrolls sideways (a phone's section menu, a row of tabs)
+  fades the edge with more past it (a CSS mask on the element, both edges in the middle, none when all is in view)
+  instead of a hard cut; follows scrolling, size and the writing direction. `Tabs` uses it.
 - **`calendar`** `Calendar({ events: { id, title, start, end, tone?, href? }[], words: { views, day, week, month, today,
 previous, next, more(count) }, locale, timeZone?, view?, defaultView?, onViewChange?, date?, defaultDate?,
 onDateChange?, today?, weekStart?, scrollHour?, onSelect?, className? })`: day, week and month views with Today,
@@ -67,8 +79,9 @@ onDateChange?, today?, weekStart?, scrollHour?, onSelect?, className? })`: day, 
   a `title`, `description` is required (the type checker refuses a title without one; `description={null}` when the
   title is the thing's own name, a person or a warehouse); `tone="danger"` for what can't be undone; an `action` (an Edit button, Add …) comes before the content: beside it, centered on the card's height (`actionPlace="head"`: on the heading's line, the list under both), and
   on a phone beside the heading (or under it, full width, when both don't fit), always before what the card lists; its
-  buttons always share one row (on a phone each narrows, with narrower sides and its words on two lines if need be,
-  never stacked). A card
+  buttons share one row while their words fit, each on one line (its action is a `ButtonGroup` with `wrap`: on a phone
+  a button goes to a row of its own when it can't share, and when not even that fits, the buttons show only their
+  icons, with a tip; their words never wrap). A card
   holding an open list, menu or popup (`aria-expanded="true"`, `:popover-open`, `[open]`) rises above what follows it,
   so nothing after the card paints over the list.
   One group of actions per card: a card holding an `EditablePanel` gives its other buttons (Delete) to the panel's

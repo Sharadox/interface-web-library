@@ -29,7 +29,9 @@ export function Button(properties: ButtonProperties) {
   const content = (showArrow: boolean) => (
     <>
       {pending ? <span className={styles.spinner} aria-hidden="true" /> : icon && <Icon name={icon} />}
-      <span className={styles.label}>{pending && pendingLabel ? pendingLabel : children}</span>
+      <span className={styles.label} data-button-label="">
+        {pending && pendingLabel ? pendingLabel : children}
+      </span>
       {showArrow && (
         <span className={styles.arrow} data-arrow="" aria-hidden="true">
           <Icon name="chevron-right" />
@@ -40,7 +42,7 @@ export function Button(properties: ButtonProperties) {
   if (element.href !== undefined) {
     const { link: Anchor = Link, ...anchor } = element as ButtonLinkElement;
     return (
-      <Anchor {...anchor} className={names}>
+      <Anchor {...anchor} className={names} data-button-icon={icon ? "" : undefined}>
         {content(arrow ?? true)}
       </Anchor>
     );
@@ -48,7 +50,14 @@ export function Button(properties: ButtonProperties) {
   // A plain button: `href` and `link` are undefined here, so nothing of them reaches the element.
   const { disabled, type = "button", ...button } = element as ButtonElement;
   return (
-    <button {...button} type={type} className={names} disabled={disabled || pending} aria-busy={pending || undefined}>
+    <button
+      {...button}
+      type={type}
+      className={names}
+      disabled={disabled || pending}
+      aria-busy={pending || undefined}
+      data-button-icon={icon ? "" : undefined}
+    >
       {content(arrow ?? false)}
     </button>
   );

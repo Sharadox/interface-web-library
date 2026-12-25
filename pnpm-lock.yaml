@@ -42,6 +42,9 @@ importers:
       '@sharadox/prettier-configuration-web-library':
         specifier: ^0.1.2
         version: 0.1.2
+      '@sharadox/test-web-library':
+        specifier: 0.15.0-development.122
+        version: 0.15.0-development.122(@playwright/test@1.65.0)(react@19.3.1)(vitest@5.1.1)
       '@sharadox/turborepo-configuration-web-library':
         specifier: 0.1.6-development.59
         version: 0.1.6-development.59(turbo@2.11.13)
@@ -846,6 +849,24 @@ packages:
   '@sharadox/prettier-configuration-web-library@0.1.2':
     resolution: {integrity: sha512-SFqfnfMqr2KoK5w/KAwYOS4NQGkOYPLzLhY/O/pVNLpzGPC24C/djE/v/0Agh91HGaLQO591DV1QHvwJw07N3w==}
     engines: {node: '>=26'}
+
+  '@sharadox/test-web-library@0.15.0-development.122':
+    resolution: {integrity: sha512-ZRi+fg8HgzyCpw9QobUvW1+DoIKFDTJO67IUDZUHXk5rQWmbH3ddmQ5VBT8YguHkXPVF6nu6HZ1bcEfCZ4p8Cw==}
+    engines: {node: '>=26'}
+    peerDependencies:
+      '@playwright/test': '>=1.50'
+      motion: '>=12'
+      react: '>=19'
+      vitest: '>=5'
+    peerDependenciesMeta:
+      '@playwright/test':
+        optional: true
+      motion:
+        optional: true
+      react:
+        optional: true
+      vitest:
+        optional: true
 
   '@sharadox/time-web-library@0.5.1-development.68':
     resolution: {integrity: sha512-kEJfQF620ZeOzodK54P7jYbriVVSVcJkI10ZplO6Z8NfGtBEI+GLkSuOLVjfAck+3ciPgHv7u1NgOvuFm7mbTQ==}
@@ -2738,6 +2759,14 @@ snapshots:
       react: 19.3.1
 
   '@sharadox/prettier-configuration-web-library@0.1.2': {}
+
+  '@sharadox/test-web-library@0.15.0-development.122(@playwright/test@1.65.0)(react@19.3.1)(vitest@5.1.1)':
+    dependencies:
+      '@sharadox/web-library': 0.12.1-development.75
+    optionalDependencies:
+      '@playwright/test': 1.65.0
+      react: 19.3.1
+      vitest: 5.1.1(@types/node@26.6.6)(@vitest/coverage-v8@5.1.1)(happy-dom@21.0.4)(vite@8.3.8(@types/node@26.6.6)(sass@1.108.2)(yaml@2.9.1))
 
   '@sharadox/time-web-library@0.5.1-development.68(react@19.3.1)':
     dependencies:

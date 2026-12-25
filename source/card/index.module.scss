@@ -87,17 +87,14 @@
   min-width: 0;
   max-width: 100%;
   margin-inline-start: auto;
-  // On a phone they share the row, even when their words are long: each narrows, its words on two lines if need be
-  // (a button goes to a row of its own only when not even its longest word would fit beside the others).
+  // On a phone they share the row, each with its words on one line (a button's words never wrap): when they don't all
+  // fit, the buttons with an icon show only it, with a tip (it is a `ButtonGroup`).
   @media (max-width: 480px) {
     // Buttons drawn wide (a theme's broad sides) take narrower sides here, so two still share the row.
     --interface-button-padding: 0 12px;
     & > * {
       flex: 1 1 0;
       min-width: min-content;
-    }
-    & :where(button, a) {
-      white-space: normal;
     }
   }
 }

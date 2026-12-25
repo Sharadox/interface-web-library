@@ -1,0 +1,82 @@
+// @vitest-environment happy-dom
+import { beforeEach, expect, test } from "vitest";
+import { fitButtons } from "@sharadox/interface-web-library/button-fit";
+
+beforeEach(() => {
+  document.body.innerHTML = "";
+});
+
+/** What an element holds against its room, while its buttons show their words (`wide`) or only their icons. */
+function widths(element: Element, room: number, wide: number, narrow = wide) {
+  Object.defineProperty(element, "clientWidth", { value: room, configurable: true });
+  Object.defineProperty(element, "scrollWidth", {
+    get: () => (element.closest("[data-fit='icon']") ? narrow : wide),
+    configurable: true,
+  });
+}
+
+function group(html: string) {
+  document.body.innerHTML = `<div data-button-group="">${html}</div>`;
+  return document.querySelector<HTMLElement>("[data-button-group]")!;
+}
+
+test("buttons whose words fit keep them", () => {
+  const row = group(`<button data-button-icon=""><span data-button-label="">Show Locations</span></button>`);
+  widths(row, 326, 300);
+  widths(row.querySelector("button")!, 170, 170);
+  expect(fitButtons(row)).toBe(false);
+  expect(row.hasAttribute("data-fit")).toBe(false);
+});
+
+test("a row too narrow for the buttons' words shows only their icons; wide enough again, their words come back", () => {
+  const row = group(
+    `<button data-button-icon=""><span data-button-label="">Show Locations</span></button><a href="/label" data-button-icon=""><span data-button-label="">Print Labels</span></a>`,
+  );
+  widths(row, 326, 380, 120);
+  expect(fitButtons(row)).toBe(true);
+  expect(row.getAttribute("data-fit")).toBe("icon");
+  widths(row, 420, 380, 120);
+  expect(fitButtons(row)).toBe(false);
+  expect(row.hasAttribute("data-fit")).toBe(false);
+});
+
+test("one button whose own words are cut (alone on its row) turns the row icon-only too", () => {
+  const row = group(`<button data-button-icon=""><span data-button-label="">Delete Everything Now</span></button>`);
+  widths(row, 300, 300);
+  widths(row.querySelector("button")!, 300, 340, 44);
+  expect(fitButtons(row)).toBe(true);
+  expect(row.getAttribute("data-fit")).toBe("icon");
+});
+
+test("without a button that has an icon, words can't go: nothing changes, and it says the words don't fit", () => {
+  const row = group(`<button><span data-button-label="">Cancel</span></button>`);
+  widths(row, 40, 80);
+  expect(fitButtons(row)).toBe(true);
+  expect(row.hasAttribute("data-fit")).toBe(false);
+});
+
+/** Puts an element's box from `top` to `bottom`. */
+function rows(element: Element, top: number, bottom: number) {
+  element.getBoundingClientRect = () =>
+    ({ left: 0, right: 100, top, bottom, width: 100, height: bottom - top }) as DOMRect;
+}
+
+test("buttons that no longer share one row show only their icons; a group that may wrap (`data-wrap`) keeps its rows", () => {
+  const row = group(
+    `<button data-button-icon=""><span data-button-label="">Change Address</span></button><button><span data-button-label="">Remove</span></button><span role="tooltip">Tip</span>`,
+  );
+  widths(row, 256, 256);
+  const [change, remove] = row.querySelectorAll("button");
+  // Side by side: one row.
+  rows(change!, 100, 140);
+  rows(remove!, 100, 140);
+  rows(row.querySelector("[role=tooltip]")!, 0, 20);
+  expect(fitButtons(row)).toBe(false);
+  // Remove under Change Address: two rows.
+  rows(remove!, 148, 188);
+  expect(fitButtons(row)).toBe(true);
+  expect(row.getAttribute("data-fit")).toBe("icon");
+  row.setAttribute("data-wrap", "");
+  expect(fitButtons(row)).toBe(false);
+  expect(row.hasAttribute("data-fit")).toBe(false);
+});
