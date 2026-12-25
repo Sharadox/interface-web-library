@@ -79,3 +79,17 @@ test("a hidden title is said to screen readers only; the Add keeps its row", asy
   expect(screen.queryByRole("heading", { name: "Notes" })).toBeNull();
   expect(screen.getByRole("button", { name: "Add Note" })).toBeTruthy();
 });
+
+test("an Add leaving with its content lets go of the row; the section never draws itself again for it", async () => {
+  const { rerender } = render(
+    <Section title="Payments" description="What the client paid.">
+      <SectionAction>
+        <button type="button">Add Request</button>
+      </SectionAction>
+    </Section>,
+  );
+  await act(async () => {});
+  expect(screen.getByRole("button", { name: "Add Request" })).toBeTruthy();
+  rerender(<Section title="Payments" description="What the client paid." />);
+  expect(screen.queryByRole("button", { name: "Add Request" })).toBeNull();
+});

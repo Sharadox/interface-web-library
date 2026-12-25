@@ -1,13 +1,42 @@
 "use client";
 
-import { createContext, useContext, useId, useState } from "react";
+import { createContext, useContext, useId, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { classNames } from "@sharadox/web-library/class-name";
 import styles from "./index.module.scss";
 import type { SectionActionProperties, SectionProperties } from "@sharadox/interface-web-library/section/type";
 
-/** The heading row's action place of the nearest section: undefined outside any, null until it is drawn. */
-const ActionPlace = createContext<HTMLElement | null | undefined>(undefined);
+/**
+ * Where a section's heading row keeps its action: the element once drawn, told to whoever waits for it. A store, not
+ * state: the section never draws itself again for it (its content's own updates, a suspended read's retry, stay
+ * untouched); only the actions moving there do.
+ */
+interface ActionPlaceStore {
+  read: () => HTMLElement | null;
+  set: (element: HTMLElement | null) => void;
+  subscribe: (listener: () => void) => () => void;
+}
+
+function createActionPlace(): ActionPlaceStore {
+  let element: HTMLElement | null = null;
+  const listeners = new Set<() => void>();
+  return {
+    read: () => element,
+    set: (next) => {
+      element = next;
+      for (const listener of listeners) listener();
+    },
+    subscribe: (listener) => {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+  };
+}
+
+/** The nearest section's action place; none outside any section. */
+const ActionPlace = createContext<ActionPlaceStore | null>(null);
+const unsubscribed = () => () => {};
+const nowhere = () => null;
 
 /**
  * A section of a page, or a sub-section of one (`level={3}`): its heading, the line saying what it is, its Add or
@@ -31,7 +60,7 @@ export function Section({
   children,
 }: SectionProperties) {
   const titleId = `${useId()}-title`;
-  const [place, setPlace] = useState<HTMLElement | null>(null);
+  const [place] = useState(createActionPlace);
   const Heading = `h${level}` as const;
   return (
     <section
@@ -48,7 +77,7 @@ export function Section({
             {description && <div className={styles.description}>{description}</div>}
           </div>
         )}
-        <div ref={setPlace} className={styles.action}>
+        <div ref={(element) => place.set(element)} className={styles.action}>
           {action}
         </div>
       </header>
@@ -66,7 +95,8 @@ export function Section({
  * <SectionAction><Button icon="plus" onClick={() => setAdding(true)}>Add Request</Button></SectionAction>
  */
 export function SectionAction({ children }: SectionActionProperties) {
-  const place = useContext(ActionPlace);
-  if (place === undefined) return <div className={styles.inline}>{children}</div>;
+  const store = useContext(ActionPlace);
+  const place = useSyncExternalStore(store?.subscribe ?? unsubscribed, store?.read ?? nowhere, nowhere);
+  if (!store) return <div className={styles.inline}>{children}</div>;
   return place ? createPortal(children, place) : null;
 }
