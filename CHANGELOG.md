@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/interface-web-library`, newest first.
 
+## 0.6.3
+
+ButtonGroup's tip follows its button's words when they change while it shows (Show Locations becoming Hide Locations), as the accessible name does.
+
 ## 0.6.2
 
 CopyButton's words never wrap (Copy Identifier wrapped on a 320 px phone), and it is marked like a button with an icon, so a ButtonGroup too narrow for it shows the icon alone.

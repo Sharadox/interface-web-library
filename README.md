@@ -60,7 +60,7 @@ anything left out keeps its plain default. `interfaceThemeStyle(theme)` gives th
 - **`button-group`** `ButtonGroup({ wrap?, className?, ...div, children })`: a group of buttons whose words never wrap:
   one row (or rows, with `wrap`) while they fit; when they don't (a narrow card, a phone, long Portuguese words), the
   buttons with an icon show only it (`data-fit="icon"`), their words staying their accessible names and showing as a
-  tip on hover and keyboard focus (Escape hides it). It measures itself, its container and the window as they change.
+  tip on hover and keyboard focus (Escape hides it) that follows the words when they change. It measures itself, its container and the window as they change.
   `Card`'s `action`, `EditablePanel`'s buttons and `DetailPanel`'s actions are one.
 - **`button-fit`** `fitButtons(group)`: the measurement `ButtonGroup` runs (in the browser): words first, then
   `data-fit="icon"` when the group or a button in it holds more than its width and a button has an icon; answers

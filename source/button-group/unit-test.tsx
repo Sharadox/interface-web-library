@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { useState } from "react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { Button } from "@sharadox/interface-web-library/button";
 import { ButtonGroup } from "@sharadox/interface-web-library/button-group";
@@ -134,4 +135,33 @@ test("with its words shown, no tip; the window's resize fits it again; gone, it 
   unmount();
   expect(observers[0]!.disconnect).toHaveBeenCalled();
   expect(remove).toHaveBeenCalledWith("resize", expect.any(Function));
+});
+
+function Toggle() {
+  const [open, setOpen] = useState(false);
+  return (
+    <ButtonGroup aria-label="Showroom">
+      <Button look="secondary" icon="chevron-down" onClick={() => setOpen(!open)}>
+        {open ? "Hide Locations" : "Show Locations"}
+      </Button>
+    </ButtonGroup>
+  );
+}
+
+test("an open tip follows its button's words when they change, as the accessible name does", async () => {
+  render(<Toggle />);
+  const group = screen.getByRole("group", { name: "Showroom" });
+  widths(group, 40, 380, 44);
+  runFrames();
+  const button = screen.getByRole("button", { name: "Show Locations" });
+  fireEvent.pointerOver(button);
+  expect(screen.getByRole("tooltip").textContent).toBe("Show Locations");
+  fireEvent.click(button);
+  expect(screen.getByRole("button", { name: "Hide Locations" })).toBe(button);
+  await waitFor(() => expect(screen.getByRole("tooltip").textContent).toBe("Hide Locations"));
+  // Closed, it stops following.
+  fireEvent.pointerOut(button);
+  fireEvent.click(button);
+  await act(async () => {});
+  expect(screen.queryByRole("tooltip")).toBeNull();
 });
