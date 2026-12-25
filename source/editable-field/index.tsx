@@ -3,6 +3,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@sharadox/interface-web-library/button";
 import { PendingMark } from "@sharadox/interface-web-library/pending-mark";
 import { useToast } from "@sharadox/interface-web-library/toast";
+import { classNames } from "@sharadox/web-library/class-name";
 import styles from "./index.module.scss";
 import type {
   EditButtonProperties,
@@ -32,6 +33,7 @@ export function EditablePanel({
   note,
   ready = true,
   refusalField = () => null,
+  titled = false,
 }: EditablePanelProperties) {
   const [editing, setEditing] = useState(false);
   const [pending, setPending] = useState(false);
@@ -74,32 +76,47 @@ export function EditablePanel({
     notify(words.saved);
   };
 
+  const actions = !pending && (
+    <div className={styles.actions}>
+      {extra}
+      {editButton({
+        look: "secondary",
+        icon: "pencil",
+        disabled: !ready,
+        onClick: () => setEditing(true),
+        children: editLabel ?? words.edit,
+      })}
+    </div>
+  );
+
   return (
     <div className={styles.panel}>
-      {!editing && (
-        <div className={styles.summary} data-part="summary">
-          <div className={styles.text}>
-            <h3 className={styles.label}>{label}</h3>
+      {!editing &&
+        (titled ? (
+          <div className={classNames(styles.summary, styles.titled)} data-part="summary">
+            <div className={styles.titleRow} data-part="title-row">
+              <h3 className={styles.title}>{label}</h3>
+              {actions}
+            </div>
+            {note && <div className={styles.note}>{note}</div>}
             <div className={styles.view}>
               {previewing ? shown.value : view}
               {pending && <PendingMark label={words.saving} />}
             </div>
-            {note && <div className={styles.note}>{note}</div>}
           </div>
-          {!pending && (
-            <div className={styles.actions}>
-              {extra}
-              {editButton({
-                look: "secondary",
-                icon: "pencil",
-                disabled: !ready,
-                onClick: () => setEditing(true),
-                children: editLabel ?? words.edit,
-              })}
+        ) : (
+          <div className={styles.summary} data-part="summary">
+            <div className={styles.text}>
+              <h3 className={styles.label}>{label}</h3>
+              <div className={styles.view}>
+                {previewing ? shown.value : view}
+                {pending && <PendingMark label={words.saving} />}
+              </div>
+              {note && <div className={styles.note}>{note}</div>}
             </div>
-          )}
-        </div>
-      )}
+            {actions}
+          </div>
+        ))}
       {/* The form stays mounted while a preview shows, so a refusal brings back what was typed. */}
       {(editing || (pending && previewing)) && (
         <form
@@ -110,7 +127,7 @@ export function EditablePanel({
             if (event.key === "Escape") cancel();
           }}
         >
-          {editing && <h3 className={styles.label}>{label}</h3>}
+          {editing && <h3 className={titled ? styles.title : styles.label}>{label}</h3>}
           {typeof fields === "function" ? fields(latest, errorOn) : fields}
           {error && errorField === null && (
             <p className={styles.error} role="alert">

@@ -43,6 +43,15 @@
 .accent {
   --status-color: #{$accent};
 }
+.info {
+  --status-color: #{$info};
+}
+.planned {
+  --status-color: #{$planned};
+}
+.progress {
+  --status-color: #{$progress};
+}
 .success {
   --status-color: #{$success};
 }

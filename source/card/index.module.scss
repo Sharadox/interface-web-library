@@ -104,6 +104,10 @@
 .twoRows > .action {
   grid-row: 1 / span 2;
 }
+/* Add on the heading's line; what the card lists under both, over its whole width. */
+.actionHead > .body {
+  grid-column: 1 / -1;
+}
 .danger {
   --interface-card-edge: linear-gradient(#{$danger}, #{$danger});
 }

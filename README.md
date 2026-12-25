@@ -24,21 +24,21 @@ Next.js (or any bundler that handles CSS modules) is enough; icons come from `@s
 `InterfaceTheme({ theme, className? })` sets `--interface-*` custom properties on a wrapper, which every piece reads;
 anything left out keeps its plain default. `interfaceThemeStyle(theme)` gives the same properties as a style object.
 
-| Value                                                                                                                                          | What it styles                                                                                                                      |
-| ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `background`, `surface`, `surfaceRaised`                                                                                                       | the page, panels, cards, menus and dialogs                                                                                          |
-| `text`, `textSoft`, `line`                                                                                                                     | text, secondary text, lines                                                                                                         |
-| `accent`, `accentText`, `danger`, `dangerText`, `success`, `warning`                                                                           | buttons, focus rings and links; errors and the words on a danger button (white by default: keep 4.5:1); successes; waiting and late |
-| `radius`, `smallRadius`, `shadow`                                                                                                              | corners and the shadow of what floats                                                                                               |
-| `font`, `fontDisplay`                                                                                                                          | text and headings                                                                                                                   |
-| `barHeight`                                                                                                                                    | the site's fixed bar: notifications sit below it                                                                                    |
-| `fieldBackground`, `fieldBorder`, `fieldHeight`, `fieldFocus`                                                                                  | fields, so they look like the site's own forms                                                                                      |
-| `labelSize`, `labelSpacing`, `labelCase`                                                                                                       | field labels (`labelCase: "uppercase"`)                                                                                             |
-| `buttonRadius`, `buttonHeight`, `buttonPadding`, `buttonGap`, `buttonSize`, `buttonWeight`, `buttonSpacing`, `buttonCase`, `buttonArrowWeight` | every button's shape, size and letters                                                                                              |
-| `primaryBackground`, `primaryBackgroundSize`, `primaryText`, `primaryShadow`, `primaryShadowHover`, `primaryGlint`                             | the filled button (a gradient works; the glint crosses it on hover)                                                                 |
-| `secondaryEdge`, `secondaryEdgeHover`, `secondaryTextHover`                                                                                    | the outlined button                                                                                                                 |
-| `plainUnderline`                                                                                                                               | a line under plain buttons that grows on hover                                                                                      |
-| `cardRadius`, `cardPadding`, `cardBackground`, `cardEdge`, `cardLight`, `cardEdgeLight`                                                        | cards: surface, edge (an image, such as a gradient) and the pointer's light on them                                                 |
+| Value                                                                                                                                          | What it styles                                                                                                                                                                       |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `background`, `surface`, `surfaceRaised`                                                                                                       | the page, panels, cards, menus and dialogs                                                                                                                                           |
+| `text`, `textSoft`, `line`                                                                                                                     | text, secondary text, lines                                                                                                                                                          |
+| `accent`, `accentText`, `danger`, `dangerText`, `success`, `warning`, `info`, `planned`, `progress`                                            | buttons, focus rings and links; errors and the words on a danger button (white by default: keep 4.5:1); successes; waiting and late; the badges' agreed, dated and being-done states |
+| `radius`, `smallRadius`, `shadow`                                                                                                              | corners and the shadow of what floats                                                                                                                                                |
+| `font`, `fontDisplay`                                                                                                                          | text and headings                                                                                                                                                                    |
+| `barHeight`                                                                                                                                    | the site's fixed bar: notifications sit below it                                                                                                                                     |
+| `fieldBackground`, `fieldBorder`, `fieldHeight`, `fieldFocus`                                                                                  | fields, so they look like the site's own forms                                                                                                                                       |
+| `labelSize`, `labelSpacing`, `labelCase`                                                                                                       | field labels (`labelCase: "uppercase"`)                                                                                                                                              |
+| `buttonRadius`, `buttonHeight`, `buttonPadding`, `buttonGap`, `buttonSize`, `buttonWeight`, `buttonSpacing`, `buttonCase`, `buttonArrowWeight` | every button's shape, size and letters                                                                                                                                               |
+| `primaryBackground`, `primaryBackgroundSize`, `primaryText`, `primaryShadow`, `primaryShadowHover`, `primaryGlint`                             | the filled button (a gradient works; the glint crosses it on hover)                                                                                                                  |
+| `secondaryEdge`, `secondaryEdgeHover`, `secondaryTextHover`                                                                                    | the outlined button                                                                                                                                                                  |
+| `plainUnderline`                                                                                                                               | a line under plain buttons that grows on hover                                                                                                                                       |
+| `cardRadius`, `cardPadding`, `cardBackground`, `cardEdge`, `cardLight`, `cardEdgeLight`                                                        | cards: surface, edge (an image, such as a gradient) and the pointer's light on them                                                                                                  |
 
 ```tsx
 <InterfaceTheme theme={{ accent: "var(--gold)", font: "var(--font-body)", labelCase: "uppercase" }}>
@@ -62,10 +62,10 @@ onDateChange?, today?, weekStart?, scrollHour?, onSelect?, className? })`: day, 
   Previous and Next; day and week place events by time (overlapping ones side by side) in a styled scroll area opened
   at `scrollHour`, events over midnight on both days; below 720 px the week is a list of days; the month shows three
   events a day, then "N More". Events with `href` are links, the others buttons (`onSelect`).
-- **`card`** `Card({ title?, description?, tone?, action?, children })`: a panel whose edge and surface catch the
+- **`card`** `Card({ title?, description?, tone?, action?, actionPlace?, children })`: a panel whose edge and surface catch the
   pointer's light (pointer-web-library's spotlight; the theme decides the light); a titled card says what it is: with
   a `title`, `description` is required (the type checker refuses a title without one; `description={null}` when the
-  title is the thing's own name, a person or a warehouse); `tone="danger"` for what can't be undone; an `action` (an Edit button, Add …) comes before the content: beside it, centered on the card's height, and
+  title is the thing's own name, a person or a warehouse); `tone="danger"` for what can't be undone; an `action` (an Edit button, Add …) comes before the content: beside it, centered on the card's height (`actionPlace="head"`: on the heading's line, the list under both), and
   on a phone beside the heading (or under it, full width, when both don't fit), always before what the card lists; its
   buttons always share one row (on a phone each narrows, with narrower sides and its words on two lines if need be,
   never stacked). A card
@@ -79,19 +79,32 @@ onDateChange?, today?, weekStart?, scrollHour?, onSelect?, className? })`: day, 
 - **`code-boxes`** `CodeBoxes({ label, digitLabel, ofLabel, length?, onComplete?, invalid?, disabled?, ... })`: one box
   per digit, square and spread over the width, pasting fills them all, Backspace or Delete clears the box it is on,
   `onComplete` once full; each box reads "Code, digit 3 of 6".
+- **`command-search`** `CommandSearch({ words: { open, title, placeholder, close, empty, loading, results }, search(query,
+signal), suggestions?, shortcut?, compact?, className? })`: search that opens anything. A button (and Ctrl+K, Cmd+K on
+  a Mac, unless `shortcut={false}`) opens a wide dialog with one field; what is typed is searched as typing pauses
+  (a newer query aborts the older one; a refused search shows `empty`), and the results show by kind, each a link
+  (`{ key, label, description?, href, icon? }` in `{ key, label, results }` groups). The arrows move through every
+  result, Enter opens the one marked, a click any; opening one closes the search. `suggestions` show before anything
+  is typed; `compact` shows the button's icon alone. The application's `search` decides what is found.
 - **`copy-button`** `CopyButton({ value, label, copiedLabel, onCopied? })`.
 - **`empty-state`** `EmptyState({ title, icon?, description?, action?, headingLevel?, compact?, className? })`: what a
   list or an area shows while it has nothing: an icon, a heading (level 3 unless told), what will bring something
   here, and the action that adds the first one, centered.
-- **`data-table`** `DataTable({ caption, columns: { key, label, cell, sortable?, compare?, align?, width? }[], rows,
+- **`data-table`** `DataTable({ caption, columns: { key, label, cell, sortable?, compare?, align?, width?, wrap? }[], rows,
 identify, words: { actions, loading, sortBy, ascending, descending }, primary?, sort?, onSortChange?, actions?,
-onRowSelect?, rowHref?, loading?, loadingRows?, sentinel?, empty?, className? })`: a sortable table (headers as
+onRowSelect?, rowHref?, loading?, loadingRows?, sentinel?, empty?, density?, className? })`: a sortable table (headers as
   buttons with `aria-sort`; sorted on the client with a column's `compare`, or by the server through `sort` and
   `onSortChange`), paged with `usePagedList` (skeleton rows while `rows` is undefined or `loading`, the `sentinel` at
   its end), row actions in their own column, a row opened by `onRowSelect` or `rowHref` (a stored file's, `/file/…`, never prefetched), and `empty` when there is
   nothing. Above 720 px of its container a table scrolling sideways in a styled scroll area; below, a list of cards
   (the primary column as each card's heading, the others as label and value lines, actions centered on the card's
-  height) with a Sort By select; screen readers get only the one shown.
+  height) with a Sort By select; screen readers get only the one shown. `density` is `comfortable` (the default) or
+  `compact` (shorter rows, more in sight).
+- **`detail-panel`** `DetailPanel({ eyebrow?, title, description?, status?, meta?, back?: { href, label }, actions?,
+more?: { label, items }, tabsLabel, tabs, defaultValue?, onChange?, hash?, className? })`: the detail of one thing: a
+  link back to its list, its kind and name as the page's heading, what it is, its state and a line about it, the
+  actions used most always in sight and every other in a More menu (`ActionMenu`), then its parts as `Tabs` (every
+  panel stays drawn, only the chosen one shows). The chosen tab is in the address (`#tasks`) unless `hash={false}`.
 - **`date-field`** `DateField({ label, words: { chooseDate, previousMonth, nextMonth }, locale, value?, defaultValue?,
 onChange?, name?, min?, max?, weekStart?, today?, placeholder?, hint?, error?, disabled?, required? })`: a date
   typed in the reader's order ("02/01/2026" in Portuguese) or picked from the interface's own month grid (never the
@@ -104,8 +117,9 @@ defaultValue?, onChange?, name?, startName?, endName?, min?, max?, … })`: a st
 - **`date-time-field`** `DateTimeField({ label, timeLabel, words, locale, value?, defaultValue?, onChange?, name?,
 minuteStep?, min?, max?, … })`: a date field beside the interface's own select of times every `minuteStep` (15),
   giving `yyyy-mm-ddThh:mm` once both are there.
-- **`dialog`** `Dialog({ open, onClose, title, closeLabel, children })`: the browser's modal dialog, always centered,
-  closed by Escape, its button or the backdrop, leaving with its opening animation backwards.
+- **`dialog`** `Dialog({ open, onClose, title, closeLabel, children, wide? })`: the browser's modal dialog, always
+  centered, closed by Escape, its button or the backdrop, leaving with its opening animation backwards; `wide` gives
+  it 640 px (still inside a phone's screen) for a list.
 - **`filter-bar`** `FilterBar({ words: { search, searchPlaceholder?, searchClear, filters, filtersClear }, search?,
 onSearchChange?, chips?: { value, label, count? }[], selected?, onSelectedChange?, single?, disabled?, className? })`: a search
   field (its icon and clear button sections of their own; Escape clears it) and filter chips drawn like the checkboxes
@@ -124,13 +138,27 @@ min?, max?, step?, decimals?, locale?, prefix?, suffix?, stepper?, hint?, error?
 - **`progress-bar`** `ProgressBar({ label, value?, max?, valueText?, tone?, hideLabel?, className? })`: how far
   something has come ("Tasks Done · 3 of 8"), filling smoothly, read aloud as a progress bar; busy (sliding) without
   a value.
+- **`section`** `Section({ id?, title, description, action?, level?, hideTitle?, className?, children })` and
+  `SectionAction({ children })`: one section of a page (`level` 2, the display face) or a sub-section of one (3, the
+  sub-heading's look): its heading, the line saying what it is (required; `null` with a hidden title), and its Add or
+  primary action in the heading's row at its end, full width under the line on a phone, always before the content.
+  `SectionAction` moves an Add drawn deep inside the content (beside the form state it opens) into the nearest
+  section's row; outside any section it stays where it is, at the row's end. Lists' empty states sit bare and centered
+  in the section (`EmptyState`), never in a card.
 - **`select`** `Select({ label, options, value?, defaultValue?, onChange?, name?, placeholder?, disabled? })`: a select
   drawn by the interface, keyboard and screen readers as a native one (arrows, Home, End, letters, Enter, Escape); as
   wide as its box, a long chosen name cut short with an ellipsis, never pushing a dialog or a form wider.
 - **`skeleton-value`** `SkeletonValue({ label?, width?, circle? })`: a skeleton for one value (a name, a count, a
   picture), so the labels and buttons around it show at once.
+- **`side-menu`** `SideMenu({ label, groups: { key, label, items: { key, label, href, icon, current?, count? }[] }[],
+words: { collapse, expand }, look?, memory?, defaultCollapsed?, onCollapsedChange?, onNavigate?, top?, className? })`:
+  the menu of a large application's areas down the side: named groups of links (a group without links is left out;
+  with none at all, nothing is drawn), the open one marked, counts beside those with things waiting. It folds to its
+  icons, each showing its words as a tip on hover or keyboard focus, and remembers the choice in the browser under
+  `memory`. `look="full"`: every link at full size, never folding, for a phone's full-screen menu (`onNavigate`
+  hears a tap, to close it). `top` sits above the groups (a `CommandSearch`).
 - **`status-badge`** `StatusBadge({ tone?, icon?, children, ...span })`: a state in a small pill, its words first
-  and a dot (or an icon) in its tone's color: `neutral`, `accent`, `success`, `warning` or `danger`; a long state ends
+  and a dot (or an icon) in its tone's color: `neutral`, `accent`, `info` (agreed), `planned` (dated), `progress` (being done), `success`, `warning` or `danger`; a long state ends
   in an ellipsis rather than overflowing.
 - **`stepper`** `Stepper({ label, steps: { key, label, description? }[], current, orientation?, onStepSelect?,
 className? })`: the steps of a process as an ordered list: finished ones checked, the current one marked
@@ -176,12 +204,13 @@ run) }`: additions and removals show at once with a loader, and go back when `ru
   a time on screen, the next page read as the list's end scrolls near.
 - **`page-sentinel`** `PageSentinel({ onVisible })`: the invisible mark at a list's end that asks for the next page.
 - **`editable-field`** `EditablePanel({ words: { edit, save, cancel, saving, saved }, label, view, fields, onSave,
-preview?, ready?, note?, editLabel?, editButton?, extra?, refusalField? })`: data shown read-only with Edit, then its
+preview?, ready?, note?, editLabel?, editButton?, extra?, refusalField?, titled? })`: data shown read-only with Edit, then its
   fields with Save and Cancel (or Escape); with `preview` the new value shows at once, marked as saving, and a refusal
   brings the form back as typed with its reason, once: on the field `refusalField(refusal)` names (the fields show it,
   `fields(saved, errorOn)` gives `errorOn(name)`), or under the form when it names none, and always as a
   notification; `editButton` draws the Edit button another way (one disabled with why). Its
-  buttons sit beside the value, and under it, full width, when both don't fit, always sharing one row.
+  buttons sit beside the value, and under it, full width, when both don't fit, always sharing one row; `titled` (a
+  card of several values) puts `label` as a title on one line with Edit, `note` under it, the values after.
 - **`heading-description-check`** (Node, for unit tests) `checkHeadingDescriptions(folder, { components? })` →
   `{ file, line, component }[]`: every element of the given components (`Card` by default; add the application's
   own sections, `AccountSection`, `PlatformSection`) written with a `title` and no `description` in a folder's source,

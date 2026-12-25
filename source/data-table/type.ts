@@ -13,6 +13,8 @@ export interface DataTableColumn<Row> {
   align?: "start" | "center" | "end";
   /** Its width on the table, any CSS length ("120px"). */
   width?: string;
+  /** Long text (a title) wraps on several lines, at least 16 characters wide, so the other columns stay in sight. */
+  wrap?: boolean;
 }
 
 /** The order of a table: the column and the direction. */
@@ -59,6 +61,8 @@ export interface DataTableProperties<Row> {
   loadingRows?: number;
   /** The mark that asks for the next page (`usePagedList`'s `sentinel`), after the rows. */
   sentinel?: ReactNode;
+  /** `comfortable` (the default) or `compact`: shorter rows, more of them in sight. */
+  density?: "comfortable" | "compact";
   /** What shows instead when there are no rows (an `EmptyState`). */
   empty?: ReactNode;
   className?: string;

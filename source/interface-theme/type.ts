@@ -21,6 +21,12 @@ export interface InterfaceThemeValues {
   success: string;
   /** Waiting, late, needs attention. */
   warning: string;
+  /** Agreed, not started (a StatusBadge's `info`). */
+  info: string;
+  /** Given a date (a StatusBadge's `planned`). */
+  planned: string;
+  /** Being done (a StatusBadge's `progress`). */
+  progress: string;
   radius: string;
   smallRadius: string;
   font: string;

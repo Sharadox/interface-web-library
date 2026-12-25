@@ -17,7 +17,7 @@ const CONTROLS = "a, button, input, select, textarea, [role=menu]";
  * (`rowHref`); skeleton rows while a page is on its way and the next page's mark at the end (with `usePagedList`);
  * and what to show when there is nothing. Wider than its place, it scrolls sideways on its own; narrower than
  * 720 px, it is a list of cards instead (the primary column as each card's heading, the others as lines, the
- * actions centered on the card's height), with a sort select. Only one of the two is ever shown, or read aloud.
+ * actions centered on the card's height), with a sort select. `density="compact"` makes the rows shorter. Only one of the two is ever shown, or read aloud.
  *
  * @example
  * const { items, loading, sentinel } = usePagedList(page, readJobPage, (job) => job.id);
@@ -39,6 +39,7 @@ export function DataTable<Row>({
   loadingRows = 3,
   sentinel,
   empty,
+  density = "comfortable",
   className,
 }: DataTableProperties<Row>) {
   const [own, setOwn] = useState<DataTableSort | null>(null);
@@ -60,7 +61,12 @@ export function DataTable<Row>({
   const others = columns.filter((column) => column !== primaryColumn);
   const sortable = columns.filter((column) => column.sortable);
 
-  if (shown?.length === 0 && !loading) return <div className={classNames(styles.table, className)}>{empty}</div>;
+  if (shown?.length === 0 && !loading)
+    return (
+      <div className={classNames(styles.table, className)} data-density={density}>
+        {empty}
+      </div>
+    );
 
   /** The primary cell: a link, a button that opens the row, or the cell as it is. */
   const primaryCell = (row: Row): ReactNode => {
@@ -91,7 +97,7 @@ export function DataTable<Row>({
   const range = Array.from({ length: skeletons }, (_, index) => index);
 
   return (
-    <div className={classNames(styles.table, className)}>
+    <div className={classNames(styles.table, className)} data-density={density}>
       <div className={styles.wide}>
         <div className={styles.scroll}>
           <table className={styles.grid} aria-busy={skeletons > 0 || undefined}>
@@ -105,6 +111,7 @@ export function DataTable<Row>({
                       key={column.key}
                       scope="col"
                       data-align={column.align ?? "start"}
+                      data-wrap={column.wrap || undefined}
                       style={column.width ? { width: column.width } : undefined}
                       aria-sort={column.sortable ? (direction ?? "none") : undefined}
                     >
@@ -152,7 +159,7 @@ export function DataTable<Row>({
                   onClick={onRowSelect ? rowClick(row) : undefined}
                 >
                   {columns.map((column) => (
-                    <td key={column.key} data-align={column.align ?? "start"}>
+                    <td key={column.key} data-align={column.align ?? "start"} data-wrap={column.wrap || undefined}>
                       {column === primaryColumn ? primaryCell(row) : column.cell(row)}
                     </td>
                   ))}

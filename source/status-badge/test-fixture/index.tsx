@@ -5,7 +5,10 @@ export default function StatusBadgeFixture() {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
       <StatusBadge>Draft</StatusBadge>
-      <StatusBadge tone="accent">In Progress</StatusBadge>
+      <StatusBadge tone="accent">Featured</StatusBadge>
+      <StatusBadge tone="info">Accepted</StatusBadge>
+      <StatusBadge tone="planned">Booked</StatusBadge>
+      <StatusBadge tone="progress">In Progress</StatusBadge>
       <StatusBadge tone="success">Paid</StatusBadge>
       <StatusBadge tone="warning" icon="clock">
         Waiting for Material
