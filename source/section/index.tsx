@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useId, useState, useSyncExternalStore } from "react";
+import { createContext, useContext, useId, useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { classNames } from "@sharadox/web-library/class-name";
 import styles from "./index.module.scss";
@@ -26,8 +26,10 @@ function createActionPlace(): ActionPlaceStore {
       element = next;
       for (const listener of listeners) listener();
     },
+    // Told at once too: whoever subscribes after the place was drawn still finds it.
     subscribe: (listener) => {
       listeners.add(listener);
+      listener();
       return () => listeners.delete(listener);
     },
   };
@@ -35,8 +37,6 @@ function createActionPlace(): ActionPlaceStore {
 
 /** The nearest section's action place; none outside any section. */
 const ActionPlace = createContext<ActionPlaceStore | null>(null);
-const unsubscribed = () => () => {};
-const nowhere = () => null;
 
 /**
  * A section of a page, or a sub-section of one (`level={3}`): its heading, the line saying what it is, its Add or
@@ -96,7 +96,12 @@ export function Section({
  */
 export function SectionAction({ children }: SectionActionProperties) {
   const store = useContext(ActionPlace);
-  const place = useSyncExternalStore(store?.subscribe ?? unsubscribed, store?.read ?? nowhere, nowhere);
+  const [place, setPlace] = useState(() => store?.read() ?? null);
+  // In the layout phase, so a Suspense fallback's action (whose passive effects may wait) finds its place too.
+  useLayoutEffect(() => {
+    if (!store) return;
+    return store.subscribe(() => setPlace(store.read()));
+  }, [store]);
   if (!store) return <div className={styles.inline}>{children}</div>;
   return place ? createPortal(children, place) : null;
 }

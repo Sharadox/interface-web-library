@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
+import { Suspense, use } from "react";
 import { Section, SectionAction } from "@sharadox/interface-web-library/section";
 
 afterEach(cleanup);
@@ -92,4 +93,23 @@ test("an Add leaving with its content lets go of the row; the section never draw
   expect(screen.getByRole("button", { name: "Add Request" })).toBeTruthy();
   rerender(<Section title="Payments" description="What the client paid." />);
   expect(screen.queryByRole("button", { name: "Add Request" })).toBeNull();
+});
+
+test("a section drawn as a Suspense fallback still gets its Add in the heading's row", async () => {
+  const View = ({ label }: { label: string }) => (
+    <Section title="Warehouses" description="Every warehouse.">
+      <SectionAction>
+        <button type="button">{label}</button>
+      </SectionAction>
+    </Section>
+  );
+  const Loaded = ({ data }: { data: Promise<string> }) => <View label={use(data)} />;
+  render(
+    <Suspense fallback={<View label="Add Warehouse" />}>
+      <Loaded data={new Promise(() => {})} />
+    </Suspense>,
+  );
+  await act(async () => {});
+  const head = screen.getByRole("heading", { name: "Warehouses" }).closest("header")!;
+  expect(head.contains(screen.getByRole("button", { name: "Add Warehouse" }))).toBe(true);
 });
