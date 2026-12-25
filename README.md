@@ -66,7 +66,10 @@ onDateChange?, today?, weekStart?, scrollHour?, onSelect?, className? })`: day, 
   pointer's light (pointer-web-library's spotlight; the theme decides the light); a titled card says what it is: with
   a `title`, `description` is required (the type checker refuses a title without one; `description={null}` when the
   title is the thing's own name, a person or a warehouse); `tone="danger"` for what can't be undone; an `action` (an Edit button, Add …) comes before the content: beside it, centered on the card's height, and
-  on a phone beside the heading (or under it, at its end, when both don't fit), always before what the card lists.
+  on a phone beside the heading (or under it, full width, when both don't fit), always before what the card lists; its
+  buttons always share one row (on a phone each narrows, its words on two lines if need be, never stacked). A card
+  holding an open list, menu or popup (`aria-expanded="true"`, `:popover-open`, `[open]`) rises above what follows it,
+  so nothing after the card paints over the list.
   One group of actions per card: a card holding an `EditablePanel` gives its other buttons (Delete) to the panel's
   `extra`, beside Edit, never to `action`. Every card is marked `data-card` for browser checks (test-web-library's
   `findButtonAlignmentProblems`).
@@ -132,8 +135,9 @@ min?, max?, step?, decimals?, locale?, prefix?, suffix?, stepper?, hint?, error?
 className? })`: the steps of a process as an ordered list: finished ones checked, the current one marked
   (`aria-current="step"`), upcoming ones soft, joined by a line that fills; vertical below 560 px of its container or
   when asked; finished steps are buttons with `onStepSelect`.
-- **`switch`** `Switch({ label, checked, onChange, disabled? })`: flips the moment it's pressed with a loader on its
-  knob, and flips back when `onChange` answers false.
+- **`switch`** `Switch({ label, shownLabel?, checked, onChange, disabled? })`: flips the moment it's pressed with a
+  loader on its knob, and flips back when `onChange` answers false; `shownLabel` is what it shows beside it when that
+  differs from its accessible name `label` (a short "Email" where a column names the rest, or `""` for nothing).
 - **`tabs`** `Tabs({ label, tabs: { value, label, count?, badge?, panel?, href? }[], value?, defaultValue?, onChange?,
 keepMounted?, className? })`: ARIA tabs (roving focus; arrows, Home and End choose at once) with a line gliding
   under the chosen one, scrolling sideways when too wide; with `href` on the tabs, a menu of links (`aria-current`) for
@@ -176,7 +180,7 @@ preview?, ready?, note?, editLabel?, editButton?, extra?, refusalField? })`: dat
   brings the form back as typed with its reason, once: on the field `refusalField(refusal)` names (the fields show it,
   `fields(saved, errorOn)` gives `errorOn(name)`), or under the form when it names none, and always as a
   notification; `editButton` draws the Edit button another way (one disabled with why). Its
-  buttons sit beside the value, and under it when both don't fit.
+  buttons sit beside the value, and under it, full width, when both don't fit, always sharing one row.
 - **`heading-description-check`** (Node, for unit tests) `checkHeadingDescriptions(folder, { components? })` →
   `{ file, line, component }[]`: every element of the given components (`Card` by default; add the application's
   own sections, `AccountSection`, `PlatformSection`) written with a `title` and no `description` in a folder's source,
