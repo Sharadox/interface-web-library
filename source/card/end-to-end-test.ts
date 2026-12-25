@@ -19,3 +19,33 @@ test("on a wide card the actions sit beside the content; on a phone they come be
   expect(narrowBody.y).toBeGreaterThanOrEqual(narrowAction.y + narrowAction.height);
   expect(narrowBody.width).toBeGreaterThan(180);
 });
+
+test("a card's action buttons share one row: beside the content where they fit, under it at 320 px", async ({
+  page,
+}) => {
+  for (const width of [1024, 320]) {
+    await page.setViewportSize({ width, height: 768 });
+    await openPiece(page, "card");
+    const buttons = page.locator("main > div").nth(2).getByRole("button");
+    const [pause, finish] = [(await buttons.nth(0).boundingBox())!, (await buttons.nth(1).boundingBox())!];
+    expect(Math.abs(pause.y + pause.height / 2 - (finish.y + finish.height / 2))).toBeLessThan(1);
+  }
+});
+
+test("an open list inside a card is never painted over by the card that follows it", async ({ page }) => {
+  for (const width of [1024, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await openPiece(page, "card");
+    await page.getByRole("combobox", { name: "Type" }).click();
+    // Every option, those over the next card included, is the topmost thing at its own point.
+    for (const option of await page.getByRole("option").all()) {
+      await option.scrollIntoViewIfNeeded();
+      const box = (await option.boundingBox())!;
+      const topmost = await page.evaluate(
+        ({ x, y }) => document.elementFromPoint(x, y)?.closest("[role=option]")?.textContent ?? null,
+        { x: box.x + box.width / 2, y: box.y + box.height / 2 },
+      );
+      expect(topmost).toBe(await option.textContent());
+    }
+  }
+});

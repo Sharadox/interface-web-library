@@ -12,6 +12,11 @@
     $card-background;
   text-align: start;
   isolation: isolate;
+  // Its own stacking context, so what it holds can't rise above what follows it: while it holds an open list, menu
+  // or popup, the card itself rises, or the next card would paint over the list's last options.
+  &:has([aria-expanded="true"], :popover-open, [open]) {
+    z-index: 1;
+  }
   // The edge: one pixel of the company's edge, brighter where the pointer's light reaches it.
   &::before {
     content: "";
@@ -57,7 +62,8 @@
 }
 .head {
   @media (max-width: 480px) {
-    flex: 1 1 140px;
+    // The heading takes the room beside the actions; the actions grow only once alone on their row.
+    flex: 999 1 140px;
   }
 }
 .body {
@@ -65,11 +71,15 @@
     flex: 1 1 100%;
   }
 }
+/*
+ * The card's one group of actions, always on one row: never squeezed beside the heading (its buttons would stack),
+ * it goes under it instead, full width, its buttons sharing the row.
+ */
 .action {
   display: flex;
   grid-row: 1;
   grid-column: 2;
-  flex: 0 1 auto;
+  flex: 1 0 auto;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
@@ -77,6 +87,17 @@
   min-width: 0;
   max-width: 100%;
   margin-inline-start: auto;
+  // On a phone they share the row, even when their words are long: each narrows, its words on two lines if need be
+  // (a button goes to a row of its own only when not even its longest word would fit beside the others).
+  @media (max-width: 480px) {
+    & > * {
+      flex: 1 1 0;
+      min-width: min-content;
+    }
+    & :where(button, a) {
+      white-space: normal;
+    }
+  }
 }
 .twoRows > .action {
   grid-row: 1 / span 2;

@@ -35,3 +35,13 @@ test("a change answered with nothing counts as done", async () => {
   await act(async () => fireEvent.click(toggle));
   expect(toggle.getAttribute("aria-checked")).toBe("true");
 });
+
+test("a shorter shown label beside the switch, its accessible name still the full label; none shown when empty", () => {
+  const { rerender } = render(
+    <Switch label="Quotation Sent: In This Application" shownLabel="Application" checked onChange={vi.fn()} />,
+  );
+  const toggle = screen.getByRole("switch", { name: "Quotation Sent: In This Application" });
+  expect(toggle.textContent).toBe("Application");
+  rerender(<Switch label="Quotation Sent: In This Application" shownLabel="" checked onChange={vi.fn()} />);
+  expect(screen.getByRole("switch", { name: "Quotation Sent: In This Application" }).textContent).toBe("");
+});

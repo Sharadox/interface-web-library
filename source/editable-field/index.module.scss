@@ -37,7 +37,8 @@
 }
 .text {
   display: grid;
-  flex: 1 1 180px;
+  // The value takes the room beside the buttons; the buttons grow only once alone on their row.
+  flex: 999 1 180px;
   gap: 6px;
   min-width: 0;
 }
@@ -56,10 +57,26 @@
   justify-content: flex-end;
   gap: 8px;
 }
+/*
+ * The buttons, always on one row: never squeezed beside the value (they would stack), they go under it instead, full
+ * width, sharing the row.
+ */
 .actions {
+  flex: 1 0 auto;
   min-width: 0;
   max-width: 100%;
   margin-inline-start: auto;
+  // On a phone they share the row, even when their words are long: each narrows, its words on two lines if need be
+  // (a button goes to a row of its own only when not even its longest word would fit beside the others).
+  @media (max-width: 480px) {
+    & > * {
+      flex: 1 1 0;
+      min-width: min-content;
+    }
+    & :where(button, a) {
+      white-space: normal;
+    }
+  }
 }
 .buttons {
   justify-content: flex-start;

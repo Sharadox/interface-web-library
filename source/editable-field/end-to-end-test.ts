@@ -16,3 +16,21 @@ test("on a wide panel the buttons sit beside the value; on a narrow one they go 
   expect(narrowActions.y).toBeGreaterThanOrEqual(narrowText.y + narrowText.height);
   expect(narrowText.width).toBeGreaterThan(180);
 });
+
+test("a panel's buttons share one row: beside the value where they fit, full width under it at 320 px", async ({
+  page,
+}) => {
+  for (const width of [1024, 320]) {
+    await page.setViewportSize({ width, height: 768 });
+    await openPiece(page, "editable-field");
+    const summary = page.locator("[data-part=summary]").nth(1);
+    const [edit, remove] = [
+      (await summary.getByRole("button", { name: "Change Address" }).boundingBox())!,
+      (await summary.getByRole("button", { name: "Remove" }).boundingBox())!,
+    ];
+    expect(Math.abs(edit.y + edit.height / 2 - (remove.y + remove.height / 2))).toBeLessThan(1);
+  }
+  const summary = (await page.locator("[data-part=summary]").nth(1).boundingBox())!;
+  const actions = (await page.locator("[data-part=summary]").nth(1).locator(":scope > div").last().boundingBox())!;
+  expect(actions.width).toBeGreaterThan(summary.width - 1);
+});
