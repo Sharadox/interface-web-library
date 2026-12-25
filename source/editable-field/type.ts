@@ -63,4 +63,9 @@ export interface EditablePanelProperties {
   editButton?: (properties: EditButtonProperties) => ReactNode;
   /** Something beside Edit in read mode (a Remove button). */
   extra?: ReactNode;
+  /**
+   * A card of several values ("Dates and Priority"): `label` is its title, on one line with Edit, `note` says what it
+   * is under them, and the values follow. A single value's label above it, Edit beside, unless told.
+   */
+  titled?: boolean;
 }

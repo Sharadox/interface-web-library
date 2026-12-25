@@ -178,3 +178,33 @@ test("a note under the value, and the action beside it", () => {
   const summary = container.querySelector("[data-part=summary]")!;
   expect(summary.lastElementChild!.textContent).toBe("OtherEdit");
 });
+
+test("titled (a card of several values): the title and Edit share one line, what it is under them, then the values", () => {
+  const { container } = render(
+    panel({
+      onSave: async () => null,
+      titled: true,
+      label: "Dates and Priority",
+      note: "When the job starts and must be done.",
+      view: <dl>Starts 4 January</dl>,
+    }),
+  );
+  const top = container.querySelector("[data-part=title-row]")!;
+  expect(within(top as HTMLElement).getByRole("heading", { name: "Dates and Priority" })).toBeTruthy();
+  expect(within(top as HTMLElement).getByRole("button", { name: "Edit" })).toBeTruthy();
+  const order = [...container.querySelector("[data-part=summary]")!.children].map((child) => child.textContent);
+  expect(order).toEqual(["Dates and PriorityOtherEdit", "When the job starts and must be done.", "Starts 4 January"]);
+});
+
+test("titled, editing keeps the title, and Save shows the new values at once, marked as saving", async () => {
+  let answer: (value: null) => void = () => {};
+  const save = vi.fn(() => new Promise<null>((resolve) => (answer = resolve)));
+  render(panel({ onSave: save, titled: true, label: "Dates", preview: (form) => String(form.get("name")) }));
+  fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+  expect(screen.getByRole("heading", { name: "Dates" })).toBeTruthy();
+  fireEvent.change(screen.getByLabelText("New name"), { target: { value: "Rui" } });
+  await act(async () => fireEvent.submit(screen.getByLabelText("New name").closest("form")!));
+  expect(screen.getByText("Rui")).toBeTruthy();
+  expect(screen.getAllByText("Saving…").length).toBeGreaterThan(0);
+  await act(async () => answer(null));
+});

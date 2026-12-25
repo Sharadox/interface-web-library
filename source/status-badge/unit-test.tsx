@@ -30,3 +30,11 @@ test("neutral by default", () => {
   const { container } = render(<StatusBadge>Draft</StatusBadge>);
   expect((container.firstElementChild as HTMLElement).dataset.tone).toBe("neutral");
 });
+
+test("info, planned and progress tell apart states that are all on their way (accepted, booked, in progress)", () => {
+  for (const tone of ["info", "planned", "progress"] as const) {
+    const { container } = render(<StatusBadge tone={tone}>{tone}</StatusBadge>);
+    expect((container.firstElementChild as HTMLElement).className).toContain(tone);
+    cleanup();
+  }
+});

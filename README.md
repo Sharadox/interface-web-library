@@ -24,21 +24,21 @@ Next.js (or any bundler that handles CSS modules) is enough; icons come from `@s
 `InterfaceTheme({ theme, className? })` sets `--interface-*` custom properties on a wrapper, which every piece reads;
 anything left out keeps its plain default. `interfaceThemeStyle(theme)` gives the same properties as a style object.
 
-| Value                                                                                                                                          | What it styles                                                                                                                      |
-| ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `background`, `surface`, `surfaceRaised`                                                                                                       | the page, panels, cards, menus and dialogs                                                                                          |
-| `text`, `textSoft`, `line`                                                                                                                     | text, secondary text, lines                                                                                                         |
-| `accent`, `accentText`, `danger`, `dangerText`, `success`, `warning`                                                                           | buttons, focus rings and links; errors and the words on a danger button (white by default: keep 4.5:1); successes; waiting and late |
-| `radius`, `smallRadius`, `shadow`                                                                                                              | corners and the shadow of what floats                                                                                               |
-| `font`, `fontDisplay`                                                                                                                          | text and headings                                                                                                                   |
-| `barHeight`                                                                                                                                    | the site's fixed bar: notifications sit below it                                                                                    |
-| `fieldBackground`, `fieldBorder`, `fieldHeight`, `fieldFocus`                                                                                  | fields, so they look like the site's own forms                                                                                      |
-| `labelSize`, `labelSpacing`, `labelCase`                                                                                                       | field labels (`labelCase: "uppercase"`)                                                                                             |
-| `buttonRadius`, `buttonHeight`, `buttonPadding`, `buttonGap`, `buttonSize`, `buttonWeight`, `buttonSpacing`, `buttonCase`, `buttonArrowWeight` | every button's shape, size and letters                                                                                              |
-| `primaryBackground`, `primaryBackgroundSize`, `primaryText`, `primaryShadow`, `primaryShadowHover`, `primaryGlint`                             | the filled button (a gradient works; the glint crosses it on hover)                                                                 |
-| `secondaryEdge`, `secondaryEdgeHover`, `secondaryTextHover`                                                                                    | the outlined button                                                                                                                 |
-| `plainUnderline`                                                                                                                               | a line under plain buttons that grows on hover                                                                                      |
-| `cardRadius`, `cardPadding`, `cardBackground`, `cardEdge`, `cardLight`, `cardEdgeLight`                                                        | cards: surface, edge (an image, such as a gradient) and the pointer's light on them                                                 |
+| Value                                                                                                                                          | What it styles                                                                                                                                                                       |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `background`, `surface`, `surfaceRaised`                                                                                                       | the page, panels, cards, menus and dialogs                                                                                                                                           |
+| `text`, `textSoft`, `line`                                                                                                                     | text, secondary text, lines                                                                                                                                                          |
+| `accent`, `accentText`, `danger`, `dangerText`, `success`, `warning`, `info`, `planned`, `progress`                                            | buttons, focus rings and links; errors and the words on a danger button (white by default: keep 4.5:1); successes; waiting and late; the badges' agreed, dated and being-done states |
+| `radius`, `smallRadius`, `shadow`                                                                                                              | corners and the shadow of what floats                                                                                                                                                |
+| `font`, `fontDisplay`                                                                                                                          | text and headings                                                                                                                                                                    |
+| `barHeight`                                                                                                                                    | the site's fixed bar: notifications sit below it                                                                                                                                     |
+| `fieldBackground`, `fieldBorder`, `fieldHeight`, `fieldFocus`                                                                                  | fields, so they look like the site's own forms                                                                                                                                       |
+| `labelSize`, `labelSpacing`, `labelCase`                                                                                                       | field labels (`labelCase: "uppercase"`)                                                                                                                                              |
+| `buttonRadius`, `buttonHeight`, `buttonPadding`, `buttonGap`, `buttonSize`, `buttonWeight`, `buttonSpacing`, `buttonCase`, `buttonArrowWeight` | every button's shape, size and letters                                                                                                                                               |
+| `primaryBackground`, `primaryBackgroundSize`, `primaryText`, `primaryShadow`, `primaryShadowHover`, `primaryGlint`                             | the filled button (a gradient works; the glint crosses it on hover)                                                                                                                  |
+| `secondaryEdge`, `secondaryEdgeHover`, `secondaryTextHover`                                                                                    | the outlined button                                                                                                                                                                  |
+| `plainUnderline`                                                                                                                               | a line under plain buttons that grows on hover                                                                                                                                       |
+| `cardRadius`, `cardPadding`, `cardBackground`, `cardEdge`, `cardLight`, `cardEdgeLight`                                                        | cards: surface, edge (an image, such as a gradient) and the pointer's light on them                                                                                                  |
 
 ```tsx
 <InterfaceTheme theme={{ accent: "var(--gold)", font: "var(--font-body)", labelCase: "uppercase" }}>
@@ -147,7 +147,7 @@ words: { collapse, expand }, look?, memory?, defaultCollapsed?, onCollapsedChang
   `memory`. `look="full"`: every link at full size, never folding, for a phone's full-screen menu (`onNavigate`
   hears a tap, to close it). `top` sits above the groups (a `CommandSearch`).
 - **`status-badge`** `StatusBadge({ tone?, icon?, children, ...span })`: a state in a small pill, its words first
-  and a dot (or an icon) in its tone's color: `neutral`, `accent`, `success`, `warning` or `danger`; a long state ends
+  and a dot (or an icon) in its tone's color: `neutral`, `accent`, `info` (agreed), `planned` (dated), `progress` (being done), `success`, `warning` or `danger`; a long state ends
   in an ellipsis rather than overflowing.
 - **`stepper`** `Stepper({ label, steps: { key, label, description? }[], current, orientation?, onStepSelect?,
 className? })`: the steps of a process as an ordered list: finished ones checked, the current one marked
@@ -192,12 +192,13 @@ run) }`: additions and removals show at once with a loader, and go back when `ru
   a time on screen, the next page read as the list's end scrolls near.
 - **`page-sentinel`** `PageSentinel({ onVisible })`: the invisible mark at a list's end that asks for the next page.
 - **`editable-field`** `EditablePanel({ words: { edit, save, cancel, saving, saved }, label, view, fields, onSave,
-preview?, ready?, note?, editLabel?, editButton?, extra?, refusalField? })`: data shown read-only with Edit, then its
+preview?, ready?, note?, editLabel?, editButton?, extra?, refusalField?, titled? })`: data shown read-only with Edit, then its
   fields with Save and Cancel (or Escape); with `preview` the new value shows at once, marked as saving, and a refusal
   brings the form back as typed with its reason, once: on the field `refusalField(refusal)` names (the fields show it,
   `fields(saved, errorOn)` gives `errorOn(name)`), or under the form when it names none, and always as a
   notification; `editButton` draws the Edit button another way (one disabled with why). Its
-  buttons sit beside the value, and under it when both don't fit.
+  buttons sit beside the value, and under it when both don't fit; `titled` (a card of several values) puts `label` as
+  a title on one line with Edit, `note` under it, the values after.
 - **`heading-description-check`** (Node, for unit tests) `checkHeadingDescriptions(folder, { components? })` →
   `{ file, line, component }[]`: every element of the given components (`Card` by default; add the application's
   own sections, `AccountSection`, `PlatformSection`) written with a `title` and no `description` in a folder's source,

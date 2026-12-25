@@ -42,14 +42,24 @@
   gap: 8px;
   min-width: 0;
 }
+/* At most two lines, however long the thing's name: the rest is cut with an ellipsis on screen, and stays whole for
+   screen readers (the whole name belongs on the detail's first tab). */
 .title {
+  display: -webkit-box;
   margin: 0;
+  overflow: hidden;
   font-family: $display;
-  font-size: 32px;
+  font-size: 24px;
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.25;
   text-align: start;
   overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  @media (max-width: 599px) {
+    font-size: 20px;
+  }
 }
 .eyebrow {
   color: $soft;

@@ -20,7 +20,7 @@ export default function DetailPanelFixture() {
     <DetailPanel
       back={{ href: "#job", label: "Jobs" }}
       eyebrow="Job"
-      title="2026/12"
+      title="1012 · Reupholster the living room's Chesterfield sofa and two armchairs in emerald green velvet, with brass nails and new springs"
       description="One piece of work for a client, from the quotation to the delivery."
       status={<StatusBadge tone="accent">In Progress</StatusBadge>}
       meta={<span>Bruno Costa · Sofa Upholstery</span>}
