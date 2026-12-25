@@ -6,12 +6,13 @@ import type { CardProperties } from "@sharadox/interface-web-library/card/type";
 
 /**
  * A card of the interface, in the company's look (`InterfaceTheme`: its corners, surface and edge, and the pointer's
- * light on them, which follows the pointer anywhere on the page): an optional heading and description over its
- * content, edged in red for what can't be undone. An `action` (an Edit button, Add …) comes before the content: beside
+ * light on them, which follows the pointer anywhere on the page): an optional heading over its content, with the
+ * description under it that a titled card must have (what it is, in plain words; `null` when the title is the
+ * thing's own name), edged in red for what can't be undone. An `action` (an Edit button, Add …) comes before the content: beside
  * it, centered on the card's height, and on a phone under the heading, before what the card lists.
  *
  * @example
- * <Card title="Name" action={<Button>Edit</Button>}>Ana Silva</Card>
+ * <Card title="Name" description="What people call you." action={<Button>Edit</Button>}>Ana Silva</Card>
  */
 export function Card({ title, description, tone, action, children }: CardProperties) {
   const spotlight = useSpotlight<HTMLDivElement>();

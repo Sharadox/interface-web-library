@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
 
-export interface CardProperties {
-  title?: string;
-  description?: ReactNode;
+interface CardBase {
   /** `danger`: for what can't be undone. */
   tone?: "danger";
   /**
@@ -12,3 +10,18 @@ export interface CardProperties {
   action?: ReactNode;
   children?: ReactNode;
 }
+
+/**
+ * A titled card says what it is: its `description` is required beside its `title` (a short line, in plain words, for
+ * someone who has never used an application). A title that is the thing's own name (a person, a warehouse) has
+ * nothing to explain: it says so with `description={null}`. A card without a title may still have a description.
+ */
+export type CardProperties = CardBase &
+  (
+    | {
+        title: string | undefined;
+        /** What the card is and what it is for, under its title; `null` when the title is the thing's own name. */
+        description: ReactNode;
+      }
+    | { title?: undefined; description?: ReactNode }
+  );

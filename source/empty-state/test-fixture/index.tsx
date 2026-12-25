@@ -12,7 +12,7 @@ export default function EmptyStateFixture() {
         description="Orders appear here once an accepted job needs material from a supplier."
         action={<Button icon="plus">Add Order</Button>}
       />
-      <Card title="Payments">
+      <Card title="Payments" description={null}>
         <EmptyState compact icon="euro" title="Nothing Paid Yet" />
       </Card>
     </>
