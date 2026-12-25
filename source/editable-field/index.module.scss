@@ -69,6 +69,8 @@
   // On a phone they share the row, even when their words are long: each narrows, its words on two lines if need be
   // (a button goes to a row of its own only when not even its longest word would fit beside the others).
   @media (max-width: 480px) {
+    // Buttons drawn wide (a theme's broad sides) take narrower sides here, so two still share the row.
+    --interface-button-padding: 0 12px;
     & > * {
       flex: 1 1 0;
       min-width: min-content;

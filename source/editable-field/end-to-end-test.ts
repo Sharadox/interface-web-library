@@ -20,9 +20,14 @@ test("on a wide panel the buttons sit beside the value; on a narrow one they go 
 test("a panel's buttons share one row: beside the value where they fit, full width under it at 320 px", async ({
   page,
 }) => {
-  for (const width of [1024, 320]) {
+  for (const [width, theme] of [
+    [1024, "plain"],
+    [320, "plain"],
+    // Wide buttons (26 px each side, spaced capitals): on a phone they narrow to share the row all the same.
+    [320, "decorated"],
+  ] as const) {
     await page.setViewportSize({ width, height: 768 });
-    await openPiece(page, "editable-field");
+    await openPiece(page, "editable-field", theme);
     const summary = page.locator("[data-part=summary]").nth(1);
     const [edit, remove] = [
       (await summary.getByRole("button", { name: "Change Address" }).boundingBox())!,
