@@ -5,7 +5,9 @@ import styles from "./index.module.scss";
 import type { CopyButtonProperties } from "@sharadox/interface-web-library/copy-button/type";
 
 /**
- * Copies a value to the clipboard (a key, a set of recovery codes) and says so for two seconds, with a tick.
+ * Copies a value to the clipboard (a key, a set of recovery codes) and says so for two seconds, with a tick. Its words
+ * never wrap; it is marked like an interface button with an icon, so a `ButtonGroup` too narrow for it shows the icon
+ * alone.
  *
  * @example
  * <CopyButton value={secret} label="Copy" copiedLabel="Copied." />
@@ -21,6 +23,7 @@ export function CopyButton({ value, label, copiedLabel, onCopied }: CopyButtonPr
     <button
       type="button"
       className={styles.button}
+      data-button-icon=""
       onClick={async () => {
         await navigator.clipboard.writeText(value);
         setCopied(true);
@@ -28,7 +31,9 @@ export function CopyButton({ value, label, copiedLabel, onCopied }: CopyButtonPr
       }}
     >
       <Icon name={copied ? "check" : "copy"} />
-      <span aria-live="polite">{copied ? copiedLabel : label}</span>
+      <span aria-live="polite" data-button-label="">
+        {copied ? copiedLabel : label}
+      </span>
     </button>
   );
 }

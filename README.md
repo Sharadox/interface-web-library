@@ -99,7 +99,8 @@ signal), suggestions?, shortcut?, compact?, className? })`: search that opens an
   (`{ key, label, description?, href, icon? }` in `{ key, label, results }` groups). The arrows move through every
   result, Enter opens the one marked, a click any; opening one closes the search. `suggestions` show before anything
   is typed; `compact` shows the button's icon alone. The application's `search` decides what is found.
-- **`copy-button`** `CopyButton({ value, label, copiedLabel, onCopied? })`.
+- **`copy-button`** `CopyButton({ value, label, copiedLabel, onCopied? })`: its words never wrap; marked
+  `data-button-icon` (its words `data-button-label`), so a `ButtonGroup` too narrow for it shows the icon alone.
 - **`empty-state`** `EmptyState({ title, icon?, description?, action?, headingLevel?, compact?, className? })`: what a
   list or an area shows while it has nothing: an icon, a heading (level 3 unless told), what will bring something
   here, and the action that adds the first one, centered.

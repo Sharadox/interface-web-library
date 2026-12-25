@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/interface-web-library`, newest first.
 
+## 0.6.2
+
+CopyButton's words never wrap (Copy Identifier wrapped on a 320 px phone), and it is marked like a button with an icon, so a ButtonGroup too narrow for it shows the icon alone.
+
 ## 0.6.1
 
 Buttons never wrap their words: the new ButtonGroup (button-group, measured by button-fit's fitButtons) shows only the icons of its buttons, with a tip and their words still their names, when the words don't fit; Card's action, EditablePanel's buttons and DetailPanel's actions are one. The new useScrollFade (scroll-fade) fades the edge of a sideways-scrolling row with more past it; Tabs uses it. FilterBar takes `clearable={false}` for chips on by default (no Clear Filters that would change nothing).
