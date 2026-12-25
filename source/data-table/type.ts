@@ -59,6 +59,8 @@ export interface DataTableProperties<Row> {
   loadingRows?: number;
   /** The mark that asks for the next page (`usePagedList`'s `sentinel`), after the rows. */
   sentinel?: ReactNode;
+  /** `comfortable` (the default) or `compact`: shorter rows, more of them in sight. */
+  density?: "comfortable" | "compact";
   /** What shows instead when there are no rows (an `EmptyState`). */
   empty?: ReactNode;
   className?: string;

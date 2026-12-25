@@ -15,7 +15,7 @@ const LEAVING_MILLISECONDS = 300;
  * @example
  * <Dialog open={asking} onClose={() => setAsking(false)} title="Check Your Email" closeLabel="Close">…</Dialog>
  */
-export function Dialog({ open, onClose, title, closeLabel, children }: DialogProperties) {
+export function Dialog({ open, onClose, title, closeLabel, children, wide }: DialogProperties) {
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   // Leaving: closed by the parent but still on screen while its animation runs backwards.
@@ -46,6 +46,7 @@ export function Dialog({ open, onClose, title, closeLabel, children }: DialogPro
       className={styles.dialog}
       aria-labelledby={titleId}
       data-closing={leaving ? "" : undefined}
+      data-wide={wide ? "" : undefined}
       onAnimationEnd={(event) => {
         if (event.target === dialog.current && leaving) finish();
       }}

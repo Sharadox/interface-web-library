@@ -1,6 +1,6 @@
 {
   "name": "@sharadox/interface-web-library",
-  "version": "0.5.9",
+  "version": "0.6.0",
   "description": "Accessible, themable interface pieces for web applications (buttons, cards, dialogs, fields, selects, tables, tabs, calendars, badges, progress, timelines, notifications…) and the screen helpers applications are made with.",
   "private": false,
   "license": "SEE LICENSE IN LICENSE.md",

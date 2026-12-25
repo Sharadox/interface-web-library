@@ -250,3 +250,21 @@ test("a row that opens a stored file (/file/…) never prefetches it; other rows
   expect(linkPrefetch.get("/file/a.pdf")).toBe(false);
   expect(linkPrefetch.get("/en/job/7")).toBeUndefined();
 });
+
+test("density: comfortable by default, compact rows when asked (more of them in sight)", () => {
+  const { container, rerender } = render(
+    <DataTable caption="Jobs" columns={COLUMNS} rows={JOBS} identify={(job) => job.id} words={WORDS} />,
+  );
+  expect(container.firstElementChild!.getAttribute("data-density")).toBe("comfortable");
+  rerender(
+    <DataTable
+      caption="Jobs"
+      columns={COLUMNS}
+      rows={JOBS}
+      identify={(job) => job.id}
+      words={WORDS}
+      density="compact"
+    />,
+  );
+  expect(container.firstElementChild!.getAttribute("data-density")).toBe("compact");
+});

@@ -17,6 +17,9 @@
   font-family: $font;
   overflow: auto;
   @include scrollbar;
+  &[data-wide] {
+    width: min(640px, calc(100vw - 32px));
+  }
   &::backdrop {
     background: rgb(0 0 0 / 50%);
     backdrop-filter: blur(4px);

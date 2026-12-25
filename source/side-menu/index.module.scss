@@ -1,0 +1,218 @@
+@use "style/interface" as *;
+
+/* A column of named groups; folded, a narrow column of icons whose words show as tips. */
+:where(.menu) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 16px;
+  width: 232px;
+  min-width: 0;
+  color: $text;
+  font-family: $font;
+  transition: width 0.3s $ease;
+  &[data-collapsed] {
+    width: 56px;
+  }
+}
+.full {
+  width: 100%;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: stretch;
+  min-width: 0;
+  > * {
+    flex: 1;
+    min-width: 0;
+  }
+}
+.groups {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  min-width: 0;
+  ul {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  min-height: 20px;
+  padding: 0 12px;
+  overflow: hidden;
+  color: $soft;
+  font-size: $label-size;
+  font-weight: 600;
+  letter-spacing: $label-spacing;
+  text-transform: $label-case;
+  white-space: nowrap;
+  transition: opacity 0.2s $ease;
+  [data-collapsed] & {
+    /* Folded: the heading's room stays as a quiet gap between groups, never a line with nothing beside it. */
+    min-height: 4px;
+    opacity: 0;
+  }
+}
+.link,
+.toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: $small-radius;
+  background: transparent;
+  color: $soft;
+  font: inherit;
+  font-size: 14px;
+  text-align: start;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.25s $ease,
+    color 0.25s $ease;
+  @include focus;
+  &:hover {
+    background: $surface;
+    color: $text;
+  }
+  /* Folded: the words show beside the icon as a tip, on hover and on keyboard focus (drawn only then, so a tip
+     never reaches past the page while hidden). */
+  &[data-tip]:hover::after,
+  &[data-tip]:focus-visible::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 10px);
+    z-index: 40;
+    padding: 6px 10px;
+    border: 1px solid $line;
+    border-radius: $small-radius;
+    background: $raised;
+    box-shadow: $shadow;
+    color: $text;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translateY(-50%);
+    animation: tip 0.2s $ease;
+  }
+}
+@keyframes tip {
+  from {
+    opacity: 0;
+    transform: translate(-4px, -50%);
+  }
+}
+.link[aria-current="page"] {
+  background: $surface;
+  color: $text;
+  font-weight: 600;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 0;
+    width: 3px;
+    border-radius: 3px;
+    background: $accent;
+  }
+}
+.icon {
+  flex: none;
+  font-size: 18px;
+}
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.2s $ease;
+  [data-collapsed] & {
+    @include visually-hidden;
+  }
+}
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: $accent;
+  color: $accent-text;
+  font-size: 11px;
+  font-weight: 600;
+  [data-collapsed] & {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font-size: 10px;
+  }
+}
+.toggle {
+  margin-top: auto;
+}
+/* A phone's full-screen menu: larger links, in the menu's own colors. */
+.full {
+  .link {
+    min-height: 48px;
+    color: inherit;
+    font-size: 17px;
+    &[aria-current="page"] {
+      background: color-mix(in srgb, currentColor 10%, transparent);
+    }
+    &:hover {
+      background: color-mix(in srgb, currentColor 8%, transparent);
+      color: inherit;
+    }
+  }
+  .heading {
+    color: inherit;
+    opacity: 0.7;
+  }
+  .link[aria-current="page"]::before {
+    background: currentColor;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .link::after,
+  .toggle::after {
+    animation: none !important;
+  }
+  .menu,
+  .link,
+  .toggle,
+  .label,
+  .heading {
+    transition: none;
+  }
+}

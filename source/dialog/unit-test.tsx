@@ -133,3 +133,18 @@ test("while it leaves, it is no longer modal: the page behind works at once (a f
   fireEvent.animationEnd(dialog);
   expect(dialog.open).toBe(false);
 });
+
+test("wide: room for a list (a search's results), still inside a phone's screen", () => {
+  const { container, rerender } = render(
+    <Dialog open onClose={() => {}} title="Search" closeLabel="Close" wide>
+      <p>Inside</p>
+    </Dialog>,
+  );
+  expect(container.querySelector("dialog")!.hasAttribute("data-wide")).toBe(true);
+  rerender(
+    <Dialog open onClose={() => {}} title="Search" closeLabel="Close">
+      <p>Inside</p>
+    </Dialog>,
+  );
+  expect(container.querySelector("dialog")!.hasAttribute("data-wide")).toBe(false);
+});

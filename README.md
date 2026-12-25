@@ -71,19 +71,32 @@ onDateChange?, today?, weekStart?, scrollHour?, onSelect?, className? })`: day, 
 - **`code-boxes`** `CodeBoxes({ label, digitLabel, ofLabel, length?, onComplete?, invalid?, disabled?, ... })`: one box
   per digit, square and spread over the width, pasting fills them all, Backspace or Delete clears the box it is on,
   `onComplete` once full; each box reads "Code, digit 3 of 6".
+- **`command-search`** `CommandSearch({ words: { open, title, placeholder, close, empty, loading, results }, search(query,
+signal), suggestions?, shortcut?, compact?, className? })`: search that opens anything. A button (and Ctrl+K, Cmd+K on
+  a Mac, unless `shortcut={false}`) opens a wide dialog with one field; what is typed is searched as typing pauses
+  (a newer query aborts the older one; a refused search shows `empty`), and the results show by kind, each a link
+  (`{ key, label, description?, href, icon? }` in `{ key, label, results }` groups). The arrows move through every
+  result, Enter opens the one marked, a click any; opening one closes the search. `suggestions` show before anything
+  is typed; `compact` shows the button's icon alone. The application's `search` decides what is found.
 - **`copy-button`** `CopyButton({ value, label, copiedLabel, onCopied? })`.
 - **`empty-state`** `EmptyState({ title, icon?, description?, action?, headingLevel?, compact?, className? })`: what a
   list or an area shows while it has nothing: an icon, a heading (level 3 unless told), what will bring something
   here, and the action that adds the first one, centered.
 - **`data-table`** `DataTable({ caption, columns: { key, label, cell, sortable?, compare?, align?, width? }[], rows,
 identify, words: { actions, loading, sortBy, ascending, descending }, primary?, sort?, onSortChange?, actions?,
-onRowSelect?, rowHref?, loading?, loadingRows?, sentinel?, empty?, className? })`: a sortable table (headers as
+onRowSelect?, rowHref?, loading?, loadingRows?, sentinel?, empty?, density?, className? })`: a sortable table (headers as
   buttons with `aria-sort`; sorted on the client with a column's `compare`, or by the server through `sort` and
   `onSortChange`), paged with `usePagedList` (skeleton rows while `rows` is undefined or `loading`, the `sentinel` at
   its end), row actions in their own column, a row opened by `onRowSelect` or `rowHref` (a stored file's, `/file/…`, never prefetched), and `empty` when there is
   nothing. Above 720 px of its container a table scrolling sideways in a styled scroll area; below, a list of cards
   (the primary column as each card's heading, the others as label and value lines, actions centered on the card's
-  height) with a Sort By select; screen readers get only the one shown.
+  height) with a Sort By select; screen readers get only the one shown. `density` is `comfortable` (the default) or
+  `compact` (shorter rows, more in sight).
+- **`detail-panel`** `DetailPanel({ eyebrow?, title, description?, status?, meta?, back?: { href, label }, actions?,
+more?: { label, items }, tabsLabel, tabs, defaultValue?, onChange?, hash?, className? })`: the detail of one thing: a
+  link back to its list, its kind and name as the page's heading, what it is, its state and a line about it, the
+  actions used most always in sight and every other in a More menu (`ActionMenu`), then its parts as `Tabs` (every
+  panel stays drawn, only the chosen one shows). The chosen tab is in the address (`#tasks`) unless `hash={false}`.
 - **`date-field`** `DateField({ label, words: { chooseDate, previousMonth, nextMonth }, locale, value?, defaultValue?,
 onChange?, name?, min?, max?, weekStart?, today?, placeholder?, hint?, error?, disabled?, required? })`: a date
   typed in the reader's order ("02/01/2026" in Portuguese) or picked from the interface's own month grid (never the
@@ -96,8 +109,9 @@ defaultValue?, onChange?, name?, startName?, endName?, min?, max?, … })`: a st
 - **`date-time-field`** `DateTimeField({ label, timeLabel, words, locale, value?, defaultValue?, onChange?, name?,
 minuteStep?, min?, max?, … })`: a date field beside the interface's own select of times every `minuteStep` (15),
   giving `yyyy-mm-ddThh:mm` once both are there.
-- **`dialog`** `Dialog({ open, onClose, title, closeLabel, children })`: the browser's modal dialog, always centered,
-  closed by Escape, its button or the backdrop, leaving with its opening animation backwards.
+- **`dialog`** `Dialog({ open, onClose, title, closeLabel, children, wide? })`: the browser's modal dialog, always
+  centered, closed by Escape, its button or the backdrop, leaving with its opening animation backwards; `wide` gives
+  it 640 px (still inside a phone's screen) for a list.
 - **`filter-bar`** `FilterBar({ words: { search, searchPlaceholder?, searchClear, filters, filtersClear }, search?,
 onSearchChange?, chips?: { value, label, count? }[], selected?, onSelectedChange?, single?, disabled?, className? })`: a search
   field (its icon and clear button sections of their own; Escape clears it) and filter chips drawn like the checkboxes
@@ -121,6 +135,13 @@ min?, max?, step?, decimals?, locale?, prefix?, suffix?, stepper?, hint?, error?
   wide as its box, a long chosen name cut short with an ellipsis, never pushing a dialog or a form wider.
 - **`skeleton-value`** `SkeletonValue({ label?, width?, circle? })`: a skeleton for one value (a name, a count, a
   picture), so the labels and buttons around it show at once.
+- **`side-menu`** `SideMenu({ label, groups: { key, label, items: { key, label, href, icon, current?, count? }[] }[],
+words: { collapse, expand }, look?, memory?, defaultCollapsed?, onCollapsedChange?, onNavigate?, top?, className? })`:
+  the menu of a large application's areas down the side: named groups of links (a group without links is left out;
+  with none at all, nothing is drawn), the open one marked, counts beside those with things waiting. It folds to its
+  icons, each showing its words as a tip on hover or keyboard focus, and remembers the choice in the browser under
+  `memory`. `look="full"`: every link at full size, never folding, for a phone's full-screen menu (`onNavigate`
+  hears a tap, to close it). `top` sits above the groups (a `CommandSearch`).
 - **`status-badge`** `StatusBadge({ tone?, icon?, children, ...span })`: a state in a small pill, its words first
   and a dot (or an icon) in its tone's color: `neutral`, `accent`, `success`, `warning` or `danger`; a long state ends
   in an ellipsis rather than overflowing.

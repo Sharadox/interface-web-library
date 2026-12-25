@@ -70,6 +70,16 @@
     text-align: end;
   }
 }
+/* Compact: shorter rows, more of them in sight. */
+[data-density="compact"] .grid {
+  th,
+  td {
+    padding: 6px 12px;
+  }
+}
+[data-density="compact"] .card {
+  padding-block: 10px;
+}
 .selectable {
   cursor: pointer;
   &:hover {

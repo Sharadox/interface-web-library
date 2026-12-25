@@ -4,7 +4,7 @@ The guide for any agent (or person) working in this repository. It is vendor-neu
 
 ## What it is for
 
-Accessible, themable interface pieces for web applications (buttons, cards, dialogs, one-time code boxes, switches, text, number and date fields, selects, tips, copy buttons, skeletons, notifications, status badges, progress bars, timelines, tabs, steppers, filter bars, data tables, calendars and empty states) and the screen helpers applications are made with (actions answered by a notification, optimistic lists, lists a page at a time, editable panels).
+Accessible, themable interface pieces for web applications (buttons, cards, dialogs, one-time code boxes, switches, text, number and date fields, selects, tips, copy buttons, skeletons, notifications, status badges, progress bars, timelines, tabs, steppers, filter bars, data tables, detail panels, side menus, search dialogs, calendars and empty states) and the screen helpers applications are made with (actions answered by a notification, optimistic lists, lists a page at a time, editable panels).
 
 ## Layout
 
