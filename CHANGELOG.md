@@ -4,7 +4,7 @@ What changed in each version of `@sharadox/interface-web-library`, newest first.
 
 ## 0.6.0
 
-Side menus (SideMenu: grouped, folding to icons with tips, remembered), search that opens anything (CommandSearch: Ctrl/Cmd+K), the detail of one thing (DetailPanel: heading, primary actions and More, tabs in the address), compact tables and columns of long text that wrap (DataTable density, wrap) and wide dialogs. A detail's title stays within two lines. StatusBadge's `info`, `planned` and `progress` tones tell accepted, booked and in-progress states apart. EditablePanel `titled`: a card of several values with its title and Edit on one line. Card `actionPlace="head"`: Add on the heading's line, over a list. Then development's 0.5.12 (below) folded in.
+Side menus (SideMenu: grouped, folding to icons with tips, remembered), search that opens anything (CommandSearch: Ctrl/Cmd+K), the detail of one thing (DetailPanel: heading, primary actions and More, tabs in the address), compact tables and columns of long text that wrap (DataTable density, wrap) and wide dialogs. A detail's title stays within two lines. StatusBadge's `info`, `planned` and `progress` tones tell accepted, booked and in-progress states apart. EditablePanel `titled`: a card of several values with its title and Edit on one line. Card `actionPlace="head"`: Add on the heading's line, over a list. Section and SectionAction: one heading style per level and one place for a section's Add, its heading row (moved there from deep in the content), full width under the line on phones. Then development's 0.5.12 (below) folded in.
 
 ## 0.5.12
 

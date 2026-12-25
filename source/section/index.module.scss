@@ -1,0 +1,86 @@
+@use "style/interface" as *;
+
+:where(.section) {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  scroll-margin-top: calc(#{$bar} + 24px);
+}
+:where(.sub) {
+  gap: 12px;
+}
+/* The heading and its line at the start, the action at the end of the same row, centered on its height. */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  min-width: 0;
+}
+/* A hidden title's row holds only its action: none at all while it has none. */
+.bare:has(> .action:empty) {
+  display: none;
+}
+.text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  text-align: start;
+}
+.title {
+  margin: 0;
+  color: $text;
+  font-family: $display;
+  font-size: 24px;
+  font-weight: 600;
+}
+.subTitle {
+  margin: 0;
+  color: $text;
+  font-family: $font;
+  font-size: 17px;
+  font-weight: 600;
+}
+.description {
+  width: 100%;
+  margin: 0;
+  color: $soft;
+  font-size: 14px;
+  p {
+    margin: 0;
+  }
+}
+.action {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  &:empty {
+    display: none;
+  }
+}
+.inline {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+/* On a phone the action comes under the line, the row's whole width. */
+@media (max-width: 599px) {
+  .head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .action,
+  .inline {
+    flex-wrap: nowrap;
+    > * {
+      flex: 1 1 0;
+    }
+  }
+}

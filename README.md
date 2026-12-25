@@ -137,6 +137,13 @@ min?, max?, step?, decimals?, locale?, prefix?, suffix?, stepper?, hint?, error?
 - **`progress-bar`** `ProgressBar({ label, value?, max?, valueText?, tone?, hideLabel?, className? })`: how far
   something has come ("Tasks Done · 3 of 8"), filling smoothly, read aloud as a progress bar; busy (sliding) without
   a value.
+- **`section`** `Section({ id?, title, description, action?, level?, hideTitle?, className?, children })` and
+  `SectionAction({ children })`: one section of a page (`level` 2, the display face) or a sub-section of one (3, the
+  sub-heading's look): its heading, the line saying what it is (required; `null` with a hidden title), and its Add or
+  primary action in the heading's row at its end, full width under the line on a phone, always before the content.
+  `SectionAction` moves an Add drawn deep inside the content (beside the form state it opens) into the nearest
+  section's row; outside any section it stays where it is, at the row's end. Lists' empty states sit bare and centered
+  in the section (`EmptyState`), never in a card.
 - **`select`** `Select({ label, options, value?, defaultValue?, onChange?, name?, placeholder?, disabled? })`: a select
   drawn by the interface, keyboard and screen readers as a native one (arrows, Home, End, letters, Enter, Escape); as
   wide as its box, a long chosen name cut short with an ellipsis, never pushing a dialog or a form wider.

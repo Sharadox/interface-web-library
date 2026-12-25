@@ -29,6 +29,7 @@
 - /side-menu: SideMenu({ label, groups: { key, label, items: { key, label, href, icon, current?, count? }[] }[], words: { collapse, expand }, look?: "side" | "full", memory? (localStorage key), defaultCollapsed?, onCollapsedChange?, onNavigate?, top?, className? }) — grouped side navigation; folds to icons with tips; nothing drawn when empty
 - /skeleton: Skeleton({ label, shape?: "lines" | "card" | "list" | "profile" | "cards", lines?, rows?, height? })
 - /progress-bar: ProgressBar({ label, value?, max? (100), valueText?, tone? ("accent"), hideLabel?, className? }) — role=progressbar; no value: busy, sliding
+- /section: Section({ id?, title, description: ReactNode | null, action?, level?: 2 | 3, hideTitle?, className?, children }), SectionAction({ children }) — a page section or sub-section: heading, its line, the Add in the heading row (full width under it on phones); SectionAction portals an Add drawn inside the content into the nearest section's row
 - /select: Select({ label, options: { value, label }[], value?, defaultValue?, onChange?(value), name?, placeholder?, disabled?, id?, className? }) — custom listbox, native keyboard behavior, hidden input with name
 - /skeleton-value: SkeletonValue({ label?, width? ("8ch"), circle? }) — inline skeleton for one value
 - /status-badge: StatusBadge({ tone?: "neutral" | "accent" | "success" | "warning" | "danger", icon?, children, ...span }); type StatusTone
