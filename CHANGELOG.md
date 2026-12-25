@@ -6,6 +6,10 @@ What changed in each version of `@sharadox/interface-web-library`, newest first.
 
 Side menus (SideMenu: grouped, folding to icons with tips, remembered), search that opens anything (CommandSearch: Ctrl/Cmd+K), the detail of one thing (DetailPanel: heading, primary actions and More, tabs in the address), compact tables and columns of long text that wrap (DataTable density, wrap) and wide dialogs.
 
+## 0.5.11
+
+Every Card is marked data-card for browser checks; one group of actions per card (Delete goes beside an EditablePanel's Edit, as its extra).
+
 ## 0.5.10
 
 A titled Card must say what it is: its description is required beside its title (null when the title is the thing's own name). New checkHeadingDescriptions (heading-description-check) finds titled sections and cards without a description, for applications' unit tests.
