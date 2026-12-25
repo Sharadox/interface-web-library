@@ -23,3 +23,10 @@ test("copies the value, says so for two seconds, and tells who asked", async () 
   await act(async () => fireEvent.click(screen.getByRole("button")));
   expect(writeText).toHaveBeenLastCalledWith("EFGH");
 });
+
+test("it has an icon and marks its words, so a button group too narrow for them shows the icon alone", () => {
+  render(<CopyButton value="ana" label="Copy Identifier" copiedLabel="Copied" />);
+  const button = screen.getByRole("button", { name: "Copy Identifier" });
+  expect(button.hasAttribute("data-button-icon")).toBe(true);
+  expect(button.querySelector("[data-button-label]")!.textContent).toBe("Copy Identifier");
+});
