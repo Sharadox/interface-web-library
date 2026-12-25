@@ -65,6 +65,18 @@ test("its action (Add …) comes before what the card lists, as on a phone it sh
   expect(before(add, list)).toBe(true);
 });
 
+test("a list's Add sits on the heading's line (actionPlace head), the list under both, over the card's width", () => {
+  const { container } = render(
+    <Card title="Payments" description="What was paid." actionPlace="head" action={<button type="button">Add</button>}>
+      <ul aria-label="List" />
+    </Card>,
+  );
+  const card = container.firstElementChild!;
+  expect(card.className).toContain("actionHead");
+  expect(card.className).not.toContain("twoRows");
+  expect(Array.from(card.children).map((child) => child.className)).toEqual(["head", "action", "body"]);
+});
+
 test("its edge catches the pointer's light: the card follows the pointer anywhere on the page", () => {
   const { container } = render(
     <Card title="Lit" description="Catches the light.">

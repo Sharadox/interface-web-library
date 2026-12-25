@@ -62,10 +62,10 @@ onDateChange?, today?, weekStart?, scrollHour?, onSelect?, className? })`: day, 
   Previous and Next; day and week place events by time (overlapping ones side by side) in a styled scroll area opened
   at `scrollHour`, events over midnight on both days; below 720 px the week is a list of days; the month shows three
   events a day, then "N More". Events with `href` are links, the others buttons (`onSelect`).
-- **`card`** `Card({ title?, description?, tone?, action?, children })`: a panel whose edge and surface catch the
+- **`card`** `Card({ title?, description?, tone?, action?, actionPlace?, children })`: a panel whose edge and surface catch the
   pointer's light (pointer-web-library's spotlight; the theme decides the light); a titled card says what it is: with
   a `title`, `description` is required (the type checker refuses a title without one; `description={null}` when the
-  title is the thing's own name, a person or a warehouse); `tone="danger"` for what can't be undone; an `action` (an Edit button, Add …) comes before the content: beside it, centered on the card's height, and
+  title is the thing's own name, a person or a warehouse); `tone="danger"` for what can't be undone; an `action` (an Edit button, Add …) comes before the content: beside it, centered on the card's height (`actionPlace="head"`: on the heading's line, the list under both), and
   on a phone beside the heading (or under it, at its end, when both don't fit), always before what the card lists.
   One group of actions per card: a card holding an `EditablePanel` gives its other buttons (Delete) to the panel's
   `extra`, beside Edit, never to `action`. Every card is marked `data-card` for browser checks (test-web-library's

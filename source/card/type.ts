@@ -8,6 +8,11 @@ interface CardBase {
    * heading, before what the card lists.
    */
   action?: ReactNode;
+  /**
+   * Where `action` sits: `middle`, beside the content, centered on the card's height (an Edit button), unless told;
+   * `head`, on the heading's line, the content under both over the card's width (Add before what the card lists).
+   */
+  actionPlace?: "middle" | "head";
   children?: ReactNode;
 }
 

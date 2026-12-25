@@ -9,7 +9,7 @@ import type { CardProperties } from "@sharadox/interface-web-library/card/type";
  * light on them, which follows the pointer anywhere on the page): an optional heading over its content, with the
  * description under it that a titled card must have (what it is, in plain words; `null` when the title is the
  * thing's own name), edged in red for what can't be undone. An `action` (an Edit button, Add …) comes before the content: beside
- * it, centered on the card's height, and on a phone under the heading, before what the card lists. A card has one
+ * it, centered on the card's height (or on the heading's line, `actionPlace="head"`, for Add over a list), and on a phone under the heading, before what the card lists. A card has one
  * group of actions: a card holding an `EditablePanel` gives its other buttons (Delete) to the panel's `extra`, beside
  * Edit, never to `action`, which would sit at another height. Marked `data-card`, for browser checks
  * (test-web-library's `findButtonAlignmentProblems`).
@@ -17,7 +17,7 @@ import type { CardProperties } from "@sharadox/interface-web-library/card/type";
  * @example
  * <Card title="Name" description="What people call you." action={<Button>Edit</Button>}>Ana Silva</Card>
  */
-export function Card({ title, description, tone, action, children }: CardProperties) {
+export function Card({ title, description, tone, action, actionPlace = "middle", children }: CardProperties) {
   const spotlight = useSpotlight<HTMLDivElement>();
   const heading = (
     <>
@@ -38,7 +38,12 @@ export function Card({ title, description, tone, action, children }: CardPropert
     <div
       ref={spotlight}
       data-card=""
-      className={classNames(styles.card, styles.withAction, headed && filled && styles.twoRows, tone && styles[tone])}
+      className={classNames(
+        styles.card,
+        styles.withAction,
+        actionPlace === "head" ? styles.actionHead : headed && filled && styles.twoRows,
+        tone && styles[tone],
+      )}
     >
       {headed && <div className={styles.head}>{heading}</div>}
       <div className={styles.action}>{action}</div>
