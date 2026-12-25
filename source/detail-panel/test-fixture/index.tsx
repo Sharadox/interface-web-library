@@ -10,7 +10,11 @@ export default function DetailPanelFixture() {
     value,
     label,
     ...(count === undefined ? {} : { count }),
-    panel: <Card title={label}>Everything about the job&apos;s {label.toLowerCase()}, one click away.</Card>,
+    panel: (
+      <Card title={label} description={`What the job's ${label.toLowerCase()} are.`}>
+        Everything about the job&apos;s {label.toLowerCase()}, one click away.
+      </Card>
+    ),
   });
   return (
     <DetailPanel

@@ -63,8 +63,9 @@ onDateChange?, today?, weekStart?, scrollHour?, onSelect?, className? })`: day, 
   at `scrollHour`, events over midnight on both days; below 720 px the week is a list of days; the month shows three
   events a day, then "N More". Events with `href` are links, the others buttons (`onSelect`).
 - **`card`** `Card({ title?, description?, tone?, action?, children })`: a panel whose edge and surface catch the
-  pointer's light (pointer-web-library's spotlight; the theme decides the light); `tone="danger"` for what can't be
-  undone; an `action` (an Edit button, Add …) comes before the content: beside it, centered on the card's height, and
+  pointer's light (pointer-web-library's spotlight; the theme decides the light); a titled card says what it is: with
+  a `title`, `description` is required (the type checker refuses a title without one; `description={null}` when the
+  title is the thing's own name, a person or a warehouse); `tone="danger"` for what can't be undone; an `action` (an Edit button, Add …) comes before the content: beside it, centered on the card's height, and
   on a phone beside the heading (or under it, at its end, when both don't fit), always before what the card lists.
 - **`checkbox`** `Checkbox({ label, ...input })`: a real checkbox drawn like the buttons: outlined like a secondary
   button unchecked, filled like a primary one checked.
@@ -194,6 +195,11 @@ preview?, ready?, note?, editLabel?, editButton?, extra?, refusalField? })`: dat
   `fields(saved, errorOn)` gives `errorOn(name)`), or under the form when it names none, and always as a
   notification; `editButton` draws the Edit button another way (one disabled with why). Its
   buttons sit beside the value, and under it when both don't fit.
+- **`heading-description-check`** (Node, for unit tests) `checkHeadingDescriptions(folder, { components? })` →
+  `{ file, line, component }[]`: every element of the given components (`Card` by default; add the application's
+  own sections, `AccountSection`, `PlatformSection`) written with a `title` and no `description` in a folder's source,
+  tests and fixtures left out; an application's unit test expects it to be empty (every section, card and area says
+  what it is). Types `UndescribedHeading`, `HeadingDescriptionCheckOptions`.
 - **`identifier-words`** `identifierWord(words, identifier, applicationIdentifier?)`: an identifier's words (the
   database keeps identifiers, never display text), the Application's own first, without regard to case, else the
   identifier itself; type `IdentifierWords`.

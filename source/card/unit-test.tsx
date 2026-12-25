@@ -20,7 +20,7 @@ test("a heading and description over its content; red for danger", () => {
 
 test("an action (an Edit button) sits beside the content, in the middle of the card's height", () => {
   const { container } = render(
-    <Card title="Name" tone="danger" action={<button type="button">Edit</button>}>
+    <Card title="Name" description={null} tone="danger" action={<button type="button">Edit</button>}>
       <p>Ana</p>
     </Card>,
   );
@@ -36,7 +36,9 @@ test("an action (an Edit button) sits beside the content, in the middle of the c
 });
 
 test("an action with only a heading, or only content, takes one row", () => {
-  const { container, rerender } = render(<Card title="Name" action={<button type="button">Edit</button>} />);
+  const { container, rerender } = render(
+    <Card title="Name" description={null} action={<button type="button">Edit</button>} />,
+  );
   const card = () => container.firstElementChild!;
   expect(card().className).not.toContain("twoRows");
   expect(card().children).toHaveLength(2);
@@ -64,10 +66,30 @@ test("its action (Add …) comes before what the card lists, as on a phone it sh
 });
 
 test("its edge catches the pointer's light: the card follows the pointer anywhere on the page", () => {
-  const { container } = render(<Card title="Lit">Inside</Card>);
+  const { container } = render(
+    <Card title="Lit" description="Catches the light.">
+      Inside
+    </Card>,
+  );
   const card = container.firstElementChild as HTMLElement;
   card.getBoundingClientRect = () => ({ left: 10, top: 20 }) as DOMRect;
   window.dispatchEvent(Object.assign(new Event("pointermove"), { clientX: 60, clientY: 70 }));
   expect(card.style.getPropertyValue("--pointer-x")).toBe("50px");
   expect(card.style.getPropertyValue("--pointer-y")).toBe("50px");
+});
+
+test("a titled card always says what it is: its description is required beside its title", () => {
+  // @ts-expect-error A title without a description doesn't compile: every titled card says what it is.
+  const missing = <Card title="Roles" />;
+  const untitled = <Card>Ana</Card>;
+  // A title that is the thing's own name (a person, a warehouse) says so with `description={null}`.
+  const named = <Card title="Ana Silva" description={null} />;
+  const { container } = render(
+    <>
+      {missing}
+      {untitled}
+      {named}
+    </>,
+  );
+  expect(container.querySelectorAll("h2")).toHaveLength(2);
 });

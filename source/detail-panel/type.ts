@@ -5,8 +5,8 @@ import type { TabItem } from "@sharadox/interface-web-library/tabs/type";
 export interface DetailPanelProperties {
   /** What kind of thing it is, before its name, small ("Job"). */
   eyebrow?: string;
-  /** Its name or number ("2026/1"). */
-  title: string;
+  /** Its name or number ("2026/1"); while it is on its way, a `SkeletonValue`. */
+  title: ReactNode;
   /** What it is, in plain words, under the title. */
   description?: string;
   /** Its state (a `StatusBadge`). */

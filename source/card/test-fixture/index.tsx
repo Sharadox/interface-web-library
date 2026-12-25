@@ -8,7 +8,7 @@ export default function CardFixture() {
       <Card title="Name" description="How the company calls the client on every page.">
         Ana Silva
       </Card>
-      <Card title="Email" action={<Button look="secondary">Edit</Button>}>
+      <Card title="Email" description={null} action={<Button look="secondary">Edit</Button>}>
         ana.silva@example.com
       </Card>
       <Card
@@ -23,7 +23,7 @@ export default function CardFixture() {
       >
         Workshop · Bench 2
       </Card>
-      <Card title="Delete Account" tone="danger" action={<Button look="secondary">Delete</Button>}>
+      <Card title="Delete Account" description={null} tone="danger" action={<Button look="secondary">Delete</Button>}>
         Every quotation and invoice stays with the company.
       </Card>
     </>
