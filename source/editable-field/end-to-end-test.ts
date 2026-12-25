@@ -23,7 +23,7 @@ test("a panel's buttons share one row: beside the value where they fit, full wid
   for (const [width, theme] of [
     [1024, "plain"],
     [320, "plain"],
-    // Wide buttons (26 px each side, spaced capitals): on a phone they narrow to share the row all the same.
+    // Wide buttons (26 px each side, spaced capitals): on a phone they show only their icons to share the row.
     [320, "decorated"],
   ] as const) {
     await page.setViewportSize({ width, height: 768 });

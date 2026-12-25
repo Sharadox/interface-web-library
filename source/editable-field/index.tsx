@@ -4,6 +4,7 @@ import { Button } from "@sharadox/interface-web-library/button";
 import { PendingMark } from "@sharadox/interface-web-library/pending-mark";
 import { useToast } from "@sharadox/interface-web-library/toast";
 import { classNames } from "@sharadox/web-library/class-name";
+import { ButtonGroup } from "@sharadox/interface-web-library/button-group";
 import styles from "./index.module.scss";
 import type {
   EditButtonProperties,
@@ -77,7 +78,7 @@ export function EditablePanel({
   };
 
   const actions = !pending && (
-    <div className={styles.actions}>
+    <ButtonGroup className={styles.actions}>
       {extra}
       {editButton({
         look: "secondary",
@@ -86,7 +87,7 @@ export function EditablePanel({
         onClick: () => setEditing(true),
         children: editLabel ?? words.edit,
       })}
-    </div>
+    </ButtonGroup>
   );
 
   return (

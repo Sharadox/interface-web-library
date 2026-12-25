@@ -96,3 +96,12 @@ test("the indicator follows the chosen tab", () => {
   expect(indicator.style.getPropertyValue("--tab-left")).toBe("0px");
   expect(indicator.style.getPropertyValue("--tab-width")).toBe("0px");
 });
+
+test("on a narrow screen its row of tabs fades at the edge with more tabs past it, instead of a hard cut", () => {
+  render(<Tabs label="Orders" tabs={TABS} />);
+  const row = screen.getByRole("tablist", { name: "Orders" });
+  Object.defineProperty(row, "clientWidth", { value: 358, configurable: true });
+  Object.defineProperty(row, "scrollWidth", { value: 420, configurable: true });
+  fireEvent.scroll(row);
+  expect(row.style.maskImage).toBe("linear-gradient(to right, #000 calc(100% - 32px), transparent)");
+});

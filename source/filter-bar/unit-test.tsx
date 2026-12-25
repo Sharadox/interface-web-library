@@ -118,3 +118,11 @@ test("disabled: the search, the chips and Clear Filters accept nothing until the
   fireEvent.click(screen.getByRole("button", { name: "Quoted" }));
   expect(change).not.toHaveBeenCalled();
 });
+
+test("chips on by default (the person's own) show on, filled with aria-pressed, without a Clear that would change nothing", () => {
+  render(<FilterBar words={WORDS} chips={CHIPS} selected={["draft", "quoted"]} clearable={false} />);
+  expect(screen.getByRole("button", { name: "Drafts 4" }).getAttribute("aria-pressed")).toBe("true");
+  expect(screen.getByRole("button", { name: "Quoted" }).getAttribute("aria-pressed")).toBe("true");
+  expect(screen.getByRole("button", { name: "Accepted 0" }).getAttribute("aria-pressed")).toBe("false");
+  expect(screen.queryByRole("button", { name: "Clear Filters" })).toBeNull();
+});

@@ -31,6 +31,11 @@ export interface FilterBarProperties {
   onSelectedChange?: (selected: string[]) => void;
   /** One chip at a time (turning one on turns the others off). */
   single?: boolean;
+  /**
+   * Whether Clear Filters shows once a chip is on (true by default). False when the chips on are a default that
+   * clearing wouldn't change (the person's own, shown on until they choose others).
+   */
+  clearable?: boolean;
   /** Accepts nothing: the search and every chip are disabled (while the list's data is still on its way). */
   disabled?: boolean;
   className?: string;

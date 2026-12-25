@@ -208,3 +208,10 @@ test("titled, editing keeps the title, and Save shows the new values at once, ma
   expect(screen.getAllByText("Saving…").length).toBeGreaterThan(0);
   await act(async () => answer(null));
 });
+
+test("its buttons are a button group: too narrow for their words, they show only their icons, never wrapping them", () => {
+  render(panel({ onSave: async () => null }));
+  const group = screen.getByRole("button", { name: "Edit" }).parentElement!;
+  expect(group.hasAttribute("data-button-group")).toBe(true);
+  expect(group.hasAttribute("data-wrap")).toBe(false);
+});

@@ -74,7 +74,11 @@ test("a list's Add sits on the heading's line (actionPlace head), the list under
   const card = container.firstElementChild!;
   expect(card.className).toContain("actionHead");
   expect(card.className).not.toContain("twoRows");
-  expect(Array.from(card.children).map((child) => child.className)).toEqual(["head", "action", "body"]);
+  expect(Array.from(card.children).map((child) => child.className.split(" ").at(-1))).toEqual([
+    "head",
+    "action",
+    "body",
+  ]);
 });
 
 test("its edge catches the pointer's light: the card follows the pointer anywhere on the page", () => {
@@ -111,4 +115,11 @@ test("every card is marked data-card, so browser checks find its controls (with 
   expect(container.firstElementChild!.hasAttribute("data-card")).toBe(true);
   rerender(<Card title="Name" description={null} action={<button type="button">Edit</button>} />);
   expect(container.firstElementChild!.hasAttribute("data-card")).toBe(true);
+});
+
+test("its action is a button group: too narrow for their words, its buttons show only their icons, never wrapping them", () => {
+  render(<Card title="Workshop" description="40 Locations" action={<button type="button">Show Locations</button>} />);
+  const action = screen.getByRole("button", { name: "Show Locations" }).parentElement!;
+  expect(action.hasAttribute("data-button-group")).toBe(true);
+  expect(action.hasAttribute("data-wrap")).toBe(false);
 });

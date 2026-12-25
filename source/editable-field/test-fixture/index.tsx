@@ -25,7 +25,11 @@ export default function EditableFieldFixture() {
           view="Rua do Comércio 12, Rés do Chão Direito, 8135-000 Almancil"
           note="Where the van brings the finished pieces."
           fields={<input name="address" aria-label="Delivery Address" />}
-          extra={<Button look="secondary">Remove</Button>}
+          extra={
+            <Button look="secondary" icon="trash">
+              Remove
+            </Button>
+          }
           editLabel="Change Address"
           onSave={save}
         />

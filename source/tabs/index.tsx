@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { classNames } from "@sharadox/web-library/class-name";
+import { useScrollFade } from "@sharadox/interface-web-library/scroll-fade";
 import styles from "./index.module.scss";
 import type { TabItem, TabsProperties } from "@sharadox/interface-web-library/tabs/type";
 
@@ -18,7 +19,7 @@ const content = (tab: TabItem) => (
  * Tabs: a row of tabs over their panels (the ARIA tabs pattern: the arrows, Home and End move and choose at once,
  * only the chosen tab is in the Tab order), with a line that glides under the chosen one. With `href` on the tabs,
  * a navigation of links instead (an area menu), the current one marked. Too wide for the screen, the row scrolls on
- * its own, its scrollbar styled.
+ * its own, its scrollbar styled, the edge with more tabs past it faded (`useScrollFade`).
  *
  * @example
  * <Tabs label="Job" tabs={[{ value: "items", label: "Items", count: 3, panel: <ItemList /> }]} />
@@ -29,6 +30,7 @@ export function Tabs({ label, tabs, value, defaultValue, onChange, keepMounted, 
   const [own, setOwn] = useState(defaultValue ?? tabs[0]?.value);
   const chosen = value ?? own;
   const row = useRef<HTMLDivElement>(null);
+  useScrollFade(row);
   const [place, setPlace] = useState({ left: 0, width: 0 });
   const links = tabs.some((tab) => tab.href !== undefined);
   const chosenIndex = Math.max(

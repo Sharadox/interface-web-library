@@ -5,6 +5,7 @@ import { Icon } from "@sharadox/icon-web-library/icon";
 import { ActionMenu } from "@sharadox/interface-web-library/action-menu";
 import { Tabs } from "@sharadox/interface-web-library/tabs";
 import { classNames } from "@sharadox/web-library/class-name";
+import { ButtonGroup } from "@sharadox/interface-web-library/button-group";
 import styles from "./index.module.scss";
 import type { DetailPanelProperties } from "@sharadox/interface-web-library/detail-panel/type";
 
@@ -75,10 +76,10 @@ export function DetailPanel({
             {description && <p className={styles.description}>{description}</p>}
           </div>
           {(actions || more) && (
-            <div className={styles.actions}>
+            <ButtonGroup wrap className={styles.actions}>
               {actions}
               {more && <ActionMenu label={more.label} items={more.items} />}
-            </div>
+            </ButtonGroup>
           )}
         </div>
       </header>

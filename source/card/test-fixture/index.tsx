@@ -25,8 +25,10 @@ export default function CardFixture() {
         description="Remove the old fabric, replace the foam of both seats and cover it again in the client's velvet."
         action={
           <>
-            <Button look="secondary">Pause Task</Button>
-            <Button>Mark as Finished</Button>
+            <Button look="secondary" icon="pause">
+              Pause Task
+            </Button>
+            <Button icon="check">Mark as Finished</Button>
           </>
         }
       >

@@ -8,7 +8,8 @@ import type { FilterBarProperties } from "@sharadox/interface-web-library/filter
 /**
  * A list's search and filters: a search field (a search icon and, once typed in, a clear button as sections of
  * their own; Escape clears it too) and filter chips that toggle on and off (outlined, filled once on, with their
- * counts), several at once or `single`, and Clear Filters once any is on. The chips take as many lines as they
+ * counts, `aria-pressed`), several at once or `single`, and Clear Filters once any is on (unless `clearable` is false:
+ * chips on by default, which clearing wouldn't change). The chips take as many lines as they
  * need. `disabled` accepts nothing (while the list's data is still on its way).
  *
  * @example
@@ -22,6 +23,7 @@ export function FilterBar({
   selected = [],
   onSelectedChange,
   single,
+  clearable = true,
   disabled = false,
   className,
 }: FilterBarProperties) {
@@ -86,7 +88,7 @@ export function FilterBar({
               {chip.count !== undefined && <span className={styles.count}>{chip.count}</span>}
             </button>
           ))}
-          {selected.length > 0 && (
+          {clearable && selected.length > 0 && (
             <button type="button" className={styles.reset} disabled={disabled} onClick={() => onSelectedChange?.([])}>
               {words.filtersClear}
             </button>

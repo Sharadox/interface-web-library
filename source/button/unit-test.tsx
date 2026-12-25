@@ -95,3 +95,16 @@ test("a button shows the arrow only when asked", () => {
   rerender(<Button arrow>Send</Button>);
   expect(screen.getByRole("button", { name: "Send" }).querySelector("[data-arrow]")).not.toBeNull();
 });
+
+test("a button with an icon says so, and marks its words, so a group too narrow for them can show the icon alone", () => {
+  render(
+    <>
+      <Button icon="qr-code">Print Labels</Button>
+      <Button>Cancel</Button>
+    </>,
+  );
+  const print = screen.getByRole("button", { name: "Print Labels" });
+  expect(print.hasAttribute("data-button-icon")).toBe(true);
+  expect(print.querySelector("[data-button-label]")!.textContent).toBe("Print Labels");
+  expect(screen.getByRole("button", { name: "Cancel" }).hasAttribute("data-button-icon")).toBe(false);
+});

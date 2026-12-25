@@ -1,6 +1,7 @@
 "use client";
 import { useSpotlight } from "@sharadox/pointer-web-library/spotlight";
 import { classNames } from "@sharadox/web-library/class-name";
+import { ButtonGroup } from "@sharadox/interface-web-library/button-group";
 import styles from "./index.module.scss";
 import type { CardProperties } from "@sharadox/interface-web-library/card/type";
 
@@ -46,7 +47,7 @@ export function Card({ title, description, tone, action, actionPlace = "middle",
       )}
     >
       {headed && <div className={styles.head}>{heading}</div>}
-      <div className={styles.action}>{action}</div>
+      <ButtonGroup className={styles.action}>{action}</ButtonGroup>
       {filled && <div className={styles.body}>{children}</div>}
     </div>
   );

@@ -1,6 +1,6 @@
 {
   "name": "@sharadox/interface-web-library",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Accessible, themable interface pieces for web applications (buttons, cards, dialogs, fields, selects, tables, tabs, calendars, badges, progress, timelines, notifications…) and the screen helpers applications are made with.",
   "private": false,
   "license": "SEE LICENSE IN LICENSE.md",
@@ -83,6 +83,7 @@
     "@sharadox/library-build-web-library": "^0.2.1",
     "@sharadox/playwright-configuration-web-library": "^0.1.4",
     "@sharadox/prettier-configuration-web-library": "^0.1.2",
+    "@sharadox/test-web-library": "0.15.0-development.122",
     "@sharadox/turborepo-configuration-web-library": "0.1.6-development.59",
     "@sharadox/type-script-configuration-web-library": "^0.2.3",
     "@sharadox/vitest-configuration-web-library": "^0.2.1",
