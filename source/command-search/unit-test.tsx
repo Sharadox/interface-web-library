@@ -183,3 +183,9 @@ test("on the server the shortcut reads Ctrl K", async () => {
   expect(renderToString(<CommandSearch words={WORDS} search={async () => []} />)).toContain("Ctrl K");
   vi.restoreAllMocks();
 });
+
+test("without the shortcut (a phone's menu), the button names no keys", () => {
+  const { container } = render(<CommandSearch words={WORDS} search={async () => FOUND} shortcut={false} />);
+  expect(container.querySelector("kbd")).toBeNull();
+  expect(screen.getByRole("button", { name: "Search" })).toBeTruthy();
+});

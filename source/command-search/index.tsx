@@ -128,7 +128,7 @@ export function CommandSearch({
         {!compact && (
           <>
             <span className={styles.words}>{words.open}</span>
-            <kbd className={styles.key}>{mac ? "⌘ K" : "Ctrl K"}</kbd>
+            {shortcut && <kbd className={styles.key}>{mac ? "⌘ K" : "Ctrl K"}</kbd>}
           </>
         )}
       </button>
