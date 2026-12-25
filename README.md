@@ -134,7 +134,7 @@ minuteStep?, min?, max?, … })`: a date field beside the interface's own select
   centered, closed by Escape, its button or the backdrop, leaving with its opening animation backwards; `wide` gives
   it 640 px (still inside a phone's screen) for a list.
 - **`filter-bar`** `FilterBar({ words: { search, searchPlaceholder?, searchClear, filters, filtersClear }, search?,
-onSearchChange?, chips?: { value, label, count? }[], selected?, onSelectedChange?, single?, disabled?, className? })`: a search
+onSearchChange?, chips?: { value, label, count? }[], selected?, onSelectedChange?, single?, clearable?, disabled?, className? })`: a search
   field (its icon and clear button sections of their own; Escape clears it) and filter chips drawn like the checkboxes
   (outlined, filled once on, `aria-pressed`), on as many lines as they take, with Clear Filters once any is on;
   `disabled` accepts nothing while the list's data is on its way.
