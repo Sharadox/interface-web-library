@@ -4,7 +4,7 @@ What changed in each version of `@sharadox/interface-web-library`, newest first.
 
 ## 0.6.0
 
-Side menus (SideMenu: grouped, folding to icons with tips, remembered), search that opens anything (CommandSearch: Ctrl/Cmd+K), the detail of one thing (DetailPanel: heading, primary actions and More, tabs in the address), compact tables (DataTable density) and wide dialogs.
+Side menus (SideMenu: grouped, folding to icons with tips, remembered), search that opens anything (CommandSearch: Ctrl/Cmd+K), the detail of one thing (DetailPanel: heading, primary actions and More, tabs in the address), compact tables and columns of long text that wrap (DataTable density, wrap) and wide dialogs.
 
 ## 0.5.10
 

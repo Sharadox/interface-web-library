@@ -268,3 +268,15 @@ test("density: comfortable by default, compact rows when asked (more of them in 
   );
   expect(container.firstElementChild!.getAttribute("data-density")).toBe("compact");
 });
+
+test("a column of long text wraps on several lines, so the other columns stay in sight; the others stay on one", () => {
+  const columns = [{ ...COLUMNS[0]!, wrap: true }, ...COLUMNS.slice(1)];
+  const { container } = render(
+    <DataTable caption="Jobs" columns={columns} rows={JOBS} identify={(job) => job.id} words={WORDS} />,
+  );
+  const header = container.querySelector("thead th")!;
+  expect(header.hasAttribute("data-wrap")).toBe(true);
+  const row = container.querySelector("tbody tr")!;
+  expect(row.children[0]!.hasAttribute("data-wrap")).toBe(true);
+  expect(row.children[1]!.hasAttribute("data-wrap")).toBe(false);
+});

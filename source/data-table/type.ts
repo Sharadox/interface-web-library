@@ -13,6 +13,8 @@ export interface DataTableColumn<Row> {
   align?: "start" | "center" | "end";
   /** Its width on the table, any CSS length ("120px"). */
   width?: string;
+  /** Long text (a title) wraps on several lines, at least 16 characters wide, so the other columns stay in sight. */
+  wrap?: boolean;
 }
 
 /** The order of a table: the column and the direction. */

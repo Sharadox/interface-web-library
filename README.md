@@ -83,7 +83,7 @@ signal), suggestions?, shortcut?, compact?, className? })`: search that opens an
 - **`empty-state`** `EmptyState({ title, icon?, description?, action?, headingLevel?, compact?, className? })`: what a
   list or an area shows while it has nothing: an icon, a heading (level 3 unless told), what will bring something
   here, and the action that adds the first one, centered.
-- **`data-table`** `DataTable({ caption, columns: { key, label, cell, sortable?, compare?, align?, width? }[], rows,
+- **`data-table`** `DataTable({ caption, columns: { key, label, cell, sortable?, compare?, align?, width?, wrap? }[], rows,
 identify, words: { actions, loading, sortBy, ascending, descending }, primary?, sort?, onSortChange?, actions?,
 onRowSelect?, rowHref?, loading?, loadingRows?, sentinel?, empty?, density?, className? })`: a sortable table (headers as
   buttons with `aria-sort`; sorted on the client with a column's `compare`, or by the server through `sort` and

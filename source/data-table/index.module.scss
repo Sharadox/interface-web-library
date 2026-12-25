@@ -69,6 +69,12 @@
   [data-align="end"] {
     text-align: end;
   }
+  /* Long text wraps, so the other columns stay in sight. */
+  [data-wrap] {
+    min-width: 16ch;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }
 /* Compact: shorter rows, more of them in sight. */
 [data-density="compact"] .grid {

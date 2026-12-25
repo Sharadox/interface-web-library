@@ -111,6 +111,7 @@ export function DataTable<Row>({
                       key={column.key}
                       scope="col"
                       data-align={column.align ?? "start"}
+                      data-wrap={column.wrap || undefined}
                       style={column.width ? { width: column.width } : undefined}
                       aria-sort={column.sortable ? (direction ?? "none") : undefined}
                     >
@@ -158,7 +159,7 @@ export function DataTable<Row>({
                   onClick={onRowSelect ? rowClick(row) : undefined}
                 >
                   {columns.map((column) => (
-                    <td key={column.key} data-align={column.align ?? "start"}>
+                    <td key={column.key} data-align={column.align ?? "start"} data-wrap={column.wrap || undefined}>
                       {column === primaryColumn ? primaryCell(row) : column.cell(row)}
                     </td>
                   ))}
