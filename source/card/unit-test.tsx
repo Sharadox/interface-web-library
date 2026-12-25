@@ -93,3 +93,10 @@ test("a titled card always says what it is: its description is required beside i
   );
   expect(container.querySelectorAll("h2")).toHaveLength(2);
 });
+
+test("every card is marked data-card, so browser checks find its controls (with or without an action)", () => {
+  const { container, rerender } = render(<Card title="Name" description={null} />);
+  expect(container.firstElementChild!.hasAttribute("data-card")).toBe(true);
+  rerender(<Card title="Name" description={null} action={<button type="button">Edit</button>} />);
+  expect(container.firstElementChild!.hasAttribute("data-card")).toBe(true);
+});
