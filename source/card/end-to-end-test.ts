@@ -23,9 +23,13 @@ test("on a wide card the actions sit beside the content; on a phone they come be
 test("a card's action buttons share one row: beside the content where they fit, under it at 320 px", async ({
   page,
 }) => {
-  for (const width of [1024, 320]) {
+  for (const [width, theme] of [
+    [1024, "plain"],
+    [320, "plain"],
+    [320, "decorated"],
+  ] as const) {
     await page.setViewportSize({ width, height: 768 });
-    await openPiece(page, "card");
+    await openPiece(page, "card", theme);
     const buttons = page.locator("main > div").nth(2).getByRole("button");
     const [pause, finish] = [(await buttons.nth(0).boundingBox())!, (await buttons.nth(1).boundingBox())!];
     expect(Math.abs(pause.y + pause.height / 2 - (finish.y + finish.height / 2))).toBeLessThan(1);
