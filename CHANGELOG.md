@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/interface-web-library`, newest first.
 
+## 0.5.13
+
+On a phone a card's buttons take narrower sides, so two share the row even when a theme draws them wide.
+
 ## 0.5.12
 
 A card's actions always share one row (beside the content, or full width under it), a card holding an open list rises above what follows it, and a switch can show a shorter label than its accessible name (shownLabel).

@@ -67,7 +67,8 @@ onDateChange?, today?, weekStart?, scrollHour?, onSelect?, className? })`: day, 
   a `title`, `description` is required (the type checker refuses a title without one; `description={null}` when the
   title is the thing's own name, a person or a warehouse); `tone="danger"` for what can't be undone; an `action` (an Edit button, Add …) comes before the content: beside it, centered on the card's height, and
   on a phone beside the heading (or under it, full width, when both don't fit), always before what the card lists; its
-  buttons always share one row (on a phone each narrows, its words on two lines if need be, never stacked). A card
+  buttons always share one row (on a phone each narrows, with narrower sides and its words on two lines if need be,
+  never stacked). A card
   holding an open list, menu or popup (`aria-expanded="true"`, `:popover-open`, `[open]`) rises above what follows it,
   so nothing after the card paints over the list.
   One group of actions per card: a card holding an `EditablePanel` gives its other buttons (Delete) to the panel's
