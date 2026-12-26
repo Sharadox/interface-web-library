@@ -1,4 +1,4 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ComponentType, ReactNode } from "react";
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ComponentType, ReactNode, Ref } from "react";
 import type { IconName } from "@sharadox/icon-web-library/icon/type";
 
 /** What a link component receives to render a button-looking link (next/link's `Link` by default). */
@@ -23,7 +23,13 @@ interface ButtonLook {
 
 /** A button, or a link that looks like one (with `href`). */
 export type ButtonProperties =
-  | (ButtonLook & ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined; link?: undefined })
+  | (ButtonLook &
+      ButtonHTMLAttributes<HTMLButtonElement> & {
+        href?: undefined;
+        link?: undefined;
+        /** The element, for a menu button that gives focus back to it. */
+        ref?: Ref<HTMLButtonElement>;
+      })
   | (ButtonLook &
       Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
         /** Where the link leads. */
