@@ -38,7 +38,7 @@
   }
   svg {
     flex: none;
-    font-size: 16px;
+    font-size: $button-icon-size;
   }
 }
 .label {
@@ -86,7 +86,9 @@
   background: transparent;
   color: $text;
   box-shadow: inset 0 0 0 1px $secondary-edge;
-  &:hover:not(:disabled) {
+  // Its menu open (an Avatar or a menu button), it stays as the pointer shows it: active.
+  &:hover:not(:disabled),
+  &[aria-expanded="true"] {
     box-shadow: inset 0 0 0 1px $secondary-edge-hover;
     color: $secondary-text-hover;
   }
