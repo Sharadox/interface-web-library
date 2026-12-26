@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 import { Button } from "@sharadox/interface-web-library/button";
+import { createRef } from "react";
 
 afterEach(cleanup);
 
@@ -107,4 +108,14 @@ test("a button with an icon says so, and marks its words, so a group too narrow 
   expect(print.hasAttribute("data-button-icon")).toBe(true);
   expect(print.querySelector("[data-button-label]")!.textContent).toBe("Print Labels");
   expect(screen.getByRole("button", { name: "Cancel" }).hasAttribute("data-button-icon")).toBe(false);
+});
+
+test("a plain button hands its element to a ref (a menu button gives focus back to it)", () => {
+  const ref = createRef<HTMLButtonElement>();
+  render(
+    <Button look="secondary" ref={ref}>
+      Account Menu
+    </Button>,
+  );
+  expect(ref.current).toBe(screen.getByRole("button", { name: "Account Menu" }));
 });

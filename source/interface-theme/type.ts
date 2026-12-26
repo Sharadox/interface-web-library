@@ -51,6 +51,8 @@ export interface InterfaceThemeValues {
   buttonPadding: string;
   buttonGap: string;
   buttonSize: string;
+  /** A button's icon (`16px` unless set; a bar sets `14px`, its words' size). */
+  buttonIconSize: string;
   buttonWeight: string;
   buttonSpacing: string;
   buttonCase: string;
