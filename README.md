@@ -56,7 +56,9 @@ anything left out keeps its plain default. `interfaceThemeStyle(theme)` gives th
   `pending` a spinner, marked busy, clicks ignored. With `href` a link that looks the same, with the arrow unless
   `arrow={false}`: next/link's `Link`, or the site's own `link` component (one that glides to sections), with
   `target`/`rel` for a new tab. Its words never wrap (`white-space: nowrap`); a button with an icon is marked
-  `data-button-icon` and its words `data-button-label`, so a `ButtonGroup` too narrow for them shows the icon alone.
+  `data-button-icon` and its words `data-button-label`, so a `ButtonGroup` too narrow for them shows the icon alone. Its icon is 16 px, or what `--interface-button-icon-size`
+  says (a site's bar sets 14 px, its words' size). A secondary button with `aria-expanded="true"` (an Avatar or a menu
+  button whose menu is open) keeps its hover look: active.
 - **`button-group`** `ButtonGroup({ wrap?, className?, ...div, children })`: a group of buttons whose words never wrap:
   one row (or rows, with `wrap`) while they fit; when they don't (a narrow card, a phone, long Portuguese words), the
   buttons with an icon show only it (`data-fit="icon"`), their words staying their accessible names and showing as a

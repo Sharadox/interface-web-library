@@ -31,3 +31,27 @@ for (const theme of ["plain", "decorated"] as const) {
     expect(contrast(color, background)).toBeGreaterThanOrEqual(4.5);
   });
 }
+
+test("a button's icon is 16 px, or the size --interface-button-icon-size gives it", async ({ page }) => {
+  await openPiece(page, "button");
+  const icon = page.getByRole("button", { name: "Save" }).locator("svg").first();
+  expect((await icon.boundingBox())!.width).toBeCloseTo(16, 0);
+  await page.evaluate(() => document.body.style.setProperty("--interface-button-icon-size", "14px"));
+  expect((await icon.boundingBox())!.width).toBeCloseTo(14, 0);
+});
+
+test("a secondary button whose menu is open keeps its hover look (its edge and words)", async ({ page }) => {
+  await openPiece(page, "button");
+  const look = (name: string) =>
+    page.getByRole("button", { name }).evaluate((element) => {
+      const style = getComputedStyle(element);
+      return { edge: style.boxShadow, color: style.color };
+    });
+  const closed = await look("Cancel");
+  const open = await look("Account Menu");
+  await page.getByRole("button", { name: "Cancel" }).hover();
+  await page.waitForTimeout(700);
+  const hovered = await look("Cancel");
+  expect(hovered).not.toEqual(closed);
+  expect(open).toEqual(hovered);
+});

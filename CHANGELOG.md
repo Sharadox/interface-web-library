@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/interface-web-library`, newest first.
 
+## 0.6.5
+
+A button's icon size follows --interface-button-icon-size (16 px by default), and a secondary button whose menu is open (aria-expanded) keeps its hover look.
+
 ## 0.6.4
 
 SectionAction hydrates as the server drew it: its Add moves into the heading row right after hydration, never during it (React's hydration error #418 on every page with one).
