@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/interface-web-library`, newest first.
 
+## 0.6.4
+
+SectionAction hydrates as the server drew it: its Add moves into the heading row right after hydration, never during it (React's hydration error #418 on every page with one).
+
 ## 0.6.3
 
 ButtonGroup's tip follows its button's words when they change while it shows (Show Locations becoming Hide Locations), as the accessible name does.

@@ -96,8 +96,10 @@ export function Section({
  */
 export function SectionAction({ children }: SectionActionProperties) {
   const store = useContext(ActionPlace);
-  const [place, setPlace] = useState(() => store?.read() ?? null);
-  // In the layout phase, so a Suspense fallback's action (whose passive effects may wait) finds its place too.
+  // No row at the first draw, as on the server (which has no heading row to move it into): the browser's first draw,
+  // hydration included, is then the server's. The row comes in the layout phase, before anything is painted, so a
+  // Suspense fallback's action (whose passive effects may wait) finds its place too.
+  const [place, setPlace] = useState<HTMLElement | null>(null);
   useLayoutEffect(() => {
     if (!store) return;
     return store.subscribe(() => setPlace(store.read()));
