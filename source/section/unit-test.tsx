@@ -2,6 +2,8 @@
 import { act, cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
 import { Suspense, use } from "react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { Section, SectionAction } from "@sharadox/interface-web-library/section";
 
 afterEach(cleanup);
@@ -112,4 +114,32 @@ test("a section drawn as a Suspense fallback still gets its Add in the heading's
   await act(async () => {});
   const head = screen.getByRole("heading", { name: "Warehouses" }).closest("header")!;
   expect(head.contains(screen.getByRole("button", { name: "Add Warehouse" }))).toBe(true);
+});
+
+// The server has no heading row to move an Add into, so it draws none there: the browser's first draw (hydration)
+// must be the same, then move the Add. Drawing it at once was React's hydration error #418 on every page with one.
+test("a page drawn on the server hydrates without a mismatch, then its Add moves to the heading's row", async () => {
+  const page = (
+    <Section title="Files" description="Photos of this job.">
+      <Suspense fallback={<p>Loading</p>}>
+        <div>
+          <SectionAction>
+            <button type="button">Add Files</button>
+          </SectionAction>
+          <p>room.png</p>
+        </div>
+      </Suspense>
+    </Section>
+  );
+  const container = document.createElement("div");
+  container.innerHTML = renderToString(page);
+  document.body.append(container);
+  const problems: unknown[] = [];
+  await act(async () => {
+    hydrateRoot(container, page, { onRecoverableError: (error) => problems.push(error) });
+  });
+  expect(problems).toEqual([]);
+  const add = within(container).getByRole("button", { name: "Add Files" });
+  expect(within(container).getByRole("heading", { name: "Files" }).closest("header")!.contains(add)).toBe(true);
+  container.remove();
 });
