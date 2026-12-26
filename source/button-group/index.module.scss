@@ -1,0 +1,57 @@
+@use "style/interface" as *;
+
+/*
+ * At the end. It may wrap, so it never widens what holds it past its widest button, and so it sees when its buttons
+ * don't share one row: then (unless `wrap` lets them take rows) they show only their icons.
+ */
+:where(.group) {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+/* Too narrow: a button with an icon shows only it, square, its words still its name (hidden to the eye). */
+.group[data-fit="icon"] [data-button-icon] {
+  flex: none;
+  min-width: var(--interface-button-height, 40px);
+  padding-inline: 0;
+  [data-button-label],
+  [data-arrow] {
+    @include visually-hidden;
+  }
+}
+/* The tip: the button's words over it, as the interface's tips are drawn. */
+.tip {
+  position: absolute;
+  z-index: 20;
+  width: max-content;
+  padding: 8px 12px;
+  border: 1px solid $line;
+  border-radius: $small-radius;
+  background: $raised;
+  box-shadow: $shadow;
+  color: $text;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  animation: appear 0.2s $ease;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tip {
+    animation: none;
+  }
+}

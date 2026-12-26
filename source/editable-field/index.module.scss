@@ -1,0 +1,125 @@
+@use "style/interface" as *;
+
+:where(.panel) {
+  display: grid;
+  gap: 12px;
+  text-align: start;
+}
+/* Read mode: the value, and its buttons centered on its height; under it, at its end, when both don't fit. */
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  animation: appear 0.3s $ease;
+}
+.titled {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 8px;
+}
+/* The title at the start and Edit at the end of one line, centered on each other. */
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.title {
+  margin: 0;
+  color: $text;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: start;
+}
+.text {
+  display: grid;
+  // The value takes the room beside the buttons; the buttons grow only once alone on their row.
+  flex: 999 1 180px;
+  gap: 6px;
+  min-width: 0;
+}
+.label {
+  margin: 0;
+  color: $soft;
+  font-size: 12px;
+  font-weight: 600;
+}
+.actions,
+.buttons {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+/*
+ * The buttons, always on one row: never squeezed beside the value (they would stack), they go under it instead, full
+ * width, sharing the row.
+ */
+.actions {
+  flex: 1 0 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin-inline-start: auto;
+  // On a phone they share the row, each with its words on one line (a button's words never wrap): when they don't all
+  // fit, the buttons with an icon show only it, with a tip (it is a `ButtonGroup`).
+  @media (max-width: 480px) {
+    // Buttons drawn wide (a theme's broad sides) take narrower sides here, so two still share the row.
+    --interface-button-padding: 0 12px;
+    & > * {
+      flex: 1 1 0;
+      min-width: min-content;
+    }
+  }
+}
+.buttons {
+  justify-content: flex-start;
+}
+.view {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  color: $text;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.note {
+  color: $soft;
+  font-size: 14px;
+  p {
+    margin: 0;
+  }
+}
+.form {
+  display: grid;
+  gap: 12px;
+  animation: appear 0.3s $ease;
+  /* Hidden while a saved value is previewed: the class's display must not show it. */
+  &[hidden] {
+    display: none;
+  }
+}
+.error {
+  margin: 0;
+  color: $danger;
+  font-size: 14px;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .summary,
+  .form {
+    animation: none;
+  }
+}

@@ -1,0 +1,161 @@
+@use "style/interface" as *;
+
+:where(.stepper) {
+  container-type: inline-size;
+  min-width: 0;
+}
+.list {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  /* The line to the next step: filled once this step is finished. */
+  &:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 15px;
+    left: calc(50% + 22px);
+    right: calc(-50% + 22px);
+    height: 2px;
+    border-radius: 2px;
+    background:
+      linear-gradient($accent, $accent) 0 0 / var(--step-fill, 0%) 100% no-repeat,
+      $line;
+    transition: background-size 0.5s $ease;
+  }
+}
+.finished {
+  --step-fill: 100%;
+}
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 4px;
+  border: 0;
+  border-radius: $small-radius;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+button.content {
+  cursor: pointer;
+  @include focus;
+  &:hover .label {
+    color: $accent;
+  }
+}
+.marker {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid $line;
+  border-radius: 50%;
+  background: $raised;
+  color: $soft;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 0.3s $ease,
+    border-color 0.3s $ease,
+    color 0.3s $ease,
+    box-shadow 0.4s $ease;
+  svg {
+    font-size: 16px;
+  }
+}
+.finished .marker {
+  border-color: $accent;
+  background: $accent;
+  color: $accent-text;
+}
+.current .marker {
+  border-color: $accent;
+  color: $text;
+  box-shadow: 0 0 0 4px color-mix(in srgb, #{$accent} 18%, transparent);
+}
+.text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.label {
+  color: $soft;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  transition: color 0.3s $ease;
+  .finished &,
+  .current & {
+    color: $text;
+  }
+}
+.description {
+  color: $soft;
+  font-size: 12px;
+}
+/* One under another: the marker beside the words, the line running down. */
+@mixin vertical {
+  .list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .step {
+    justify-content: flex-start;
+    padding-bottom: 20px;
+    &:last-child {
+      padding-bottom: 0;
+    }
+    &:not(:last-child)::after {
+      top: 38px;
+      bottom: 6px;
+      left: 19px;
+      right: auto;
+      width: 2px;
+      height: auto;
+      background:
+        linear-gradient($accent, $accent) 0 0 / 100% var(--step-fill, 0%) no-repeat,
+        $line;
+    }
+  }
+  .content {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    text-align: start;
+  }
+}
+.vertical {
+  @include vertical;
+}
+@container (max-width: 560px) {
+  @include vertical;
+}
+@media (prefers-reduced-motion: reduce) {
+  .step::after,
+  .marker,
+  .label {
+    transition: none;
+  }
+}

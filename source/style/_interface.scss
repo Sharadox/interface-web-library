@@ -1,0 +1,146 @@
+// The interface's look, from custom properties an application sets (`InterfaceTheme`), each with a plain default, so
+// any application wears its own colors, corners and fonts without touching these styles.
+
+$background: var(--interface-background, #ffffff);
+$surface: var(--interface-surface, #f6f6f6);
+$raised: var(--interface-surface-raised, #ffffff);
+$text: var(--interface-text, #111111);
+$soft: var(--interface-text-soft, #5e5e5e);
+$line: var(--interface-line, #e5e5e5);
+$accent: var(--interface-accent, #111111);
+$accent-text: var(--interface-accent-text, #ffffff);
+$danger: var(--interface-danger, #c0392b);
+$danger-text: var(--interface-danger-text, #ffffff);
+$success: var(--interface-success, #2e7d32);
+$warning: var(--interface-warning, #a15c00);
+$info: var(--interface-info, #1565c0);
+$planned: var(--interface-planned, #6a3fb5);
+$progress: var(--interface-progress, #00796b);
+$radius: var(--interface-radius, 12px);
+$small-radius: var(--interface-small-radius, 8px);
+$font: var(--interface-font, inherit);
+$display: var(--interface-font-display, inherit);
+$bar: var(--interface-bar-height, 64px);
+$shadow: var(--interface-shadow, 0 12px 40px -12px rgb(0 0 0 / 25%));
+// Fields and their labels, so a company can make them look like its own forms.
+$field-background: var(--interface-field-background, #{$raised});
+$field-border: var(--interface-field-border, #{$line});
+$field-height: var(--interface-field-height, 42px);
+$field-focus: var(--interface-field-focus, 0 0 0 1px #{$accent});
+$label-size: var(--interface-label-size, 12px);
+$label-spacing: var(--interface-label-spacing, normal);
+$label-case: var(--interface-label-case, none);
+// Buttons: their shape, size and letters, and each kind's look (`primary` filled, `secondary` outlined, `plain`
+// text), so a company's buttons look like its own.
+$button-radius: var(--interface-button-radius, #{$small-radius});
+$button-height: var(--interface-button-height, 40px);
+$button-padding: var(--interface-button-padding, 0 16px);
+$button-gap: var(--interface-button-gap, 8px);
+$button-size: var(--interface-button-size, 14px);
+$button-weight: var(--interface-button-weight, 600);
+$button-spacing: var(--interface-button-spacing, normal);
+$button-case: var(--interface-button-case, none);
+// The weight of the arrow's line (a number, as SVG strokes are measured).
+$button-arrow-weight: var(--interface-button-arrow-weight, 1.5);
+$primary-background: var(--interface-primary-background, #{$accent});
+// The background's size: wider than the button (`220% 100%`), a gradient slides across on hover, like light on metal.
+$primary-background-size: var(--interface-primary-background-size, auto);
+$primary-text: var(--interface-primary-text, #{$accent-text});
+$primary-shadow: var(--interface-primary-shadow, none);
+$primary-shadow-hover: var(--interface-primary-shadow-hover, #{$primary-shadow});
+// A light that crosses the primary button on hover (an image, such as a gradient); none by default.
+$primary-glint: var(--interface-primary-glint, none);
+$secondary-edge: var(--interface-secondary-edge, #{$line});
+$secondary-edge-hover: var(--interface-secondary-edge-hover, #{$soft});
+$secondary-text-hover: var(--interface-secondary-text-hover, #{$text});
+// A line under plain buttons that grows on hover (an image, such as a gradient); none by default.
+$plain-underline: var(--interface-plain-underline, none);
+// Cards: their corners, padding and surface, the edge (an image, such as a gradient) and the pointer's light on
+// the surface and on the edge (colors; none by default).
+$card-radius: var(--interface-card-radius, #{$radius});
+$card-padding: var(--interface-card-padding, 20px);
+$card-background: var(--interface-card-background, #{$raised});
+$card-edge: var(--interface-card-edge, linear-gradient(#{$line}, #{$line}));
+$card-light: var(--interface-card-light, transparent);
+$card-edge-light: var(--interface-card-edge-light, transparent);
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+/** Thin scrollbars in the line color, the same in every browser that styles them. */
+@mixin scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: $line transparent;
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: $line;
+    background-clip: padding-box;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: $soft;
+  }
+}
+
+/** The keyboard's focus ring. */
+@mixin focus {
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+  }
+}
+
+/** A card: the surface every panel sits on. */
+@mixin card {
+  border: 1px solid $line;
+  border-radius: $radius;
+  background: $raised;
+}
+
+/** Hidden but read aloud. */
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/** A labelled control that isn't a text field (a select, a text area, a date): label above, outlined box. */
+@mixin control-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  > span {
+    color: $soft;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  select,
+  textarea,
+  input {
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid $line;
+    border-radius: $small-radius;
+    background: $raised;
+    color: $text;
+    font: inherit;
+    font-size: 16px;
+    &:focus {
+      border-color: $accent;
+      outline: 0;
+      box-shadow: 0 0 0 1px $accent;
+    }
+  }
+  textarea {
+    resize: vertical;
+    @include scrollbar;
+  }
+}

@@ -1,0 +1,27 @@
+@use "date-text-input/frame";
+
+:where(.field) {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  text-align: start;
+}
+.parts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(112px, 0.6fr);
+  align-items: start;
+  gap: 8px;
+  @media (max-width: 360px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.date,
+.time {
+  min-width: 0;
+}
+.hint {
+  @include frame.hint;
+}
+.error {
+  @include frame.error;
+}

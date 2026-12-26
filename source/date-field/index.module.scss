@@ -1,0 +1,28 @@
+@use "date-text-input/frame";
+
+:where(.field) {
+  @include frame.field;
+}
+.label {
+  @include frame.label;
+}
+.group {
+  @include frame.group;
+  @include frame.reduced-motion;
+}
+.invalid {
+  @include frame.invalid;
+}
+.input {
+  @include frame.input;
+}
+.button {
+  @include frame.button;
+  @include frame.reduced-motion;
+}
+.hint {
+  @include frame.hint;
+}
+.error {
+  @include frame.error;
+}
