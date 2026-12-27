@@ -1,0 +1,10 @@
+:where(.encryption) {
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: middle;
+}
+:where(.compact) {
+  gap: 0;
+  width: 24px;
+  padding: 0;
+}

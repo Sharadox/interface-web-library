@@ -22,6 +22,18 @@
     color: $text;
   }
 }
+.trigger {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: help;
+  @include focus;
+}
 .bubble {
   position: absolute;
   bottom: calc(100% + 8px);

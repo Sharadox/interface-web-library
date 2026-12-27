@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@sharadox/icon-web-library':
-        specifier: ^0.9.1
-        version: 0.9.1(react@19.3.1)
+        specifier: 0.10.0-encryption-icon.98
+        version: 0.10.0-encryption-icon.98(react@19.3.1)
       '@sharadox/pointer-web-library':
         specifier: ^0.5.1
         version: 0.5.1(react@19.3.1)
@@ -818,8 +818,8 @@ packages:
       eslint-config-next:
         optional: true
 
-  '@sharadox/icon-web-library@0.9.1':
-    resolution: {integrity: sha512-4dwyMIRngTEWWZe8F3OIEB7ggphHFZe6vkNOIYpRbZJ34JXUwwxsZwj0KusSjwFUgl8/jc0kk1hvZqHyvzQKZw==}
+  '@sharadox/icon-web-library@0.10.0-encryption-icon.98':
+    resolution: {integrity: sha512-XV+FNhMmHTAnsSQ02a0Bk76uetYEAWatgohJikBRtbmfywbrReHX0Si83bA8C/DjHNmaQw+ULkfeXoZ6cv0BRA==}
     engines: {node: '>=26'}
     peerDependencies:
       react: '>=19'
@@ -2736,7 +2736,7 @@ snapshots:
       - '@typescript/native'
       - supports-color
 
-  '@sharadox/icon-web-library@0.9.1(react@19.3.1)':
+  '@sharadox/icon-web-library@0.10.0-encryption-icon.98(react@19.3.1)':
     optionalDependencies:
       react: 19.3.1
 

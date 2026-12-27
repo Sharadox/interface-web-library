@@ -1,7 +1,7 @@
 # @sharadox/interface-web-library
 
 Accessible, themable interface pieces for web applications: buttons, cards, dialogs, one-time code boxes, switches,
-text fields with prefixes, text areas, number fields, tips, copy buttons, skeletons, notifications, status badges,
+text fields with prefixes, text areas, number fields, tips, copy buttons, skeletons, notifications, status badges, encryption badges,
 progress bars, timelines and empty states, and the screen helpers applications are made with (actions answered by a
 notification, optimistic lists, lists a page at a time, editable panels). React 19, no global stylesheet: each piece
 ships its own CSS module, and an application dresses them all in its look with `InterfaceTheme`.
@@ -136,6 +136,25 @@ minuteStep?, min?, max?, … })`: a date field beside the interface's own select
 - **`dialog`** `Dialog({ open, onClose, title, closeLabel, children, wide? })`: the browser's modal dialog, always
   centered, closed by Escape, its button or the backdrop, leaving with its opening animation backwards; `wide` gives
   it 640 px (still inside a phone's screen) for a list.
+- **`encryption-badge`** `EncryptionBadge({ kind, words, reason?, compact?, ...span })`: how a piece of data is kept,
+  the same in every product: `end-to-end` (End-to-End Encrypted, a shield with a lock), `server` (Encrypted on Our
+  Servers, a lock) or `none` (Not Encrypted, an open lock; `reason` is required by the types for `none`, refused for
+  the others, and shown as its tip). A status badge (`success`, `info`, `neutral`) inside a `Tip` button: its words are
+  its accessible name, its sentence (the words' tip, or the reason) a `role="tooltip"` linked by `aria-describedby`,
+  opened by hover, keyboard focus or a tap. `compact` shows only the icon, for beside a field; the full pill suits
+  cards and forms. Types `EncryptionKind`, `EncryptionBadgeWords` (`endToEnd`, `endToEndTip`, `server`, `serverTip`,
+  `none`) and `EncryptionBadgeProperties` in `encryption-badge/type`.
+
+  ```tsx
+  import { EncryptionBadge } from "@sharadox/interface-web-library/encryption-badge";
+  import { ENCRYPTION_BADGE_WORDS } from "@sharadox/interface-web-library/encryption-badge-words";
+
+  <EncryptionBadge kind="end-to-end" words={ENCRYPTION_BADGE_WORDS[locale]} />
+  <EncryptionBadge kind="none" reason={t("event-time-reason")} words={ENCRYPTION_BADGE_WORDS[locale]} compact />
+  ```
+
+- **`encryption-badge-words`** `ENCRYPTION_BADGE_WORDS`: the badges' words in English (`en`) and Portuguese (`pt`),
+  the same for every product (pass them as `words`, or put them in the application's internationalization messages).
 - **`filter-bar`** `FilterBar({ words: { search, searchPlaceholder?, searchClear, filters, filtersClear }, search?,
 onSearchChange?, chips?: { value, label, count? }[], selected?, onSelectedChange?, single?, clearable?, disabled?, className? })`: a search
   field (its icon and clear button sections of their own; Escape clears it) and filter chips drawn like the checkboxes
@@ -194,7 +213,8 @@ keepMounted?, className? })`: ARIA tabs (roving focus; arrows, Home and End choo
 - **`timeline`** `Timeline({ label, items: { key, title, time?, timeText?, description?, icon?, tone? }[], reversed?,
 className? })`: what happened, in order, as an ordered list down a line, each event with its mark, title,
   machine-readable time and details.
-- **`tip`** `Tip({ text, label })`: a question mark beside a label that explains it.
+- **`tip`** `Tip({ text, label, children? })`: a question mark beside a label that explains it; given `children`, the
+  button shows them instead (a badge whose sentence is its tip), still named by `label`.
 - **`toast`** `ToastProvider({ label, dismissLabel, duration?, children })` and `useToast().notify(message, tone?)`:
   notifications at the top right below the bar, hiding themselves after a few seconds or closed by hand. While a
   dialog is open they show inside it (the last one opened), so they are always above the dialog and its backdrop, and
