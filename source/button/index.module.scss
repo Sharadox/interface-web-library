@@ -41,9 +41,12 @@
     font-size: $button-icon-size;
   }
 }
+/* Its words give way first when the button is narrower than them, so a measure of them (`fitButtons`) sees the cut. */
 .label {
   display: inline-flex;
   align-items: center;
+  min-width: 0;
+  overflow: hidden;
 }
 .arrow {
   display: inline-flex;

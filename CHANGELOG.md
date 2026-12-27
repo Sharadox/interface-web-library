@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/interface-web-library`, newest first.
 
+## 0.7.1
+
+ButtonGroup measures each button's words, not the whole button, when fitting: a primary button's hover glint no longer turns a row to icons only when its words change under the pointer.
+
 ## 0.7.0
 
 EncryptionBadge: End-to-End Encrypted, Encrypted on Our Servers and Not Encrypted (always with its reason), as a pill or compact, its sentence a keyboard-reachable tip; ENCRYPTION_BADGE_WORDS in English and Portuguese; Tip can show a badge instead of its question mark.

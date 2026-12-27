@@ -43,7 +43,25 @@ test("a row too narrow for the buttons' words shows only their icons; wide enoug
 test("one button whose own words are cut (alone on its row) turns the row icon-only too", () => {
   const row = group(`<button data-button-icon=""><span data-button-label="">Delete Everything Now</span></button>`);
   widths(row, 300, 300);
-  widths(row.querySelector("button")!, 300, 340, 44);
+  widths(row.querySelector("[data-button-label]")!, 240, 280, 1);
+  expect(fitButtons(row)).toBe(true);
+  expect(row.getAttribute("data-fit")).toBe("icon");
+});
+
+test("a button wider inside than its room only because of a decoration (a hover glint) is not cut: its words are measured", () => {
+  const row = group(`<button data-button-icon=""><span data-button-label="">Waiting for Your Device…</span></button>`);
+  widths(row, 326, 220);
+  // The glint, moved past the button's end while the pointer is on it, raises the button's own scroll width.
+  widths(row.querySelector("button")!, 194, 415);
+  widths(row.querySelector("[data-button-label]")!, 150, 150);
+  expect(fitButtons(row)).toBe(false);
+  expect(row.hasAttribute("data-fit")).toBe(false);
+});
+
+test("a button or link without words of its own (`data-button-label`) is measured whole", () => {
+  const row = group(`<a href="/more" data-button-icon="">More</a>`);
+  widths(row, 300, 300);
+  widths(row.querySelector("a")!, 40, 80, 40);
   expect(fitButtons(row)).toBe(true);
   expect(row.getAttribute("data-fit")).toBe("icon");
 });

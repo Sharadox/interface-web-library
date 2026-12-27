@@ -65,8 +65,9 @@ anything left out keeps its plain default. `interfaceThemeStyle(theme)` gives th
   tip on hover and keyboard focus (Escape hides it) that follows the words when they change. It measures itself, its container and the window as they change.
   `Card`'s `action`, `EditablePanel`'s buttons and `DetailPanel`'s actions are one.
 - **`button-fit`** `fitButtons(group)`: the measurement `ButtonGroup` runs (in the browser): words first, then
-  `data-fit="icon"` when the group or a button in it holds more than its width and a button has an icon; answers
-  whether the words didn't fit.
+  `data-fit="icon"` when the group holds more than its width, or a button's words (its `data-button-label`, or the
+  whole button or link without one) are cut, and a button has an icon; decorations (a primary button's glint crossing
+  it on hover) never count. Answers whether the words didn't fit.
 - **`scroll-fade`** `useScrollFade(reference)`: a box that scrolls sideways (a phone's section menu, a row of tabs)
   fades the edge with more past it (a CSS mask on the element, both edges in the middle, none when all is in view)
   instead of a hard cut; follows scrolling, size and the writing direction. `Tabs` uses it.
