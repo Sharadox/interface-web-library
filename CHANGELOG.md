@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/interface-web-library`, newest first.
 
+## 0.7.0
+
+EncryptionBadge: End-to-End Encrypted, Encrypted on Our Servers and Not Encrypted (always with its reason), as a pill or compact, its sentence a keyboard-reachable tip; ENCRYPTION_BADGE_WORDS in English and Portuguese; Tip can show a badge instead of its question mark.
+
 ## 0.6.5
 
 A button's icon size follows --interface-button-icon-size (16 px by default), a secondary button whose menu is open (aria-expanded) keeps its hover look, and a plain button takes a ref.

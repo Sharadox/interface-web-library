@@ -6,19 +6,20 @@ import type { TipProperties } from "@sharadox/interface-web-library/tip/type";
 
 /**
  * A small question mark beside a label that shows a tip on hover, on keyboard focus, or on a tap (phones). Escape
- * hides it. The button is described by the tip, so screen readers hear it too.
+ * hides it. The button is described by the tip, so screen readers hear it too. Given `children`, the button shows
+ * them instead of the question mark (a badge whose sentence is its tip), still named by `label`.
  *
  * @example
  * <label>Identifier <Tip label="What's this?" text="Like a username…" /></label>
  */
-export function Tip({ text, label }: TipProperties) {
+export function Tip({ text, label, children }: TipProperties) {
   const [open, setOpen] = useState(false);
   const id = useId();
   return (
     <span className={styles.tip} onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
       <button
         type="button"
-        className={styles.button}
+        className={children === undefined ? styles.button : styles.trigger}
         aria-label={label}
         aria-describedby={id}
         aria-expanded={open}
@@ -29,7 +30,7 @@ export function Tip({ text, label }: TipProperties) {
           if (event.key === "Escape") setOpen(false);
         }}
       >
-        <Icon name="question" />
+        {children === undefined ? <Icon name="question" /> : children}
       </button>
       <span id={id} role="tooltip" className={styles.bubble} hidden={!open}>
         {text}
