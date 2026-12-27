@@ -10,11 +10,11 @@ export type EncryptionKind = "end-to-end" | "server" | "none";
 export interface EncryptionBadgeWords {
   /** "End-to-End Encrypted". */
   endToEnd: string;
-  /** "Only you, and the people you share it with, can read this. Sharadox can't." */
+  /** "Only you and the people you share it with can read this. Sharadox can't." */
   endToEndTip: string;
   /** "Encrypted on Our Servers". */
   server: string;
-  /** "Stored encrypted. Our server opens it only to do its work, like sending you a code." */
+  /** "Stored encrypted. Our server opens it only when it needs to, for example to send you a code." */
   serverTip: string;
   /** "Not Encrypted" (its tip is each badge's own reason). */
   none: string;

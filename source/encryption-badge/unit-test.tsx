@@ -21,7 +21,7 @@ test("end to end: its words name it, a shield with a lock, and its sentence desc
   expect(badge.textContent).toBe("End-to-End Encrypted");
   expect(iconOf(badge)).toBe("shield-lock");
   const tip = document.getElementById(badge.getAttribute("aria-describedby")!)!;
-  expect(tip.textContent).toBe("Only you, and the people you share it with, can read this. Sharadox can't.");
+  expect(tip.textContent).toBe("Only you and the people you share it with can read this. Sharadox can't.");
   expect(badge.closest("[data-encryption]")!.getAttribute("data-encryption")).toBe("end-to-end");
 });
 
@@ -30,7 +30,7 @@ test("on our servers: a lock, and what the server does with it", () => {
   const badge = screen.getByRole("button", { name: "Encrypted on Our Servers" });
   expect(iconOf(badge)).toBe("lock");
   expect(document.getElementById(badge.getAttribute("aria-describedby")!)!.textContent).toBe(
-    "Stored encrypted. Our server opens it only to do its work, like sending you a code.",
+    "Stored encrypted. Our server opens it only when it needs to, for example to send you a code.",
   );
 });
 
