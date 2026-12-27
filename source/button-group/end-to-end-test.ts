@@ -31,3 +31,29 @@ test("where the words fit they show; too narrow, only the icons, on one row, the
   });
   await expect(narrow).not.toHaveAttribute("data-fit");
 });
+
+test("a primary button whose words grow while the pointer is on it (its glint crossing it) keeps its words", async ({
+  page,
+}) => {
+  await openPiece(page, "button-group");
+  const unlock = page.getByRole("group", { name: "Unlock" });
+  await expect(unlock).not.toHaveAttribute("data-fit");
+  await unlock.getByRole("button", { name: "Unlock With a Passkey" }).click();
+  const waiting = unlock.getByRole("button", { name: "Waiting for Your Device…" });
+  await expect(waiting).toBeVisible();
+  // Over the next frames (each refit, the pointer still on the button), its words never leave.
+  const fits = await unlock.evaluate(
+    (group) =>
+      new Promise<(string | null)[]>((done) => {
+        const seen: (string | null)[] = [];
+        const look = () => {
+          seen.push(group.getAttribute("data-fit"));
+          if (seen.length < 30) requestAnimationFrame(look);
+          else done(seen);
+        };
+        requestAnimationFrame(look);
+      }),
+  );
+  expect(fits.filter((fit) => fit === "icon")).toEqual([]);
+  await expect(waiting.locator("[data-button-label]")).toHaveCSS("position", "static");
+});
