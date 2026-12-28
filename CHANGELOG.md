@@ -2,6 +2,14 @@
 
 What changed in each version of `@sharadox/interface-web-library`, newest first.
 
+## 0.7.3
+
+Buttons without an icon, and buttons with one outside a ButtonGroup, keep their words whole again in a row narrower than them (0.7.1 cut them, as START became ST); only a button with an icon in a ButtonGroup lets its words give way, so the group shows its icon alone.
+
+## 0.7.2
+
+time-web-library 0.6.0, so the products install one copy.
+
 ## 0.7.1
 
 ButtonGroup measures each button's words, not the whole button, when fitting: a primary button's hover glint no longer turns a row to icons only when its words change under the pointer.
