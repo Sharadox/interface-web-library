@@ -17,7 +17,8 @@ function UnlockButton() {
 
 /**
  * A warehouse's buttons, in a box where their words fit and in one too narrow for them (icons only, with tips), and
- * a primary button, as wide as its words, whose longer words still fit.
+ * a primary button, as wide as its words, whose longer words still fit; and a warehouse's buttons in a group nested in
+ * another (as a `Card` puts its `action` in one), across the page's width.
  */
 export default function ButtonGroupFixture() {
   const buttons = (name: string) => (
@@ -36,6 +37,9 @@ export default function ButtonGroupFixture() {
       <div style={{ width: "min(100%, 520px)" }}>{buttons("Showroom")}</div>
       <div style={{ width: 220 }}>{buttons("Workshop")}</div>
       <UnlockButton />
+      <div style={{ display: "flex", justifyContent: "flex-end", width: "100%" }}>
+        <ButtonGroup aria-label="Card Action">{buttons("Office")}</ButtonGroup>
+      </div>
     </div>
   );
 }

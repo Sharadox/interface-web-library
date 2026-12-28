@@ -57,3 +57,26 @@ test("a primary button whose words grow while the pointer is on it (its glint cr
   expect(fits.filter((fit) => fit === "icon")).toEqual([]);
   await expect(waiting.locator("[data-button-label]")).toHaveCSS("position", "static");
 });
+
+test("a group nested in another (a card's action) shows its words again once its room grows back, after a narrow window or a full-page screenshot", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await openPiece(page, "button-group");
+  const nested = page.getByRole("group", { name: "Office" });
+  const words = () =>
+    nested
+      .locator("[data-button-label]")
+      .evaluateAll((labels) => labels.map((label) => label.scrollWidth <= label.clientWidth + 1));
+  await expect(nested).not.toHaveAttribute("data-fit");
+  await page.setViewportSize({ width: 240, height: 900 });
+  await expect(nested).toHaveAttribute("data-fit", "icon");
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await expect(nested).not.toHaveAttribute("data-fit");
+  await expect(page.getByRole("group", { name: "Card Action" })).not.toHaveAttribute("data-fit");
+  await expect.poll(words).toEqual([true, true]);
+  await page.screenshot({ fullPage: true });
+  await page.waitForTimeout(300);
+  await expect(nested).not.toHaveAttribute("data-fit");
+  await expect.poll(words).toEqual([true, true]);
+});

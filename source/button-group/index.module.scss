@@ -14,8 +14,11 @@
   min-width: 0;
   max-width: 100%;
 }
-/* Too narrow: a button with an icon shows only it, square, its words still its name (hidden to the eye). */
-.group[data-fit="icon"] [data-button-icon] {
+/*
+ * Too narrow: a button with an icon shows only it, square, its words still its name (hidden to the eye). `fitButtons`
+ * marks the group's own buttons, so a group nested in it (a `Card`'s action that is itself a group) keeps its own state.
+ */
+.group [data-button-icon][data-fit="icon"] {
   flex: none;
   min-width: var(--interface-button-height, 40px);
   padding-inline: 0;
