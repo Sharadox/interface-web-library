@@ -98,3 +98,31 @@ test("buttons that no longer share one row show only their icons; a group that m
   expect(fitButtons(row)).toBe(false);
   expect(row.hasAttribute("data-fit")).toBe(false);
 });
+
+test("a group's own buttons are the ones it fits: buttons of a group nested in it are that group's to fit", () => {
+  const outer = group(
+    `<div data-button-group=""><button data-button-icon=""><span data-button-label="">Show Locations</span></button></div>`,
+  );
+  const nested = outer.querySelector<HTMLElement>("[data-button-group]")!;
+  widths(outer, 326, 300);
+  widths(nested, 326, 300);
+  // The nested group's words are cut (it showed its icons alone, or is still too narrow): the outer group has no
+  // button of its own to turn, so it stays as it is, and never hides the nested group's words with its own state.
+  widths(nested.querySelector("[data-button-label]")!, 1, 101);
+  expect(fitButtons(outer)).toBe(false);
+  expect(outer.hasAttribute("data-fit")).toBe(false);
+});
+
+test("a group showing only icons marks its own buttons with an icon, never those of a group nested in it", () => {
+  const outer = group(
+    `<button data-button-icon=""><span data-button-label="">Print Labels</span></button><div data-button-group=""><button data-button-icon=""><span data-button-label="">Show Locations</span></button></div>`,
+  );
+  const [own, nested] = Array.from(outer.querySelectorAll("button"));
+  widths(outer, 100, 300, 80);
+  expect(fitButtons(outer)).toBe(true);
+  expect(own!.getAttribute("data-fit")).toBe("icon");
+  expect(nested!.hasAttribute("data-fit")).toBe(false);
+  widths(outer, 326, 300);
+  expect(fitButtons(outer)).toBe(false);
+  expect(own!.hasAttribute("data-fit")).toBe(false);
+});
