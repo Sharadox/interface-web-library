@@ -41,10 +41,16 @@
     font-size: $button-icon-size;
   }
 }
-/* Its words give way first when the button is narrower than them, so a measure of them (`fitButtons`) sees the cut. */
 .label {
   display: inline-flex;
   align-items: center;
+}
+/*
+ * A button with an icon in a `ButtonGroup`: its words give way first when it is narrower than them, so a measure of them
+ * (`fitButtons`) sees the cut and the group shows the icon alone. Anywhere else nothing stands for the words, so they
+ * keep their width and the button is never narrower than them.
+ */
+[data-button-group] [data-button-icon] > .label {
   min-width: 0;
   overflow: hidden;
 }

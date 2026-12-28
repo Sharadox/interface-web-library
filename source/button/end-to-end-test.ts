@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
-import { openPiece } from "../test-fixture/visual-harness/look-check";
+import { findButtonTextWraps } from "@sharadox/test-web-library/button-text-wrap-check";
+import { checkPieceLook, openPiece } from "../test-fixture/visual-harness/look-check";
+
+checkPieceLook("button");
 
 /** WCAG's relative luminance of an `rgb(…)` color. */
 function luminance(color: string): number {
@@ -55,3 +58,34 @@ test("a secondary button whose menu is open keeps its hover look (its edge and w
   expect(hovered).not.toEqual(closed);
   expect(open).toEqual(hovered);
 });
+
+for (const theme of ["plain", "decorated"] as const)
+  test(`a button never cuts its words where nothing shows its icon alone, however narrow its row: it is at least as wide as them (${theme})`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await openPiece(page, "button", theme);
+    const sizes = await page.locator('[role="group"] button').evaluateAll((buttons) =>
+      buttons.map((button) => {
+        const label = button.querySelector("[data-button-label]")!;
+        return {
+          words: label.textContent,
+          cut: label.scrollWidth > label.clientWidth + 1,
+          // Its words lie wholly inside the button's box (the button clips what reaches past it).
+          narrower: (() => {
+            const [words, box] = [label.getBoundingClientRect(), button.getBoundingClientRect()];
+            return words.left < box.left - 1 || words.right > box.right + 1;
+          })(),
+        };
+      }),
+    );
+    expect(sizes.map(({ words }) => words)).toEqual([
+      "Start",
+      "Hold",
+      "Finish",
+      "Show on Map of Shelves",
+      "Sign In With a Passkey",
+    ]);
+    expect(sizes.filter(({ cut, narrower }) => cut || narrower)).toEqual([]);
+    expect(await page.locator("body").evaluate(findButtonTextWraps)).toEqual([]);
+  });
