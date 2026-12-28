@@ -15,8 +15,8 @@ importers:
         specifier: ^0.5.1
         version: 0.5.1(react@19.3.1)
       '@sharadox/time-web-library':
-        specifier: ^0.5.1
-        version: 0.5.1(react@19.3.1)
+        specifier: 0.6.0-development.78
+        version: 0.6.0-development.78(react@19.3.1)
       '@sharadox/web-library':
         specifier: ^0.14.0
         version: 0.14.0
@@ -868,8 +868,8 @@ packages:
       vitest:
         optional: true
 
-  '@sharadox/time-web-library@0.5.1':
-    resolution: {integrity: sha512-k9xUs7BEd5jJobYFsuT0YgscQ4aPxP0iJyYYIg8zImVDjnJhYFYEoznaxMnoMTukjIxzItO/QQUSMqyepOFYQg==}
+  '@sharadox/time-web-library@0.6.0-development.78':
+    resolution: {integrity: sha512-lNgOHq3otF9WghRJYrdvdr/Q7HJMWWIOSOwFV2rZgvDf1jhO2imBLQij+iEJ0Qnfdg2J5DDofFnKTF+OT+C8YQ==}
     engines: {node: '>=26'}
     peerDependencies:
       react: '>=19'
@@ -2768,7 +2768,7 @@ snapshots:
       react: 19.3.1
       vitest: 5.1.1(@types/node@26.6.6)(@vitest/coverage-v8@5.1.1)(happy-dom@21.0.4)(vite@8.3.8(@types/node@26.6.6)(sass@1.108.2)(yaml@2.9.1))
 
-  '@sharadox/time-web-library@0.5.1(react@19.3.1)':
+  '@sharadox/time-web-library@0.6.0-development.78(react@19.3.1)':
     dependencies:
       '@sharadox/web-library': 0.12.1
       react: 19.3.1
