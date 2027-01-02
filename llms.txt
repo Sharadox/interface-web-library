@@ -1,58 +1,605 @@
 # @sharadox/interface-web-library
 
-> Accessible, themable React 19 interface pieces with no words of their own (every label is a property) and no global stylesheet (CSS modules read --interface-* custom properties).
+> Accessible, themable interface pieces for web applications (buttons, cards, dialogs, fields, selects, tables, tabs, calendars, badges, progress, timelines, notifications…) and the screen helpers applications are made with.
 
-- /interface-theme: InterfaceTheme({ theme: Partial<{ background, surface, surfaceRaised, text, textSoft, line, accent, accentText, danger, dangerText, success, warning, radius, smallRadius, font, fontDisplay, barHeight, shadow, fieldBackground, fieldBorder, fieldHeight, fieldFocus, labelSize, labelSpacing, labelCase, buttonRadius, buttonHeight, buttonPadding, buttonGap, buttonSize, buttonIconSize, buttonWeight, buttonSpacing, buttonCase, buttonArrowWeight, primaryBackground, primaryBackgroundSize, primaryText, primaryShadow, primaryShadowHover, primaryGlint, secondaryEdge, secondaryEdgeHover, secondaryTextHover, plainUnderline, cardRadius, cardPadding, cardBackground, cardEdge, cardLight, cardEdgeLight }>, className? }); interfaceThemeStyle(theme) → { "--interface-…": value }
-- /action-menu: ActionMenu({ label, items: { key, label, icon?, tone?: "danger", disabled?, onSelect }[], className? }) — ARIA menu button
-- /button: Button({ look?: "primary" (filled) | "secondary" (outlined) | "plain" (text) | "danger", pending?, pendingLabel?, icon? (icon-web-library IconName), arrow? (trailing chevron sliding on hover), ...button attributes }) or with href: a link that looks the same ({ href, link?: ComponentType (default next/link Link; e.g. a section-gliding link), target?, rel?, arrow defaults true }); words never wrap; with an icon it has data-button-icon, its words data-button-label
-- /button-group: ButtonGroup({ wrap?, className?, ...div attributes, children }) — role=group, data-button-group; buttons' words never wrap: one row (wrap: rows) while they fit, else buttons with an icon show only it (data-fit="icon", words visually hidden, still the accessible name) with a role=tooltip tip on hover/focus (Escape hides); measures on ResizeObserver (itself, its parent) and window resize, in requestAnimationFrame. Card action, EditablePanel buttons and DetailPanel actions use it (wrap)
-- /button-fit: fitButtons(group: HTMLElement): boolean — removes data-fit, then sets data-fit="icon" when group, or any button/a inside by its [data-button-label] (the element itself without one; hover glints never count), has scrollWidth > clientWidth+1 (or its buttons take another row without data-wrap) and a [data-button-icon] exists; returns whether the words didn't fit
-- /scroll-fade: useScrollFade(ref: RefObject<HTMLElement | null>) — sets the element's mask-image: linear-gradient fade (32px) on the edge with more to scroll to (both in the middle, none when it fits); scroll + ResizeObserver; direction rtl flips it. Tabs' row uses it
-- /calendar: Calendar({ events: { id, title, start, end (ISO instants), tone?, href? }[], words: { views, day, week, month, today, previous, next, more(count) }, locale, timeZone?, view?: "day" | "week" | "month", defaultView? ("week"), onViewChange?, date?, defaultDate?, onDateChange?, today?, weekStart? (1), scrollHour? (7), onSelect?(event), className? })
-- /calendar-date: parseIsoDate, formatIsoDate, addDays, addMonths, weekdayOf, startOfWeek, monthWeeks (6 weeks of 7 ISO dates), clampIsoDate, zonedParts(instant, timeZone?) → { year, month, day, hour, minute }, todayIsoDate(timeZone?); addDays is time-web-library's /day-add, zonedParts reads its /zoned-time
-- /card: Card({ title?, description?, tone?: "danger", action?, children }) — with a title, description is required (null when the title is the thing's own name) — client component; action before the content: centered beside it, on a phone beside the heading (or under it) and before the list; surface and 1px edge from the theme, lit by the pointer (useSpotlight sets --pointer-x/y); root has data-card=""; its action is a ButtonGroup (wrap): buttons' words never wrap; rows when they can't share, icons only (with a tip) when not even that fits; rises above what follows it while it holds an open list, menu or popup (:has([aria-expanded="true"], :popover-open, [open])); one action group per card (with an EditablePanel inside, other buttons go to its extra, not action)
-- /checkbox: Checkbox({ label, ...input }) — native checkbox drawn like buttons (outlined / filled)
-- /code-boxes: CodeBoxes({ label, digitLabel, ofLabel, name?, length? (6), onComplete?(code), invalid?, disabled?, describedBy?, autoFocus? }); square boxes over the width; paste fills every box; Backspace/Delete clear the current box
-- /command-search: CommandSearch({ words: { open, title, placeholder, close, empty, loading, results }, search(query, signal) → Promise<{ key, label, results: { key, label, description?, href, icon? }[] }[]>, suggestions?, shortcut? (true: Ctrl/Cmd+K), compact?, className? }) — search-anything dialog; arrows/Enter; results are links
-- /copy-button: CopyButton({ value, label, copiedLabel, onCopied? }) — words never wrap (nowrap); data-button-icon + data-button-label, so ButtonGroup can show its icon alone
-- /empty-state: EmptyState({ title, icon?, description?, action?, headingLevel? (3), compact?, className? })
-- /data-table: DataTable<Row>({ caption, columns: { key, label, cell(row), sortable?, compare?(a, b), align?, width? }[], rows: Row[] | undefined, identify(row), words: { actions, loading, sortBy, ascending, descending }, primary? (column key), sort?: { key, direction: "ascending" | "descending" } | null, onSortChange?, actions?(row), onRowSelect?(row), rowHref?(row), loading?, loadingRows?, sentinel?, empty?, density?: "comfortable" | "compact", className? }) — table above 720 px of container width, cards below (container query); pairs with usePagedList
-- /date-field: DateField({ label, words: { chooseDate, previousMonth, nextMonth }, locale, value?, defaultValue?, onChange?(iso | ""), name? (hidden yyyy-mm-dd), min?, max?, weekStart?, today?, placeholder?, hint?, error?, disabled?, required?, id?, className? }) — typed in the locale's order or picked from the interface's month grid
-- /date-range: DateRange({ label, words: { chooseDates, start, end, previousMonth, nextMonth }, locale, value?, defaultValue? ({ start, end }), onChange?, name? (<name>-start, <name>-end) | startName?, endName?, min?, max?, weekStart?, today?, placeholder?, hint?, error?, disabled?, className? })
-- /date-time-field: DateTimeField({ label, timeLabel, words, locale, value?, defaultValue?, onChange?(yyyy-mm-ddThh:mm | ""), name?, minuteStep? (15), min?, max?, weekStart?, today?, placeholder?, timePlaceholder?, hint?, error?, disabled?, className? })
-- /date-text: dateTextPattern(locale) → { order, separator }, formatDateText(iso, locale), parseDateText(text, locale) → iso | null
-- /date-text-input: DateTextInput({ value, onChange, locale, min?, max?, ...input })
-- /date-popup: DatePopup({ label, anchor, onClose(returnFocus), children }) — non-modal
-- /month-grid: MonthGrid({ focused, onFocusChange, onChoose, onHover?, mark?(iso) → "selected" | "start" | "end" | "inside", locale, weekStart?, min?, max?, today?, autoFocus?, words: { previousMonth, nextMonth } }) — ARIA date-picker grid
-- /detail-panel: DetailPanel({ eyebrow?, title, description?, status?, meta?, back?: { href, label }, actions?, more?: { label, items: ActionMenuItem[] }, tabsLabel, tabs: TabItem[], defaultValue?, onChange?, hash? (true: chosen tab in #hash), className? }) — one thing's detail: heading, primary actions + More, tabs (all kept mounted)
-- /dialog: Dialog({ open, onClose, title, closeLabel, children, wide? }) — native modal <dialog>, centered, Escape/backdrop/close button; leaves with the opening animation reversed
-- /encryption-badge: EncryptionBadge({ kind: "end-to-end" | "server" | "none", words: EncryptionBadgeWords, reason (required when kind is "none", never otherwise), compact?, ...span }) — End-to-End Encrypted (shield-lock icon, success tone), Encrypted on Our Servers (lock, info), Not Encrypted (lock-open, neutral; tip = reason); a StatusBadge inside a Tip button: words = accessible name, sentence = role=tooltip via aria-describedby, opens on hover/focus/tap; compact = icon only (beside fields). Types in /encryption-badge/type: EncryptionKind, EncryptionBadgeWords { endToEnd, endToEndTip, server, serverTip, none }, EncryptionBadgeProperties
-- /encryption-badge-words: ENCRYPTION_BADGE_WORDS.en / .pt — the badges' words for every product (English, Portuguese)
-- /filter-bar: FilterBar({ words: { search, searchPlaceholder?, searchClear, filters, filtersClear }, search?, onSearchChange?, chips?: { value, label, count? }[], selected?: string[], onSelectedChange?, single?, clearable? (default true; false hides Clear for chips on by default), disabled?, className? }) — chips wrap onto lines; on = aria-pressed true, filled; disabled accepts nothing
-- /number-field: NumberField({ label, words: { decrease, increase }, value?: number | null, defaultValue?, onChange?(number | null), name? (hidden input, plain number), min?, max?, step? (1), decimals? (the step's), locale? ("en"; "pt" reads 1234,5), prefix?, suffix?, stepper? (true), hint?, error?, disabled?, placeholder?, id?, className? }) — role=spinbutton; arrows, PageUp/PageDown (×10), Home/End; onChange and the hidden input follow every input (typed, pasted, filled) once it reads as a number; clamped and rounded, and shown so, on blur
-- /pending-mark: PendingMark({ label }) — role=status spinner beside an optimistic value
-- /side-menu: SideMenu({ label, groups: { key, label, items: { key, label, href, icon, current?, count? }[] }[], words: { collapse, expand }, look?: "side" | "full", memory? (localStorage key), defaultCollapsed?, onCollapsedChange?, onNavigate?, top?, className? }) — grouped side navigation; folds to icons with tips; nothing drawn when empty
-- /skeleton: Skeleton({ label, shape?: "lines" | "card" | "list" | "profile" | "cards", lines?, rows?, height? })
-- /progress-bar: ProgressBar({ label, value?, max? (100), valueText?, tone? ("accent"), hideLabel?, className? }) — role=progressbar; no value: busy, sliding
-- /section: Section({ id?, title, description: ReactNode | null, action?, level?: 2 | 3, hideTitle?, className?, children }), SectionAction({ children }) — a page section or sub-section: heading, its line, the Add in the heading row (full width under it on phones); SectionAction portals an Add drawn inside the content into the nearest section's row
-- /select: Select({ label, options: { value, label }[], value?, defaultValue?, onChange?(value), name?, placeholder?, disabled?, id?, className? }) — custom listbox, native keyboard behavior, hidden input with name
-- /skeleton-value: SkeletonValue({ label?, width? ("8ch"), circle? }) — inline skeleton for one value
-- /status-badge: StatusBadge({ tone?: "neutral" | "accent" | "success" | "warning" | "danger", icon?, children, ...span }); type StatusTone
-- /stepper: Stepper({ label, steps: { key, label, description? }[], current: key | index, orientation?: "horizontal" | "vertical", onStepSelect?(key, index), className? }) — an <ol>, vertical below 560 px of container width
-- /switch: Switch({ label, shownLabel?, checked, onChange(checked) → Promise<boolean | unknown> }) — shownLabel: the visible text when it differs from the accessible name label ("" for none); — optimistic: flips at once, aria-busy loader, flips back when onChange answers false
-- /tabs: Tabs({ label, tabs: { value, label, count?, badge?, panel?, href? }[], value?, defaultValue?, onChange?(value), keepMounted?, className? }) — ARIA tabs; with href: a nav of next/link links (aria-current="page"); the row scrolls sideways when too wide, faded at the edge with more (useScrollFade)
-- /text-area: TextArea({ label, tip?: { text, label }, hint?, error?, ...textarea }) — styled like TextField, vertical resize only, thin scrollbar
-- /text-field: TextField({ label, tip?: { text, label }, prefix?, suffix?, hint?, error?, ...input }) — prefix/suffix are separate sections
-- /timeline: Timeline({ label, items: { key, title, time? (ISO), timeText?, description?, icon?, tone? }[], reversed?, className? }) — an <ol>
-- /tip: Tip({ text, label, children? }) — children replace the question mark (a badge), label still names the button
-- /toast: ToastProvider({ label, dismissLabel, duration? }), useToast().notify(message, tone?: "success" | "info" | "error")
-- /screen-action: useScreenAction(words: { done, failed, explain(refusal) }) → run(action: () => Promise<ScreenAnswer>, done?: string) → Promise<boolean>; types ScreenAnswer = ScreenRefusal { reason, retryAfterSeconds? } | null, ScreenActionWords
-- /optimistic-list: useOptimisticList(base, identify) → { items: { item, pending }[], add(item, run → Promise<boolean>), remove(id, run) } — a key already listed shows no second row but still asks the server (add answers run's result)
-- /page (server; peer kysely): readPage(query, keys: PageKey[] { expression, direction, type: "text" | "timestamp" | "uuid" | "boolean" }, { cursor?, limit? (1–100) }) → { items, nextCursor }; readEveryPage(read); pageLimit; encodeCursor; decodeCursor; isCursor; PAGE_SIZE (100); PageInputError (reason "limit" | "cursor"); types PageInput, Page<Item>
-- /paged-list: usePagedList(page, readPage(cursor), identify) → { items, loading, complete, sentinel }; types PageRead, PageMore, PagedList
-- /page-sentinel: PageSentinel({ onVisible }) — IntersectionObserver, 400 px margin
-- /editable-field: EditablePanel({ words: { edit, save, cancel, saving, saved }, label, view, fields (node or (saved FormData | null, errorOn(field) → string | null) => node), onSave(form) → Promise<error | null> (a refusal is notified and shown once: on refusalField(refusal)'s field, or under the form), refusalField?(refusal) → field | null, preview?(form), ready?, note?, editLabel?, editButton?(properties: { look, icon, disabled, onClick, children }), extra? })
-- /heading-description-check (Node, unit tests): checkHeadingDescriptions(folder, { components?: string[] = ["Card"] }) → { file, line, component }[] — titled elements of those components without a description, tests and fixtures left out; expect it to be []
-- /identifier-words: identifierWord(words, identifier, applicationIdentifier?) — case-insensitive, falls back to the identifier; type IdentifierWords
-- Visual tests: source/<piece>/test-fixture/index.tsx + end-to-end-test.ts (checkPieceLook), served by `pnpm visual:start` (Vite), run by `pnpm test:end-to-end` (Playwright)
-- SCSS: @use "style/interface" as *; tokens ($background, $surface, $raised, $text, $soft, $line, $accent, $accent-text, $danger, $danger-text, $success, $warning, $radius, $small-radius, $font, $display, $bar, $shadow, $field-*, $label-*), mixins scrollbar, focus, card, visually-hidden
+Full documentation: https://sharadox.com/en/documentation/interface-web-library
+
+Accessible, themable interface pieces for web applications: buttons, cards, dialogs, one-time code boxes, switches,
+text fields with prefixes, text areas, number fields, tips, copy buttons, skeletons, notifications, status badges, encryption badges,
+progress bars, timelines and empty states, and the screen helpers applications are made with (actions answered by a
+notification, optimistic lists, lists a page at a time, editable panels). React 19, no global stylesheet: each piece
+ships its own CSS module, and an application dresses them all in its look with `InterfaceTheme`.
+
+Every piece follows the same rules: anything pending shows a loader where it happens, a change shows at once and goes
+back if it fails, dialogs sit in the middle of the screen, fields keep prefixes and suffixes as their own sections,
+anything copyable has a copy button, loading placeholders look like what is coming, and scrollbars are thin and styled.
+Nothing is in any language: every word comes in as a property.
+
+## Look: `interface-theme`
+
+`InterfaceTheme({ theme, className? })` sets `--interface-*` custom properties on a wrapper, which every piece reads;
+anything left out keeps its plain default. `interfaceThemeStyle(theme)` gives the same properties as a style object.
+
+| Value                                                                                                                                          | What it styles                                                                                                                                                                       |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `background`, `surface`, `surfaceRaised`                                                                                                       | the page, panels, cards, menus and dialogs                                                                                                                                           |
+| `text`, `textSoft`, `line`                                                                                                                     | text, secondary text, lines                                                                                                                                                          |
+| `accent`, `accentText`, `danger`, `dangerText`, `success`, `warning`, `info`, `planned`, `progress`                                            | buttons, focus rings and links; errors and the words on a danger button (white by default: keep 4.5:1); successes; waiting and late; the badges' agreed, dated and being-done states |
+| `radius`, `smallRadius`, `shadow`                                                                                                              | corners and the shadow of what floats                                                                                                                                                |
+| `font`, `fontDisplay`                                                                                                                          | text and headings                                                                                                                                                                    |
+| `barHeight`                                                                                                                                    | the site's fixed bar: notifications sit below it                                                                                                                                     |
+| `fieldBackground`, `fieldBorder`, `fieldHeight`, `fieldFocus`                                                                                  | fields, so they look like the site's own forms                                                                                                                                       |
+| `labelSize`, `labelSpacing`, `labelCase`                                                                                                       | field labels (`labelCase: "uppercase"`)                                                                                                                                              |
+| `buttonRadius`, `buttonHeight`, `buttonPadding`, `buttonGap`, `buttonSize`, `buttonWeight`, `buttonSpacing`, `buttonCase`, `buttonArrowWeight` | every button's shape, size and letters                                                                                                                                               |
+| `primaryBackground`, `primaryBackgroundSize`, `primaryText`, `primaryShadow`, `primaryShadowHover`, `primaryGlint`                             | the filled button (a gradient works; the glint crosses it on hover)                                                                                                                  |
+| `secondaryEdge`, `secondaryEdgeHover`, `secondaryTextHover`                                                                                    | the outlined button                                                                                                                                                                  |
+| `plainUnderline`                                                                                                                               | a line under plain buttons that grows on hover                                                                                                                                       |
+| `cardRadius`, `cardPadding`, `cardBackground`, `cardEdge`, `cardLight`, `cardEdgeLight`                                                        | cards: surface, edge (an image, such as a gradient) and the pointer's light on them                                                                                                  |
+
+```tsx
+<InterfaceTheme theme={{ accent: "var(--gold)", font: "var(--font-body)", labelCase: "uppercase" }}>
+  {children}
+</InterfaceTheme>
+```
+
+## Pieces
+
+- **`action-menu`** `ActionMenu({ label, items: { key, label, icon?, tone?, disabled?, onSelect }[], className? })`: a
+  "more" button opening a menu of actions (the ARIA menu button: arrows skip disabled items and wrap, Home, End,
+  Enter, Escape, Tab or a click outside close it and focus returns to the button).
+- **`button`** `Button({ look?, pending?, pendingLabel?, icon?, arrow?, ...button })`: `primary` (filled),
+  `secondary` (outlined), `plain` (text) or `danger`; an arrow after the words that slides on hover (`arrow`); while
+  `pending` a spinner, marked busy, clicks ignored. With `href` a link that looks the same, with the arrow unless
+  `arrow={false}`: next/link's `Link`, or the site's own `link` component (one that glides to sections), with
+  `target`/`rel` for a new tab. Its words never wrap (`white-space: nowrap`); a button with an icon is marked
+  `data-button-icon` and its words `data-button-label`, so a `ButtonGroup` too narrow for them shows the icon alone. Its icon is 16 px, or what `--interface-button-icon-size`
+  says (a site's bar sets 14 px, its words' size). A plain button passes `ref` to its element. A secondary button with `aria-expanded="true"` (an Avatar or a menu
+  button whose menu is open) keeps its hover look: active.
+- **`button-group`** `ButtonGroup({ wrap?, className?, ...div, children })`: a group of buttons whose words never wrap:
+  one row (or rows, with `wrap`) while they fit; when they don't (a narrow card, a phone, long Portuguese words), the
+  buttons with an icon show only it (`data-fit="icon"`), their words staying their accessible names and showing as a
+  tip on hover and keyboard focus (Escape hides it) that follows the words when they change. It measures itself, its container and the window as they change.
+  `Card`'s `action`, `EditablePanel`'s buttons and `DetailPanel`'s actions are one.
+- **`button-fit`** `fitButtons(group)`: the measurement `ButtonGroup` runs (in the browser): words first, then
+  `data-fit="icon"` when the group holds more than its width, or a button's words (its `data-button-label`, or the
+  whole button or link without one) are cut, and a button has an icon; decorations (a primary button's glint crossing
+  it on hover) never count. Answers whether the words didn't fit.
+- **`scroll-fade`** `useScrollFade(reference)`: a box that scrolls sideways (a phone's section menu, a row of tabs)
+  fades the edge with more past it (a CSS mask on the element, both edges in the middle, none when all is in view)
+  instead of a hard cut; follows scrolling, size and the writing direction. `Tabs` uses it.
+- **`calendar`** `Calendar({ events: { id, title, start, end, tone?, href? }[], words: { views, day, week, month, today,
+previous, next, more(count) }, locale, timeZone?, view?, defaultView?, onViewChange?, date?, defaultDate?,
+onDateChange?, today?, weekStart?, scrollHour?, onSelect?, className? })`: day, week and month views with Today,
+  Previous and Next; day and week place events by time (overlapping ones side by side) in a styled scroll area opened
+  at `scrollHour`, events over midnight on both days; below 720 px the week is a list of days; the month shows three
+  events a day, then "N More". Events with `href` are links, the others buttons (`onSelect`).
+- **`card`** `Card({ title?, description?, tone?, action?, actionPlace?, children })`: a panel whose edge and surface catch the
+  pointer's light (pointer-web-library's spotlight; the theme decides the light); a titled card says what it is: with
+  a `title`, `description` is required (the type checker refuses a title without one; `description={null}` when the
+  title is the thing's own name, a person or a warehouse); `tone="danger"` for what can't be undone; an `action` (an Edit button, Add …) comes before the content: beside it, centered on the card's height (`actionPlace="head"`: on the heading's line, the list under both), and
+  on a phone beside the heading (or under it, full width, when both don't fit), always before what the card lists; its
+  buttons share one row while their words fit, each on one line (its action is a `ButtonGroup` with `wrap`: on a phone
+  a button goes to a row of its own when it can't share, and when not even that fits, the buttons show only their
+  icons, with a tip; their words never wrap). A card
+  holding an open list, menu or popup (`aria-expanded="true"`, `:popover-open`, `[open]`) rises above what follows it,
+  so nothing after the card paints over the list.
+  One group of actions per card: a card holding an `EditablePanel` gives its other buttons (Delete) to the panel's
+  `extra`, beside Edit, never to `action`. Every card is marked `data-card` for browser checks (test-web-library's
+  `findButtonAlignmentProblems`).
+- **`checkbox`** `Checkbox({ label, ...input })`: a real checkbox drawn like the buttons: outlined like a secondary
+  button unchecked, filled like a primary one checked.
+- **`code-boxes`** `CodeBoxes({ label, digitLabel, ofLabel, length?, onComplete?, invalid?, disabled?, ... })`: one box
+  per digit, square and spread over the width, pasting fills them all, Backspace or Delete clears the box it is on,
+  `onComplete` once full; each box reads "Code, digit 3 of 6".
+- **`command-search`** `CommandSearch({ words: { open, title, placeholder, close, empty, loading, results }, search(query,
+signal), suggestions?, shortcut?, compact?, className? })`: search that opens anything. A button (and Ctrl+K, Cmd+K on
+  a Mac, unless `shortcut={false}`) opens a wide dialog with one field; what is typed is searched as typing pauses
+  (a newer query aborts the older one; a refused search shows `empty`), and the results show by kind, each a link
+  (`{ key, label, description?, href, icon? }` in `{ key, label, results }` groups). The arrows move through every
+  result, Enter opens the one marked, a click any; opening one closes the search. `suggestions` show before anything
+  is typed; `compact` shows the button's icon alone. The application's `search` decides what is found.
+- **`copy-button`** `CopyButton({ value, label, copiedLabel, onCopied? })`: its words never wrap; marked
+  `data-button-icon` (its words `data-button-label`), so a `ButtonGroup` too narrow for it shows the icon alone.
+- **`empty-state`** `EmptyState({ title, icon?, description?, action?, headingLevel?, compact?, className? })`: what a
+  list or an area shows while it has nothing: an icon, a heading (level 3 unless told), what will bring something
+  here, and the action that adds the first one, centered.
+- **`data-table`** `DataTable({ caption, columns: { key, label, cell, sortable?, compare?, align?, width?, wrap? }[], rows,
+identify, words: { actions, loading, sortBy, ascending, descending }, primary?, sort?, onSortChange?, actions?,
+onRowSelect?, rowHref?, loading?, loadingRows?, sentinel?, empty?, density?, className? })`: a sortable table (headers as
+  buttons with `aria-sort`; sorted on the client with a column's `compare`, or by the server through `sort` and
+  `onSortChange`), paged with `usePagedList` (skeleton rows while `rows` is undefined or `loading`, the `sentinel` at
+  its end), row actions in their own column, a row opened by `onRowSelect` or `rowHref` (a stored file's, `/file/…`, never prefetched), and `empty` when there is
+  nothing. Above 720 px of its container a table scrolling sideways in a styled scroll area; below, a list of cards
+  (the primary column as each card's heading, the others as label and value lines, actions centered on the card's
+  height) with a Sort By select; screen readers get only the one shown. `density` is `comfortable` (the default) or
+  `compact` (shorter rows, more in sight).
+- **`detail-panel`** `DetailPanel({ eyebrow?, title, description?, status?, meta?, back?: { href, label }, actions?,
+more?: { label, items }, tabsLabel, tabs, defaultValue?, onChange?, hash?, className? })`: the detail of one thing: a
+  link back to its list, its kind and name as the page's heading, what it is, its state and a line about it, the
+  actions used most always in sight and every other in a More menu (`ActionMenu`), then its parts as `Tabs` (every
+  panel stays drawn, only the chosen one shows). The chosen tab is in the address (`#tasks`) unless `hash={false}`.
+- **`date-field`** `DateField({ label, words: { chooseDate, previousMonth, nextMonth }, locale, value?, defaultValue?,
+onChange?, name?, min?, max?, weekStart?, today?, placeholder?, hint?, error?, disabled?, required? })`: a date
+  typed in the reader's order ("02/01/2026" in Portuguese) or picked from the interface's own month grid (never the
+  browser's picker), opened by a calendar button that is its own section of the field; the value is ISO
+  (`yyyy-mm-dd`, in a hidden field with `name`), "" while what is typed isn't a date within the limits.
+- **`date-range`** `DateRange({ label, words: { chooseDates, start, end, previousMonth, nextMonth }, locale, value?,
+defaultValue?, onChange?, name?, startName?, endName?, min?, max?, … })`: a start and an end, typed or picked in one
+  grid (the first pick the start, the second the end, either order, previewed under the pointer or the keyboard);
+  `name` sends `<name>-start` and `<name>-end`.
+- **`date-time-field`** `DateTimeField({ label, timeLabel, words, locale, value?, defaultValue?, onChange?, name?,
+minuteStep?, min?, max?, … })`: a date field beside the interface's own select of times every `minuteStep` (15),
+  giving `yyyy-mm-ddThh:mm` once both are there.
+- **`dialog`** `Dialog({ open, onClose, title, closeLabel, children, wide? })`: the browser's modal dialog, always
+  centered, closed by Escape, its button or the backdrop, leaving with its opening animation backwards; `wide` gives
+  it 640 px (still inside a phone's screen) for a list.
+- **`encryption-badge`** `EncryptionBadge({ kind, words, reason?, compact?, ...span })`: how a piece of data is kept,
+  the same in every product: `end-to-end` (End-to-End Encrypted, a shield with a lock), `server` (Encrypted on Our
+  Servers, a lock) or `none` (Not Encrypted, an open lock; `reason` is required by the types for `none`, refused for
+  the others, and shown as its tip). A status badge (`success`, `info`, `neutral`) inside a `Tip` button: its words are
+  its accessible name, its sentence (the words' tip, or the reason) a `role="tooltip"` linked by `aria-describedby`,
+  opened by hover, keyboard focus or a tap. `compact` shows only the icon, for beside a field; the full pill suits
+  cards and forms. Types `EncryptionKind`, `EncryptionBadgeWords` (`endToEnd`, `endToEndTip`, `server`, `serverTip`,
+  `none`) and `EncryptionBadgeProperties` in `encryption-badge/type`.
+
+  ```tsx
+  import { EncryptionBadge } from "@sharadox/interface-web-library/encryption-badge";
+  import { ENCRYPTION_BADGE_WORDS } from "@sharadox/interface-web-library/encryption-badge-words";
+
+  <EncryptionBadge kind="end-to-end" words={ENCRYPTION_BADGE_WORDS[locale]} />
+  <EncryptionBadge kind="none" reason={t("event-time-reason")} words={ENCRYPTION_BADGE_WORDS[locale]} compact />
+  ```
+
+- **`encryption-badge-words`** `ENCRYPTION_BADGE_WORDS`: the badges' words in English (`en`) and Portuguese (`pt`),
+  the same for every product (pass them as `words`, or put them in the application's internationalization messages).
+- **`filter-bar`** `FilterBar({ words: { search, searchPlaceholder?, searchClear, filters, filtersClear }, search?,
+onSearchChange?, chips?: { value, label, count? }[], selected?, onSelectedChange?, single?, clearable?, disabled?, className? })`: a search
+  field (its icon and clear button sections of their own; Escape clears it) and filter chips drawn like the checkboxes
+  (outlined, filled once on, `aria-pressed`), on as many lines as they take, with Clear Filters once any is on;
+  `disabled` accepts nothing while the list's data is on its way.
+- **`number-field`** `NumberField({ label, words: { decrease, increase }, value?, defaultValue?, onChange?, name?,
+min?, max?, step?, decimals?, locale?, prefix?, suffix?, stepper?, hint?, error?, disabled? })`: a spin button typed
+  the reader's way ("1234,5" in Portuguese), sent as a plain number in a hidden field and to `onChange` as soon as it
+  reads as one (typed, pasted or filled in, before the field is left), rounded to its decimals (the step's unless
+  told) and kept within its limits, and shown that way on leaving it; arrows, PageUp, PageDown, Home and End move it, as do
+  its − and + buttons; a unit before or after is its own section.
+- **`pending-mark`** `PendingMark({ label })`: a small spinner with "Saving…" beside a value already shown as it will
+  be.
+- **`skeleton`** `Skeleton({ label, shape?, lines?, rows?, height? })`: `lines`, `card`, `list`, `profile` or `cards`,
+  shimmering, read once by screen readers.
+- **`progress-bar`** `ProgressBar({ label, value?, max?, valueText?, tone?, hideLabel?, className? })`: how far
+  something has come ("Tasks Done · 3 of 8"), filling smoothly, read aloud as a progress bar; busy (sliding) without
+  a value.
+- **`section`** `Section({ id?, title, description, action?, level?, hideTitle?, className?, children })` and
+  `SectionAction({ children })`: one section of a page (`level` 2, the display face) or a sub-section of one (3, the
+  sub-heading's look): its heading, the line saying what it is (required; `null` with a hidden title), and its Add or
+  primary action in the heading's row at its end, full width under the line on a phone, always before the content.
+  `SectionAction` moves an Add drawn deep inside the content (beside the form state it opens) into the nearest
+  section's row; outside any section it stays where it is, at the row's end. Lists' empty states sit bare and centered
+  in the section (`EmptyState`), never in a card.
+- **`select`** `Select({ label, options, value?, defaultValue?, onChange?, name?, placeholder?, disabled? })`: a select
+  drawn by the interface, keyboard and screen readers as a native one (arrows, Home, End, letters, Enter, Escape); as
+  wide as its box, a long chosen name cut short with an ellipsis, never pushing a dialog or a form wider.
+- **`skeleton-value`** `SkeletonValue({ label?, width?, circle? })`: a skeleton for one value (a name, a count, a
+  picture), so the labels and buttons around it show at once.
+- **`side-menu`** `SideMenu({ label, groups: { key, label, items: { key, label, href, icon, current?, count? }[] }[],
+words: { collapse, expand }, look?, memory?, defaultCollapsed?, onCollapsedChange?, onNavigate?, top?, className? })`:
+  the menu of a large application's areas down the side: named groups of links (a group without links is left out;
+  with none at all, nothing is drawn), the open one marked, counts beside those with things waiting. It folds to its
+  icons, each showing its words as a tip on hover or keyboard focus, and remembers the choice in the browser under
+  `memory`. `look="full"`: every link at full size, never folding, for a phone's full-screen menu (`onNavigate`
+  hears a tap, to close it). `top` sits above the groups (a `CommandSearch`).
+- **`status-badge`** `StatusBadge({ tone?, icon?, children, ...span })`: a state in a small pill, its words first
+  and a dot (or an icon) in its tone's color: `neutral`, `accent`, `info` (agreed), `planned` (dated), `progress` (being done), `success`, `warning` or `danger`; a long state ends
+  in an ellipsis rather than overflowing.
+- **`stepper`** `Stepper({ label, steps: { key, label, description? }[], current, orientation?, onStepSelect?,
+className? })`: the steps of a process as an ordered list: finished ones checked, the current one marked
+  (`aria-current="step"`), upcoming ones soft, joined by a line that fills; vertical below 560 px of its container or
+  when asked; finished steps are buttons with `onStepSelect`.
+- **`switch`** `Switch({ label, shownLabel?, checked, onChange, disabled? })`: flips the moment it's pressed with a
+  loader on its knob, and flips back when `onChange` answers false; `shownLabel` is what it shows beside it when that
+  differs from its accessible name `label` (a short "Email" where a column names the rest, or `""` for nothing).
+- **`tabs`** `Tabs({ label, tabs: { value, label, count?, badge?, panel?, href? }[], value?, defaultValue?, onChange?,
+keepMounted?, className? })`: ARIA tabs (roving focus; arrows, Home and End choose at once) with a line gliding
+  under the chosen one, scrolling sideways when too wide; with `href` on the tabs, a menu of links (`aria-current`) for
+  an application's areas.
+- **`text-area`** `TextArea({ label, tip?, hint?, error?, ...textarea })`: the text field's twin for longer writing (same label,
+  tip, hint, error, border and focus), resized only in height, with the interface's thin scrollbar.
+- **`text-field`** `TextField({ label, tip?, prefix?, suffix?, hint?, error?, ...input })`: the prefix ("@") and suffix
+  are their own sections, at least square, never part of the value; an error marks it invalid and is read with it.
+- **`timeline`** `Timeline({ label, items: { key, title, time?, timeText?, description?, icon?, tone? }[], reversed?,
+className? })`: what happened, in order, as an ordered list down a line, each event with its mark, title,
+  machine-readable time and details.
+- **`tip`** `Tip({ text, label, children? })`: a question mark beside a label that explains it; given `children`, the
+  button shows them instead (a badge whose sentence is its tip), still named by `label`.
+- **`toast`** `ToastProvider({ label, dismissLabel, duration?, children })` and `useToast().notify(message, tone?)`:
+  notifications at the top right below the bar, hiding themselves after a few seconds or closed by hand. While a
+  dialog is open they show inside it (the last one opened), so they are always above the dialog and its backdrop, and
+  their close button works.
+
+## Screen helpers
+
+The ways an application's screens work, shared by every application (moved from `@sharadox/account-web-library`, which
+re-exports them):
+
+- **`screen-action`** `useScreenAction(words)` → `run(action, done?)`: runs a server action answering `ScreenAnswer`
+  (null once done, or a `ScreenRefusal` `{ reason, retryAfterSeconds? }`) and shows a notification: `done` (or
+  `words.done`), `words.explain(refusal)`, or `words.failed` when it threw; true when done, so the screen keeps its
+  instant change or takes it back. Keep `words` stable.
+- **`optimistic-list`** `useOptimisticList(base, identify)` → `{ items: { item, pending }[], add(item, run), remove(id,
+run) }`: additions and removals show at once with a loader, and go back when `run` answers false. An addition whose
+  key is already listed shows no second row, yet `run` still asks the server (never a silent refusal): its answer is
+  `add`'s, and the screen shows the refusal on its field and as a notification.
+- **`page`** (server, needs `kysely`) `readPage(query, keys, { cursor?, limit? })` → `Page<Row>` `{ items, nextCursor }`
+  (keyset paging, 100 a page at most), `readEveryPage(read)`, `pageLimit`, `encodeCursor`, `decodeCursor`, `isCursor`,
+  `PAGE_SIZE`, `PageInputError`; types `PageInput`, `Page<Item>`, `PageKey`.
+- **`paged-list`** `usePagedList(page, readPage, identify)` → `{ items, loading, complete, sentinel }`: a list a page at
+  a time on screen, the next page read as the list's end scrolls near.
+- **`page-sentinel`** `PageSentinel({ onVisible })`: the invisible mark at a list's end that asks for the next page.
+- **`editable-field`** `EditablePanel({ words: { edit, save, cancel, saving, saved }, label, view, fields, onSave,
+preview?, ready?, note?, editLabel?, editButton?, extra?, refusalField?, titled? })`: data shown read-only with Edit, then its
+  fields with Save and Cancel (or Escape); with `preview` the new value shows at once, marked as saving, and a refusal
+  brings the form back as typed with its reason, once: on the field `refusalField(refusal)` names (the fields show it,
+  `fields(saved, errorOn)` gives `errorOn(name)`), or under the form when it names none, and always as a
+  notification; `editButton` draws the Edit button another way (one disabled with why). Its
+  buttons sit beside the value, and under it, full width, when both don't fit, always sharing one row; `titled` (a
+  card of several values) puts `label` as a title on one line with Edit, `note` under it, the values after.
+- **`heading-description-check`** (Node, for unit tests) `checkHeadingDescriptions(folder, { components? })` →
+  `{ file, line, component }[]`: every element of the given components (`Card` by default; add the application's
+  own sections, `AccountSection`, `PlatformSection`) written with a `title` and no `description` in a folder's source,
+  tests and fixtures left out; an application's unit test expects it to be empty (every section, card and area says
+  what it is). Types `UndescribedHeading`, `HeadingDescriptionCheckOptions`.
+- **`identifier-words`** `identifierWord(words, identifier, applicationIdentifier?)`: an identifier's words (the
+  database keeps identifiers, never display text), the Application's own first, without regard to case, else the
+  identifier itself; type `IdentifierWords`.
+
+The date pieces are made of smaller ones, usable alone: **`month-grid`** `MonthGrid` (the ARIA date picker's grid:
+arrows, Home, End, PageUp, PageDown, with Shift a year, Enter, Space; limits), **`date-popup`** `DatePopup` (the
+non-modal popup under a field, closed by Escape or a press outside, focus returned), **`date-text-input`**
+`DateTextInput` (a typed date in the reader's order), **`date-text`** (`dateTextPattern`, `formatDateText`,
+`parseDateText`) and **`calendar-date`** (ISO date arithmetic: `parseIsoDate`, `formatIsoDate`, `addDays`, `addMonths`,
+`weekdayOf`, `startOfWeek`, `monthWeeks`, `clampIsoDate`, `zonedParts`, `todayIsoDate`; time zones and `addDays` come
+from `@sharadox/time-web-library`).
+
+## Styles
+
+Styles for your own CSS modules: `@use "style/interface" as *;` (from this package's `source`) gives the tokens
+(`$accent`, `$surface`, `$warning`, …) and the `scrollbar`, `focus`, `card`, `visually-hidden` and `control-field`
+mixins.
+
+## Visual tests
+
+Every piece has a fixture (`source/<piece>/test-fixture/index.tsx`) showing its states, and an `end-to-end-test.ts`
+that screenshots it in two looks (the plain defaults and a dark, gold one) on a desktop, a phone and at 320 px, where
+nothing may overflow the page. `pnpm visual:start` serves the fixtures (`/?piece=<folder>&theme=plain|decorated`) with
+Vite; `pnpm test:end-to-end` runs Playwright against them (`--update-snapshots` keeps new screenshots).
+
+## Install
+
+```sh
+pnpm add @sharadox/interface-web-library
+```
+
+## API
+
+Each export in a line: its signature and the first sentence of its JSDoc. Its properties, examples and the rest of its words: https://sharadox.com/en/documentation/interface-web-library.
+
+### `@sharadox/interface-web-library/action-menu`
+
+- `ActionMenu(properties: ActionMenuProperties): Element`: A "more" button (three dots) opening a short menu of actions, as the ARIA menu button pattern says: the arrows (skipping what is disabled, wrapping), Home and End move, Enter or a click does the action, Escape, Tab or a click outside closes it, and the focus comes back to the button.
+- `interface ActionMenuItem`: One action of the menu: its key, its words (Title Case), an icon, `danger` for what can't be undone, and what it does.
+- `interface ActionMenuProperties`
+
+### `@sharadox/interface-web-library/button`
+
+- `Button(properties: ButtonProperties): Element`: The interface button, worn in the company's look (`InterfaceTheme`: its shape, size, letters and the look of each kind): `primary` (filled), `secondary` (outlined), `plain` (text) or `danger`, with an optional icon before the words and an arrow after them that slides on hover.
+- `interface ButtonLinkProperties extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href">`: What a link component receives to render a button-looking link (next/link's `Link` by default).
+- `type ButtonProperties = ButtonLook & ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined; link?: undefined; ref?: Ref<HTMLButtonElement> } | ButtonLook & Omit<AnchorHTMLAttrib…`: A button, or a link that looks like one (with `href`).
+
+### `@sharadox/interface-web-library/button-fit`
+
+- `fitButtons(group: HTMLElement): boolean`: Fits a group of buttons (`ButtonGroup`, marked `data-button-group`) to its room, run in the browser: their words shown first, and when they don't fit, the buttons with an icon (`data-button-icon`) show only it (`data-fit="icon"` on the group and on each of them), their words still their names.
+
+### `@sharadox/interface-web-library/button-group`
+
+- `ButtonGroup(properties: ButtonGroupProperties): Element`: A group of buttons (a card's actions, a row of tools) whose words never wrap: on one row (or rows, with `wrap`) while they fit, and when they don't (a narrow card, a phone, long Portuguese words), the buttons with an icon show only it, their words staying their accessible names and showing as a tip on hover and on keyboard focus (Escape hides it), following them when they change.
+- `interface ButtonGroupProperties extends HTMLAttributes<HTMLDivElement>`: A group of buttons: one row, their words shown while they fit, else only their icons (with a tip).
+
+### `@sharadox/interface-web-library/calendar`
+
+- `Calendar(properties: CalendarProperties): Element`: An events calendar: a day, a week or a month, with Previous, Next and Today, and the view's buttons.
+- `type CalendarView = "day" | "week" | "month"`: What the calendar shows: one day, a week, or a month.
+- `interface CalendarEvent`: Something that happens at a time: an appointment, a delivery, a visit.
+- `interface CalendarWords`: The calendar's words, in the reader's language and Title Case.
+- `interface CalendarProperties`
+
+### `@sharadox/interface-web-library/calendar-date`
+
+- `parseIsoDate(text: string): DateParts | null`: An ISO date's parts (`yyyy-mm-dd`), or null when it isn't a real day.
+- `formatIsoDate(properties: DateParts): string`: A day's ISO date, `yyyy-mm-dd`.
+- `addMonths(iso: string, months: number): string`: The same day `months` later (or earlier), kept within the new month (31 January + 1 month: 28 February).
+- `weekdayOf(iso: string): number`: The day of the week of an ISO date: 0 for Sunday to 6 for Saturday.
+- `startOfWeek(iso: string, weekStart: number): string`: The first day of the week holding an ISO date, weeks starting on `weekStart` (0 Sunday, 1 Monday…).
+- `monthWeeks(iso: string, weekStart: number): string[][]`: The six weeks shown for the month of an ISO date, each seven ISO dates, from the week holding its first day.
+- `clampIsoDate(iso: string, min?: string, max?: string): string`: An ISO date kept between an earliest and a latest day (either may be left out).
+- `zonedParts(instant: Date, timeZone?: string): ZonedParts`: An instant's date, hour and minute as read in a time zone (the browser's when left out), from time-web-library's `zonedParts`.
+- `todayIsoDate(timeZone?: string): string`: Today's ISO date in a time zone (the browser's when left out).
+- `interface DateParts`: A day on the calendar, without a time or a time zone.
+- `interface ZonedParts extends DateParts`: An instant's date and time as read in a time zone.
+
+### `@sharadox/interface-web-library/card`
+
+- `Card(properties: CardProperties): Element`: A card of the interface, in the company's look (`InterfaceTheme`: its corners, surface and edge, and the pointer's light on them, which follows the pointer anywhere on the page): an optional heading over its content, with the description under it that a titled card must have (what it is, in plain words; `null` when the title is the thing's own name), edged in red for what can't be undone.
+- `type CardProperties = CardBase & ({ title: string | undefined; description: ReactNode } | { title?: undefined; description?: ReactNode })`: A titled card says what it is: its `description` is required beside its `title` (a short line, in plain words, for someone who has never used an application).
+
+### `@sharadox/interface-web-library/checkbox`
+
+- `Checkbox(properties: CheckboxProperties): Element`: A checkbox drawn like the buttons: unchecked, outlined like a secondary button; checked, filled like a primary one, with a check mark.
+- `interface CheckboxProperties extends Omit<InputHTMLAttributes<HTMLInputElement>, "type">`
+
+### `@sharadox/interface-web-library/code-boxes`
+
+- `CodeBoxes(properties: CodeBoxesProperties): Element`: A one-time code typed into one box per digit: each digit moves on to the next box, Backspace or Delete clears the box it is on (on an empty box, Backspace clears the one before), the arrows move back and forth, and pasting the code (or the phone filling it in from a message) fills every box at once.
+- `interface CodeBoxesProperties`
+
+### `@sharadox/interface-web-library/command-search`
+
+- `CommandSearch(properties: CommandSearchProperties): Element`: Search that opens anything: a button (and Ctrl+K, Cmd+K on a Mac, from anywhere) opens a dialog with one field; what is typed is searched as typing pauses, and the results show by kind, each a link (a number, a name, or an action such as "Add Job").
+- `interface CommandSearchResult`: One thing the search found: its words (a number, a name, an action), a line about it, where it leads, an icon.
+- `interface CommandSearchGroup`: The results of one kind (Jobs, Clients, Actions…) under its name; a group without results is left out.
+- `interface CommandSearchWords`: The search's words, in the reader's language.
+- `interface CommandSearchProperties`
+
+### `@sharadox/interface-web-library/copy-button`
+
+- `CopyButton(properties: CopyButtonProperties): Element`: Copies a value to the clipboard (a key, a set of recovery codes) and says so for two seconds, with a tick.
+- `interface CopyButtonProperties`
+
+### `@sharadox/interface-web-library/data-table`
+
+- `DataTable(properties: DataTableProperties<Row>): Element`: A table of things: sortable headers (a click or Enter; `aria-sort` says how), on the client with each column's `compare` or on the server through `onSortChange`; row actions; rows that open (`onRowSelect`) or link (`rowHref`); skeleton rows while a page is on its way and the next page's mark at the end (with `usePagedList`); and what to show when there is nothing.
+- `interface DataTableColumn`: One column: its key, its header's words (Title Case), what its cell shows, and how it sorts and sits.
+- `interface DataTableSort`: The order of a table: the column and the direction.
+- `interface DataTableWords`: The table's words, in the reader's language.
+- `interface DataTableProperties`
+
+### `@sharadox/interface-web-library/date-field`
+
+- `DateField(properties: DateFieldProperties): Element`: A labelled date field in the text field's look: typed as the reader's language writes dates, or picked from the interface's own month grid (never the browser's picker), opened by the calendar button, its own section of the field.
+- `interface DateFieldWords extends MonthGridWords`: The date field's words, in the reader's language and Title Case.
+- `interface DateFieldProperties`
+
+### `@sharadox/interface-web-library/date-popup`
+
+- `DatePopup(properties: DatePopupProperties): Element`: The panel a date field opens under itself, in the interface's look: a labelled, non-modal dialog that Escape closes (the focus going back to the field) and a press anywhere outside the field closes.
+- `interface DatePopupProperties`
+
+### `@sharadox/interface-web-library/date-range`
+
+- `DateRange(properties: DateRangeProperties): Element`: A range of days in one field: a start and an end, typed as the reader's language writes dates or picked in one month grid (the first day picked is the start, the second the end, in either order), the days between previewed under the pointer or the keyboard.
+- `interface DateRangeValue`: A range of days: its first and last (ISO dates, "" while not chosen).
+- `interface DateRangeWords extends MonthGridWords`: The date range's words, in the reader's language and Title Case.
+- `interface DateRangeProperties`
+
+### `@sharadox/interface-web-library/date-text`
+
+- `dateTextPattern(locale: string): DateTextPattern`: How a language writes a date in numbers: day, month and year in its order, and its separator.
+- `formatDateText(iso: string, locale: string): string`: An ISO date written in numbers as a language writes it.
+- `parseDateText(text: string, locale: string): string | null`: The ISO date of what was typed, in the language's order (any separator) or as an ISO date; null when it isn't a real day with a four-digit year.
+- `interface DateTextPattern`: How a language writes a date in numbers: the order of its parts and what separates them.
+
+### `@sharadox/interface-web-library/date-text-input`
+
+- `DateTextInput(properties: DateTextInputProperties): Element`: A text input for a date, written as the reader's language writes it (`02/01/2026` in Portuguese): what is typed becomes the value as soon as it is a day between `min` and `max` (else no value, the input marked invalid), and is written out in full on leaving it.
+- `interface DateTextInputProperties extends Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "onChange" | "min" | "max">`
+
+### `@sharadox/interface-web-library/date-time-field`
+
+- `DateTimeField(properties: DateTimeFieldProperties): Element`: A date and a time side by side: the date field (typed or picked from the month grid) and the interface's own select of times every `minuteStep` minutes, written as the reader's language writes them.
+- `interface DateTimeFieldProperties`
+
+### `@sharadox/interface-web-library/detail-panel`
+
+- `DetailPanel(properties: DetailPanelProperties): Element`: The detail of one thing (a job, a client): a link back to its list, its kind and name, what it is, its state and a line about it, the actions used most always in sight and every other in a More menu, then its parts as tabs.
+- `interface DetailPanelProperties`
+
+### `@sharadox/interface-web-library/dialog`
+
+- `Dialog(properties: DialogProperties): Element`: A pop-up over the page (the browser's own modal dialog: focus stays inside, the page behind is inert), named by its title, closed by Escape, its close button or a click on the backdrop.
+- `interface DialogProperties`
+
+### `@sharadox/interface-web-library/editable-field`
+
+- `EditablePanel(properties: EditablePanelProperties): Element`: Data shown read-only with an Edit button; editing shows its fields with Save and Cancel.
+- `interface EditablePanelWords`: The words of an editable panel's buttons and notices, in the reader's language.
+- `interface EditButtonProperties`: What the Edit button is given, to draw it (the interface's secondary `Button` unless `editButton` draws another).
+- `interface EditablePanelProperties`
+
+### `@sharadox/interface-web-library/empty-state`
+
+- `EmptyState(properties: EmptyStateProperties): Element`: What a list or an area shows while it has nothing: an icon, a heading, a line on what will bring something here, and the action that adds the first one, centered.
+- `interface EmptyStateProperties`
+
+### `@sharadox/interface-web-library/encryption-badge`
+
+- `EncryptionBadge(properties: EncryptionBadgeProperties): Element`: Says how a piece of data is kept, the same in every product: End-to-End Encrypted (a shield with a lock), Encrypted on Our Servers (a lock) or Not Encrypted (an open lock, always with its reason).
+- `type EncryptionKind = "end-to-end" | "server" | "none"`: How a piece of data is kept: `end-to-end` (only the person and those they share it with can read it), `server` (encrypted on the servers, which open it to do their work) or `none` (stored readable, always for a stated reason).
+- `interface EncryptionBadgeWords`: The badges' words, in the reader's language and Title Case (`ENCRYPTION_BADGE_WORDS` has English and Portuguese).
+- `type EncryptionBadgeProperties = EncryptedBadgeProperties | UnencryptedBadgeProperties`
+
+### `@sharadox/interface-web-library/encryption-badge-words`
+
+- `ENCRYPTION_BADGE_WORDS: { en; pt }`: The encryption badges' words, the same in every product, in English (`en`) and Portuguese (`pt`): an application passes the reader's language to `EncryptionBadge`, or puts these in its internationalization system's messages.
+
+### `@sharadox/interface-web-library/filter-bar`
+
+- `FilterBar(properties: FilterBarProperties): Element`: A list's search and filters: a search field (a search icon and, once typed in, a clear button as sections of their own; Escape clears it too) and filter chips that toggle on and off (outlined, filled once on, with their counts, `aria-pressed`), several at once or `single`, and Clear Filters once any is on (unless `clearable` is false: chips on by default, which clearing wouldn't change).
+- `interface FilterChip`: One filter chip: its value, its words (Title Case) and an optional count of what it would show.
+- `interface FilterBarWords`: The filter bar's words, in the reader's language.
+- `interface FilterBarProperties`
+
+### `@sharadox/interface-web-library/heading-description-check`
+
+- `checkHeadingDescriptions(folder: string, properties?: HeadingDescriptionCheckOptions): UndescribedHeading[]`: The owner's rule for applications: every section, card and area has a short description under its title saying what it is.
+- `interface UndescribedHeading`: One titled heading with nothing under it saying what it is.
+- `interface HeadingDescriptionCheckOptions`
+
+### `@sharadox/interface-web-library/identifier-words`
+
+- `identifierWord(words: IdentifierWords, identifier: string, applicationIdentifier?: string): string`: The words of an identifier (the database keeps no display text, only identifiers): `"<application identifier>.<identifier>"` first, then `"<identifier>"`, each without regard to case, else the identifier itself (never blank).
+- `type IdentifierWords = Readonly<Record<string, string>>`: The words of identifiers (the database keeps no display text, only identifiers) in the reader's language, from the application's own internationalization: `"<application identifier>.<identifier>"` or `"<identifier>"` → its words.
+
+### `@sharadox/interface-web-library/interface-theme`
+
+- `interfaceThemeStyle(theme: Partial<InterfaceThemeValues>): CSSProperties`: The custom properties that dress the interface in a company's look.
+- `InterfaceTheme(properties: InterfaceThemeProperties): Element`: Wraps the interface in a company's look (colors, corners, fonts), with no global stylesheet: the values sit on this element as custom properties, which every piece of this library reads.
+- `interface InterfaceThemeValues`: A company's look for the interface ; anything left out keeps its plain default.
+- `interface InterfaceThemeProperties`
+
+### `@sharadox/interface-web-library/month-grid`
+
+- `MonthGrid(properties: MonthGridProperties): Element`: A month of days to choose from, the date picker's grid of the ARIA practices: the month's name between previous and next month buttons, then six weeks.
+- `type DayMark = "selected" | "start" | "end" | "inside"`: How a day is marked: chosen (`selected`), a range's first or last day, or a day inside it.
+- `interface MonthGridWords`: The words of the month grid's buttons, in the reader's language and Title Case.
+- `interface MonthGridProperties`
+
+### `@sharadox/interface-web-library/number-field`
+
+- `NumberField(properties: NumberFieldProperties): Element`: A labelled number field (a spin button): typed the reader's way ("1234,5" in Portuguese), kept and sent as a plain number as soon as it reads as one (typed, pasted or filled in: the parent's `onChange` and the form's value follow at once), rounded to its decimals and brought within its limits, and shown that way on leaving it; the arrows, PageUp, PageDown, Home and End move it, as do its − and + buttons.
+- `interface NumberFieldWords`: The words of a number field's buttons, in the reader's language.
+- `interface NumberFieldProperties`
+
+### `@sharadox/interface-web-library/optimistic-list`
+
+- `useOptimisticList(base: readonly Item[], identify: (item: Item) => string): { items; add; remove }`: A list whose changes show at once: an addition appears with a loader, a removal keeps a loader on its item until it goes; refused (`run` answers false), either is taken back.
+- `interface OptimisticItem`: An item as shown: with a loader while its addition or removal is on its way.
+
+### `@sharadox/interface-web-library/page`
+
+- `PAGE_SIZE: 100`: The most items a page holds, and how many it holds unless asked for fewer.
+- `class PageInputError extends Error`: A page asked for wrongly: a `limit` outside 1–100 (`limit`), or a cursor not made by this list (`cursor`).
+- `pageLimit(limit?: number): number`: How many items a page holds: `limit` (a whole number from 1 to 100), 100 when left out; throws `PageInputError` otherwise.
+- `encodeCursor(values: string[]): string`: The cursor after an item: its keys' values as text, in an opaque URL-safe string.
+- `isCursor(cursor: string): boolean`: Whether a text is shaped like a cursor (for checking a caller's input before anything runs).
+- `decodeCursor(cursor: string, length: number): string[]`: A cursor's values, `length` of them (the list's keys); throws `PageInputError` when it isn't one of that list's.
+- `readPage(query: SelectQueryBuilder<any, any, Row>, keys: PageKey[], properties: PageInput): Promise<Page<Row>>`: Reads one page of a query (keyset paging): the rows after the cursor in the order of `keys` (the last one unique, the id), at most `limit` (100 unless fewer is asked), and the cursor of the next page (null after the last).
+- `readEveryPage(read: (input: PageInput) => Promise<Page<Item>>): Promise<Item[]>`: Every item of a paged list, reading its pages one after another: for what needs the whole list (an export, a check), never for a screen or an answer to a caller.
+- `interface PageInput`: Which page of a list to read: after `cursor` (the previous page's `nextCursor`; none: the first), `limit` items (1–100, 100 when left out).
+- `interface Page`: One page of a list: its items, and the cursor of the next page (null: this is the last).
+- `interface PageKey`: One key of a list's order: the expression ordered by, its direction, and its Postgres type (how a cursor's text is read back).
+
+### `@sharadox/interface-web-library/page-sentinel`
+
+- `PageSentinel(properties: PageSentinelProperties): Element`: An invisible mark at the end of a paged list: once it scrolls within 400 px of the screen it asks for the next page (`onVisible`).
+- `interface PageSentinelProperties`
+
+### `@sharadox/interface-web-library/paged-list`
+
+- `usePagedList(page: Page<Item> | undefined, readPage: PageRead<Item> | undefined, identify: (item: Item) => string): PagedList<Item>`: A list a page at a time on screen: the first page (from the server, undefined while on its way), then the next 100 as the list's end scrolls near (`readPage` with the last cursor), until the last.
+- `type PageRead = (cursor: string) => Promise<Page<Item>>`: Reads the page after a cursor (a server action around the list's function).
+- `interface PageMore`: What a list shows at its end while it pages: whether the next page is on its way (show a skeleton like its items), and the mark that asks for it.
+- `interface PagedList extends PageMore`: A paged list as a screen shows it: every item loaded so far (undefined while the first page is on its way), and its end.
+
+### `@sharadox/interface-web-library/pending-mark`
+
+- `PendingMark(properties: PendingMarkProperties): Element`: A small spinner with what is happening ("Saving…"), beside a value already shown as it will be: the change is on its way.
+- `interface PendingMarkProperties`
+
+### `@sharadox/interface-web-library/progress-bar`
+
+- `ProgressBar(properties: ProgressBarProperties): Element`: How far something has come, as a bar that fills smoothly: a label and the value in words above it ("Tasks Done · 3 of 4"), read aloud as a progress bar.
+- `interface ProgressBarProperties`
+
+### `@sharadox/interface-web-library/screen-action`
+
+- `useScreenAction(words: ScreenActionWords): (action: () => Promise<ScreenAnswer>, done: string) => Promise<boolean>`: Runs a screen's server action and shows its result as a notification: `done` (or the words' `done`) once done, the refusal explained by the words' `explain` otherwise, the words' `failed` if it threw.
+- `interface ScreenRefusal`: Why the server refused something: a reason key (words for it come from the application), and when to try again.
+- `type ScreenAnswer = ScreenRefusal | null`: What a screen's server action answers: null once done, or why not.
+- `interface ScreenActionWords`: What a screen says about its actions' results, in the reader's language.
+
+### `@sharadox/interface-web-library/scroll-fade`
+
+- `useScrollFade(reference: RefObject<HTMLElement | null>): void`: Softens the edges of a box that scrolls sideways (a phone's section menu, a row of tabs) where it has more to show: a fade (a CSS mask) on the edge with more past it, both edges once scrolled to the middle, none when everything is in view, instead of a hard cut, so it reads as "swipe for more".
+
+### `@sharadox/interface-web-library/section`
+
+- `Section(properties: SectionProperties): Element`: A section of a page, or a sub-section of one (`level={3}`): its heading, the line saying what it is, its Add or primary action in the heading's row at its end (full width under the line on a phone), always before the content.
+- `SectionAction(properties: SectionActionProperties): Element | null`: Puts an Add (or a section's primary action) in the nearest `Section`'s heading row, wherever it is drawn: the button keeps its state where it is (the form it opens), only its place changes.
+- `interface SectionProperties`
+- `interface SectionActionProperties`
+
+### `@sharadox/interface-web-library/select`
+
+- `Select(properties: SelectProperties): Element`: A select drawn by the interface, not the browser: a labelled button showing the choice, opening a list styled like the rest.
+- `interface SelectOption`
+- `interface SelectProperties`
+
+### `@sharadox/interface-web-library/side-menu`
+
+- `SideMenu(properties: SideMenuProperties): Element | null`: The menu of a large application's areas, down the side of the page: its links in named groups (a group with no link is left out; with none at all, nothing is drawn), the open one marked, a count beside those with things waiting.
+- `interface SideMenuItem`: One link of the menu: its key, its words (Title Case), where it leads, its icon and an optional count.
+- `interface SideMenuGroup`: A group of links under its heading (Title Case); a group without links is left out.
+- `interface SideMenuWords`: The menu's words, in the reader's language.
+- `interface SideMenuProperties`
+
+### `@sharadox/interface-web-library/skeleton`
+
+- `Skeleton(properties: SkeletonProperties): Element`: Where data is still loading: soft gray shapes like what will come (lines, a card, a list of rows, a profile, a grid of cards), gently shimmering, so a page shows at once and fills in.
+- `interface SkeletonProperties`
+
+### `@sharadox/interface-web-library/skeleton-value`
+
+- `SkeletonValue(properties: SkeletonValueProperties): Element`: A skeleton for one value, not a whole card: an inline shimmering shape as wide as the awaited text (a name, a count) or a circle (a picture), so everything around it (labels, buttons) shows at once.
+- `interface SkeletonValueProperties`
+
+### `@sharadox/interface-web-library/status-badge`
+
+- `StatusBadge(properties: StatusBadgeProperties): Element`: A thing's state in a small pill: its words, and a dot (or an icon) in its tone's color, so the state reads in words first and color only helps.
+- `type StatusTone = "neutral" | "accent" | "info" | "planned" | "progress" | "success" | "warning" | "danger"`: A state's tone: `neutral` (draft, closed), `accent` (the interface's own color), `info` (agreed, not started: accepted), `planned` (given a date: booked, scheduled), `progress` (being done: in progress), `success` (done, paid), `warning` (waiting, late) or `danger` (refused, overdue).
+- `interface StatusBadgeProperties extends HTMLAttributes<HTMLSpanElement>`
+
+### `@sharadox/interface-web-library/stepper`
+
+- `Stepper(properties: StepperProperties): Element`: The steps of something, in order: finished ones checked, the current one marked (`aria-current="step"`), the upcoming ones soft, joined by a line that fills as they finish.
+- `interface StepItem`: One step: its key, its words (Title Case) and an optional line under them (a date).
+- `interface StepperProperties`
+
+### `@sharadox/interface-web-library/switch`
+
+- `Switch(properties: SwitchProperties): Element`: An on/off switch (a button with the switch role, read as on or off).
+- `interface SwitchProperties`
+
+### `@sharadox/interface-web-library/tabs`
+
+- `Tabs(properties: TabsProperties): Element`: Tabs: a row of tabs over their panels (the ARIA tabs pattern: the arrows, Home and End move and choose at once, only the chosen tab is in the Tab order), with a line that glides under the chosen one.
+- `interface TabItem`: One tab: its value, its words (Title Case), an optional count or badge, and its panel, or where it leads.
+- `interface TabsProperties`
+
+### `@sharadox/interface-web-library/text-area`
+
+- `TextArea(properties: TextAreaProperties): Element`: A labelled text area for longer writing, the text field's twin: the same label, tip, hint, error, border, focus and colors, resized only in height, with the interface's thin scrollbar.
+- `interface TextAreaProperties extends TextareaHTMLAttributes<HTMLTextAreaElement>`
+
+### `@sharadox/interface-web-library/text-field`
+
+- `TextField(properties: TextFieldProperties): Element`: A labelled text field whose prefix and suffix are sections of their own, side by side with the typing area, so long values never run under them: `[@][identifier…][suffix]`.
+- `interface TextFieldProperties extends Omit<InputHTMLAttributes<HTMLInputElement>, "prefix">`
+
+### `@sharadox/interface-web-library/timeline`
+
+- `Timeline(properties: TimelineProperties): Element`: What happened, in order: an ordered list of events down a line, each with its mark (a dot or an icon in its tone's color), its title, its time and its details.
+- `interface TimelineItem`: One event of a timeline.
+- `interface TimelineProperties`
+
+### `@sharadox/interface-web-library/tip`
+
+- `Tip(properties: TipProperties): Element`: A small question mark beside a label that shows a tip on hover, on keyboard focus, or on a tap (phones).
+- `interface TipProperties`
+
+### `@sharadox/interface-web-library/toast`
+
+- `useToast(): ToastContextValue`: The notifications shown after each action, from anywhere under `ToastProvider`.
+- `ToastProvider(properties: ToastProviderProperties): Element`: Shows a notification after every action, at the top right just below the site's bar (inside the page, under the profile picture): it goes after a few seconds, or when closed.
+- `interface Toast`: A notification after an action: `success` and `info` are polite, `error` is an alert.
+- `interface ToastContextValue`
+- `interface ToastProviderProperties`

@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/interface-web-library`, newest first.
 
+## 0.7.5
+
+Documentation from its JSDoc: documentation.json, llms.txt and a short README, written by documentation-generate; a shorter agent guide.
+
 ## 0.7.4
 
 A ButtonGroup fits only its own buttons: a group nested in another (a Card's action that is itself a group) no longer gets stuck showing icons alone after its room grows back (a narrowed then widened window, a full-page screenshot), as the outer group neither counts nor hides its buttons; the icon state is marked on each of the group's own buttons.
